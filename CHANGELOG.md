@@ -4,6 +4,9 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-11-30) - Language model card order (#177)
+
+- Moved Usage and pricing to the bottom of language model card **10035343**, after Skill and its editor. General now opens first. Fields, captions, visibility and behavior are unchanged. No new objects.
 ### Added (2026-11-27) - Setup from the Bifrost Related menu (#175)
 
 - Open **Bifrost Language Models Setup** directly from **Bifröst → Related**, immediately after **Bifrost Setup**. The action uses the existing setup page and its permissions, with English and Icelandic captions and tooltips.
