@@ -12,6 +12,7 @@ codeunit 96044 "LLM 100 HTTP Mock"
         ResponseBody: Text;
         Bodies: List of [Text];
         ResponseStatus: Integer;
+        Urls: List of [Text];
 
     /// <summary>Configures the synthetic provider answer and clears the captured request bodies.</summary>
     procedure Configure(NewResponseBody: Text)
@@ -19,6 +20,7 @@ codeunit 96044 "LLM 100 HTTP Mock"
         ResponseBody := NewResponseBody;
         ResponseStatus := 0;
         Clear(Bodies);
+        Clear(Urls);
     end;
 
     /// <summary>Answers the Anthropic messages post with this HTTP status and synthetic body (#125 AC03).</summary>
@@ -38,6 +40,12 @@ codeunit 96044 "LLM 100 HTTP Mock"
     procedure GetBody(Index: Integer): Text
     begin
         exit(Bodies.Get(Index));
+    end;
+
+    /// <summary>The request URL of the n-th chat or Responses request (not Anthropic).</summary>
+    procedure GetUrl(Index: Integer): Text
+    begin
+        exit(Urls.Get(Index));
     end;
 
     /// <summary>The names in the tools array of the n-th request, in order; empty when the request has no tools.</summary>
@@ -65,6 +73,7 @@ codeunit 96044 "LLM 100 HTTP Mock"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"LangModel API Client ori", 'OnBeforeChatPost', '', false, false)]
     local procedure OnBeforeChatPost(Url: Text; RequestBody: JsonObject; var Handled: Boolean; var ResponseText: Text)
     begin
+        Urls.Add(Url);
         Capture(RequestBody, Handled, ResponseText);
     end;
 

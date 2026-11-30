@@ -134,6 +134,7 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
     [NonDebuggable]
     local procedure DoCompletePrompt(var Argument: Record "Bifrost Chat Argument ori" temporary): Text
     var
+        LangModelChatProxy: Codeunit "LangModel Chat Proxy ori";
         ApiClient: Codeunit "LangModel API Client ori";
         FileHandling: Codeunit "LangModel File Handling ori";
         RequestBody: JsonObject;
@@ -162,11 +163,16 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
         ProviderBase.AttachCompletionFilesToMessages(PayloadObject, Messages);
 
         RequestBody.Add('model', ProviderBase.GetModel(Argument, ''));
-        RequestBody.Add('max_completion_tokens', ProviderBase.GetMaxTokens(Argument, 16384));
-        RequestBody.Add('messages', Messages);
-
         SetAzureChatPath(Argument);
-        ChatUrl := ProviderBase.JoinEndpointUrl(ProviderBase.GetBaseUrl(Argument, ''), Argument."Chat Path");
+        if LangModelChatProxy.UsesResponsesApi(Argument) then begin
+            RequestBody.Add('max_output_tokens', ProviderBase.GetMaxTokens(Argument, 16384));
+            RequestBody.Add('input', Messages);
+            ChatUrl := LangModelChatProxy.GetResponsesUrl(Argument);
+        end else begin
+            RequestBody.Add('max_completion_tokens', ProviderBase.GetMaxTokens(Argument, 16384));
+            RequestBody.Add('messages', Messages);
+            ChatUrl := ProviderBase.JoinEndpointUrl(ProviderBase.GetBaseUrl(Argument, ''), Argument."Chat Path");
+        end;
         Response := ApiClient.SendPromptToEndpoint(ChatUrl, AuthHeaderNameTok, Argument.GetApiKey(),
             ProviderBase.GetTimeoutMs(Argument, 120000), RequestBody);
         if Response.Contains('error') then begin
@@ -242,7 +248,12 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
     /// ApiVersionTok into the configured %1/%2 template.
     /// </summary>
     procedure SetAzureChatPath(var Argument: Record "Bifrost Chat Argument ori" temporary)
+    var
+        LangModelChatProxy: Codeunit "LangModel Chat Proxy ori";
     begin
+        // #181: a Base URL that itself ends in /responses with a blank Chat Path stays on the Responses API.
+        if (Argument."Chat Path" = '') and LangModelChatProxy.IsResponsesPath(ProviderBase.GetBaseUrl(Argument, '')) then
+            exit;
         if Argument."Chat Path" = '' then
             Argument."Chat Path" := StrSubstNo(ChatPathTok, ProviderBase.GetModel(Argument, ''), ApiVersionTok)
         else

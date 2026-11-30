@@ -4,6 +4,15 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-11-30) - Azure Foundry: Responses API for Azure OpenAI and Custom LLM (#181)
+
+- `LangModel Chat Proxy ori`: new `UsesResponsesApi` and `IsResponsesPath`. When the Chat Path (or, with no Chat Path, the Base URL) ends in `/responses`, with or without a query string, `SendChatMessage` and `ContinueWithToolResults` send the Responses request (`input`, `max_output_tokens`, Responses tools, saved input) instead of Chat Completions (`messages`). This covers Azure OpenAI, OpenAI and Custom LLM. A chat-completions path behaves as before; OpenAI reasoning models and xAI keep their routing.
+- `GetResponsesUrl` uses the configured Responses Chat Path with its `api-version` query; `/v1/responses` only when nothing is configured.
+- Azure OpenAI and Custom LLM `LLM.Prompt.Complete` use the same choice; `ExtractText` reads Responses `output_text`; `ParseTokenUsage` reads `input_tokens` and `output_tokens`. Auth headers are unchanged.
+- Chat Path tooltip explains the Responses path (en-US and is-IS). No new objects.
+- `SetAzureChatPath` keeps a blank Chat Path blank when the Base URL ends in `/responses`, so Azure no longer builds the deployment chat/completions path first.
+- Tests: codeunit **96175** `LLM 181 Responses Path Tests`.
+
 ### Fixed (2026-11-30) - Language model card order (#177)
 
 - Moved Usage and pricing to the bottom of language model card **10035343**, after Skill and its editor. General now opens first. Fields, captions, visibility and behavior are unchanged. No new objects.
