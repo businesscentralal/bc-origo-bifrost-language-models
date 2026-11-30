@@ -248,7 +248,12 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
     /// ApiVersionTok into the configured %1/%2 template.
     /// </summary>
     procedure SetAzureChatPath(var Argument: Record "Bifrost Chat Argument ori" temporary)
+    var
+        LangModelChatProxy: Codeunit "LangModel Chat Proxy ori";
     begin
+        // #181: a Base URL that itself ends in /responses with a blank Chat Path stays on the Responses API.
+        if (Argument."Chat Path" = '') and LangModelChatProxy.IsResponsesPath(ProviderBase.GetBaseUrl(Argument, '')) then
+            exit;
         if Argument."Chat Path" = '' then
             Argument."Chat Path" := StrSubstNo(ChatPathTok, ProviderBase.GetModel(Argument, ''), ApiVersionTok)
         else

@@ -181,6 +181,31 @@ codeunit 96175 "LLM 181 Responses Path Tests"
         Assert.IsFalse(ChatProxy.UsesResponsesApi(TempArgument), 'no Responses path configured');
     end;
 
+    [Test]
+    procedure Azure_BlankChatPath_BaseUrlEndsInResponses_UsesResponses()
+    var
+        TempArgument: Record "Bifrost Chat Argument ori" temporary;
+        AzureProv: Codeunit "Azure OAI LangModel Prov. ori";
+        ChatProxy: Codeunit "LangModel Chat Proxy ori";
+        Mock: Codeunit "LLM 100 HTTP Mock";
+        Request: JsonObject;
+    begin
+        // [SCENARIO] a blank Chat Path with a Base URL ending in /responses must not become the deployment chat/completions path
+        SetUpArgument(TempArgument, '');
+        TempArgument."Base URL" := 'https://foundry.test.local/openai/v1/responses';
+        AzureProv.SetAzureChatPath(TempArgument);
+        Assert.AreEqual('', TempArgument."Chat Path", 'Chat Path stays blank');
+        Mock.Configure('{"output":[{"type":"message","content":[{"type":"output_text","text":"done"}]}]}');
+        BindSubscription(Mock);
+        ChatProxy.SendChatMessage(TempArgument, PayloadTok, 'api-key');
+        UnbindSubscription(Mock);
+
+        Request.ReadFrom(Mock.GetBody(1));
+        Assert.IsTrue(Request.Contains('input'), 'input is sent');
+        Assert.IsFalse(Request.Contains('messages'), 'messages is not sent');
+        Assert.AreEqual('https://foundry.test.local/openai/v1/responses', Mock.GetUrl(1), 'the Base URL is the Responses URL');
+    end;
+
     local procedure SetUpArgument(var TempArgument: Record "Bifrost Chat Argument ori" temporary; ChatPath: Text)
     var
         KeyText: Text;

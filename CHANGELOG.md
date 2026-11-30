@@ -10,6 +10,7 @@ All notable changes to Bifrost Language Models are documented here.
 - `GetResponsesUrl` uses the configured Responses Chat Path with its `api-version` query; `/v1/responses` only when nothing is configured.
 - Azure OpenAI and Custom LLM `LLM.Prompt.Complete` use the same choice; `ExtractText` reads Responses `output_text`; `ParseTokenUsage` reads `input_tokens` and `output_tokens`. Auth headers are unchanged.
 - Chat Path tooltip explains the Responses path (en-US and is-IS). No new objects.
+- `SetAzureChatPath` keeps a blank Chat Path blank when the Base URL ends in `/responses`, so Azure no longer builds the deployment chat/completions path first.
 - Tests: codeunit **96175** `LLM 181 Responses Path Tests`.
 
 ### Fixed (2026-11-30) - Language model card order (#177)
