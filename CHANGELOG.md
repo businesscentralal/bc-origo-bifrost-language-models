@@ -4,6 +4,10 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-11-30) - Language model card order (#177)
+
+- Moved Usage and pricing to the bottom of language model card **10035343**, after Skill and its editor. General now opens first. Fields, captions, visibility and behavior are unchanged. No new objects.
+
 ### Fixed (2026-11-27) - Icelandic catalogue search (#173)
 
 - `LLM.Prompt.Ask` and `LLM.Prompt.Complete` include every localized search phrase in their Icelandic catalogue description, within 250 characters. Examples: `spyrja mállíkan`, `búa til texta`, `draga saman texta` and `lesa skjal`. English descriptions and keywords are unchanged.
