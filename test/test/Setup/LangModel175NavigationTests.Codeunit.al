@@ -21,7 +21,7 @@ codeunit 96088 "LangModel 175 Navigation Tests"
     [Test]
     procedure AC01_AC03_EnglishActionOpensSetup()
     begin
-        VerifyNavigation(1033);
+        VerifyNavigation(1033, 'Bifrost Language Models Setup');
     end;
 
     /// <summary>
@@ -30,19 +30,57 @@ codeunit 96088 "LangModel 175 Navigation Tests"
     [Test]
     procedure AC01_AC02_AC03_IcelandicActionOpensSetup()
     begin
-        VerifyNavigation(1039);
+        VerifyNavigation(1039, 'Uppsetning Bifröst mállíkana');
     end;
 
-    local procedure VerifyNavigation(LanguageId: Integer)
+    /// <summary>
+    /// A navigation assertion failure restores the caller's session language.
+    /// </summary>
+    [Test]
+    procedure FailedNavigationRestoresLanguage()
+    var
+        PreviousLanguage: Integer;
+        NavigationLanguage: Integer;
+    begin
+        // [GIVEN] Navigation in a language different from the caller's session.
+        PreviousLanguage := GlobalLanguage();
+        if PreviousLanguage = 1039 then
+            NavigationLanguage := 1033
+        else
+            NavigationLanguage := 1039;
+
+        // [WHEN] The destination caption assertion fails.
+        asserterror VerifyNavigation(NavigationLanguage, 'Unexpected setup caption');
+
+        // [THEN] The original assertion is preserved and the session language is restored.
+        Assert.ExpectedError('The setup page must open in the requested language.');
+        Assert.AreEqual(PreviousLanguage, GlobalLanguage(), 'Failed navigation must restore the session language.');
+    end;
+
+    local procedure VerifyNavigation(LanguageId: Integer; ExpectedCaption: Text)
+    var
+        PreviousLanguage: Integer;
+        NavigationSucceeded: Boolean;
+        NavigationError: Text;
+    begin
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        NavigationSucceeded := TryVerifyNavigation(ExpectedCaption);
+        if not NavigationSucceeded then
+            NavigationError := GetLastErrorText();
+        GlobalLanguage(PreviousLanguage);
+        if not NavigationSucceeded then
+            Error(NavigationError);
+    end;
+
+    [TryFunction]
+    local procedure TryVerifyNavigation(ExpectedCaption: Text)
     var
         BifrostPage: TestPage "Bifrost ori";
         SetupPage: TestPage "LangModel Setup ori";
-        PreviousLanguage: Integer;
     begin
         // [ASSUMPTION] This navigation has no input; the destination may contain zero language models.
         // [GIVEN] The Bifrost page in the requested language, without requiring a selected record.
-        PreviousLanguage := GlobalLanguage();
-        GlobalLanguage(LanguageId);
         BifrostPage.OpenView();
         Assert.IsTrue(BifrostPage.LangModelSetup.Visible(), 'Language Models setup must be visible.');
         Assert.IsTrue(BifrostPage.LangModelSetup.Enabled(), 'Language Models setup must be enabled.');
@@ -52,14 +90,10 @@ codeunit 96088 "LangModel 175 Navigation Tests"
         BifrostPage.LangModelSetup.Invoke();
 
         // [THEN] The setup page opens and exposes its model and tool counts.
-        if LanguageId = 1039 then
-            Assert.AreEqual('Uppsetning Bifröst mállíkana', SetupPage.Caption(), 'The setup page must open in Icelandic.')
-        else
-            Assert.AreEqual('Bifrost Language Models Setup', SetupPage.Caption(), 'The setup page must open in English.');
+        Assert.AreEqual(ExpectedCaption, SetupPage.Caption(), 'The setup page must open in the requested language.');
         Assert.IsTrue(SetupPage.LanguageModelCount.AsInteger() >= 0, 'The setup model count must be readable.');
         Assert.IsTrue(SetupPage.ToolCount.AsInteger() >= 0, 'The setup tool count must be readable.');
         SetupPage.Close();
         BifrostPage.Close();
-        GlobalLanguage(PreviousLanguage);
     end;
 }

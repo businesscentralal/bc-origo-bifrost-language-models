@@ -7,8 +7,6 @@ using Origo.Bifrost;
 /// </summary>
 pageextension 10035448 "LangModel Bifrost ori" extends "Bifrost ori"
 {
-    ContextSensitiveHelpPage = 'language-models-setup';
-
     actions
     {
         addafter(BifrostSetup)

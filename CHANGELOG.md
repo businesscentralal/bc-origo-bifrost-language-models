@@ -4,6 +4,10 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-11-30) - Related setup navigation review (#175)
+
+- Keep Help on the shared Bifröst page owned by Foundation; Language Models setup retains its own help article. Navigation tests restore the session language even when an assertion fails, with a regression test for that failure path.
+
 ### Fixed (2026-11-30) - Language model card order (#177)
 
 - Moved Usage and pricing to the bottom of language model card **10035343**, after Skill and its editor. General now opens first. Fields, captions, visibility and behavior are unchanged. No new objects.
