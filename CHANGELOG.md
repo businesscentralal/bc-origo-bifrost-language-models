@@ -4,6 +4,10 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-11-30) - Related setup navigation review (#175)
+
+- Keep Help on the shared Bifröst page owned by Foundation; Language Models setup retains its own help article. Navigation tests restore the session language even when an assertion fails, with a regression test for that failure path.
+
 ### Fixed (2026-11-30) - Azure Foundry: Responses API for Azure OpenAI and Custom LLM (#181)
 
 - `LangModel Chat Proxy ori`: new `UsesResponsesApi` and `IsResponsesPath`. When the Chat Path (or, with no Chat Path, the Base URL) ends in `/responses`, with or without a query string, `SendChatMessage` and `ContinueWithToolResults` send the Responses request (`input`, `max_output_tokens`, Responses tools, saved input) instead of Chat Completions (`messages`). This covers Azure OpenAI, OpenAI and Custom LLM. A chat-completions path behaves as before; OpenAI reasoning models and xAI keep their routing.
@@ -21,6 +25,12 @@ All notable changes to Bifrost Language Models are documented here.
 - `LLM Usage Recorder ori`: `SetContext` and `BeginCall` read the Language Model (code, provider, prices, currency) for the usage snapshot. Both now carry `InherentPermissions(TableData, "Bifrost Language Model ori", 'R', Both)`, so a user without read access to Language Models, without an LLM permission set and without an entitlement covering the table still gets the usage row. The insert into `LLM Usage Log ori` and the correlated Request Log row were already inherent. Viewing usage stays behind **BIFROST LLM UseR ori** / **BIFROST LLM Use ori**; no permission set was widened and the user gets no direct access to the log.
 - Checked with no change needed: `Request Logger ori`.`GetLastEntryNo` only returns a variable (no database read), and `LLM Usage Log ori` has no OnInsert trigger. Setup, daily totals and retention are not on the recording path. No Foundation gap.
 - Tests: new codeunit **96174** `LLM 179 Usage Perm Tests` (restrictive test permissions, minimal permission set **96173** `LLM179 MinUser ori` with execute on the recorder only): usage row with tokens, prices and Request Log row, no direct read/write on the log, and a failed provider call (HTTP 503) also recorded. No new product objects or translations.
+### Added (2026-11-27) - Setup from the Bifrost Related menu (#175)
+
+- Open **Bifrost Language Models Setup** directly from **Bifröst → Related**, immediately after **Bifrost Setup**. The action uses the existing setup page and its permissions, with English and Icelandic captions and tooltips.
+- Requires Bifrost Foundation **28.0.17.0**, which supplies the extensible Bifröst page and its setup action.
+- New page extension **10035448** `LangModel Bifrost ori`; new navigation test codeunit **96088** `LangModel 175 Navigation Tests` invokes the action in English and Icelandic and verifies that the setup page opens.
+
 
 ### Fixed (2026-11-27) - Icelandic catalogue search (#173)
 
