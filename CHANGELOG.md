@@ -4,6 +4,9 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-11-30) - Language model card order (#177)
+
+- Moved Usage and pricing to the bottom of language model card **10035343**, after Skill and its editor. General now opens first. Fields, captions, visibility and behavior are unchanged. No new objects.
 ### Fixed (2026-11-30) - Usage recording needs no LLM permission set or licence (#179)
 
 - `LLM Usage Recorder ori`: `SetContext` and `BeginCall` read the Language Model (code, provider, prices, currency) for the usage snapshot. Both now carry `InherentPermissions(TableData, "Bifrost Language Model ori", 'R', Both)`, so a user without read access to Language Models, without an LLM permission set and without an entitlement covering the table still gets the usage row. The insert into `LLM Usage Log ori` and the correlated Request Log row were already inherent. Viewing usage stays behind **BIFROST LLM UseR ori** / **BIFROST LLM Use ori**; no permission set was widened and the user gets no direct access to the log.
