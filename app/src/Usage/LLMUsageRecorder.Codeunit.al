@@ -18,6 +18,7 @@ codeunit 10035440 "LLM Usage Recorder ori"
         SequenceNo: BigInteger;
 
     /// <summary>Resolves call metadata without retaining the prompt, response or credentials.</summary>
+    [InherentPermissions(PermissionObjectType::TableData, Database::"Bifrost Language Model ori", 'R', InherentPermissionsScope::Both)]
     procedure SetContext(var Argument: Record "Bifrost Chat Argument ori" temporary)
     var
         LanguageModel: Record "Bifrost Language Model ori";
@@ -42,6 +43,7 @@ codeunit 10035440 "LLM Usage Recorder ori"
     end;
 
     /// <summary>Snapshots metadata and price immediately before the provider call.</summary>
+    [InherentPermissions(PermissionObjectType::TableData, Database::"Bifrost Language Model ori", 'R', InherentPermissionsScope::Both)]
     procedure BeginCall(var TempEntry: Record "LLM Usage Log ori" temporary)
     var
         LanguageModel: Record "Bifrost Language Model ori";
