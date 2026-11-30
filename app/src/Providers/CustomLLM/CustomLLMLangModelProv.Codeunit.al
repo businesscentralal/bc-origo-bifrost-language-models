@@ -169,6 +169,7 @@ codeunit 10035415 "Custom LLM LangModel Prov. ori" implements "Bifrost LangModel
     [NonDebuggable]
     local procedure DoCompletePrompt(var Argument: Record "Bifrost Chat Argument ori" temporary): Text
     var
+        LangModelChatProxy: Codeunit "LangModel Chat Proxy ori";
         ApiClient: Codeunit "LangModel API Client ori";
         FileHandling: Codeunit "LangModel File Handling ori";
         RequestBody: JsonObject;
@@ -197,10 +198,15 @@ codeunit 10035415 "Custom LLM LangModel Prov. ori" implements "Bifrost LangModel
         ProviderBase.AttachCompletionFilesToMessages(PayloadObject, Messages);
 
         RequestBody.Add('model', ProviderBase.GetModel(Argument, ''));
-        RequestBody.Add('max_completion_tokens', ProviderBase.GetMaxTokens(Argument, 8192));
-        RequestBody.Add('messages', Messages);
-
-        ChatUrl := ProviderBase.GetBaseUrl(Argument, '') + '/v1/chat/completions';
+        if LangModelChatProxy.UsesResponsesApi(Argument) then begin
+            RequestBody.Add('max_output_tokens', ProviderBase.GetMaxTokens(Argument, 8192));
+            RequestBody.Add('input', Messages);
+            ChatUrl := LangModelChatProxy.GetResponsesUrl(Argument);
+        end else begin
+            RequestBody.Add('max_completion_tokens', ProviderBase.GetMaxTokens(Argument, 8192));
+            RequestBody.Add('messages', Messages);
+            ChatUrl := ProviderBase.GetBaseUrl(Argument, '') + '/v1/chat/completions';
+        end;
         Response := ApiClient.SendPromptToEndpoint(ChatUrl, AuthHeaderNameTok, Argument.GetApiKey(),
             ProviderBase.GetTimeoutMs(Argument, 300000), RequestBody);
         if Response.Contains('error') then begin

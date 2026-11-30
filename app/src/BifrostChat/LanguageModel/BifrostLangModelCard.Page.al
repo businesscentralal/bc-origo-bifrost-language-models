@@ -92,7 +92,7 @@ page 10035343 "Bifrost LangModel Card ori"
                 field("Chat Path"; Rec."Chat Path")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the chat endpoint path. Leave empty for /v1/chat/completions.', Comment = 'is-IS=Tilgreinir spjallslóð. Skildu eftir autt fyrir /v1/chat/completions.';
+                    ToolTip = 'Chat endpoint path. Empty means /v1/chat/completions. For Foundry models on the Responses API, enter a path ending in /responses, with its api-version query.', Comment = 'is-IS=Slóð spjallendapunkts. Autt þýðir /v1/chat/completions. Fyrir Foundry-líkön á Responses API: slóð sem endar á /responses ásamt api-version fyrirspurn.';
                     Enabled = ChatPathVisible;
                     ShowMandatory = ChatPathVisible;
                 }
