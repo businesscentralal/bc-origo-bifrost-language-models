@@ -4,6 +4,10 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-11-30) - Tests: image-refusal assertions no longer depend on an empty model candidate list (#183)
+
+- Codeunit **96077** `LLM 135 Image Refusal Tests`: the vision fixture takes a code that sorts before every other model, so `GetImageCapableRoleCodes` (first three in code order) always names it, also on a populated demo tenant. Test-only; no product or message contract change, no new objects.
+
 ### Fixed (2026-11-30) - Related setup navigation review (#175)
 
 - Keep Help on the shared Bifröst page owned by Foundation; Language Models setup retains its own help article. Navigation tests restore the session language even when an assertion fails, with a regression test for that failure path.
