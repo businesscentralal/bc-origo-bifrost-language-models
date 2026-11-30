@@ -214,7 +214,7 @@ codeunit 96077 "LLM 135 Image Refusal Tests"
         Response: JsonObject;
     begin
         CreateModel(Model, "Bifrost LangModel Prov. ori"::"Custom LLM", 'qwen3:8b');
-        CreateModel(VisionModel, "Bifrost LangModel Prov. ori"::Anthropic, 'vision-model');
+        CreateVisionModel(VisionModel, "Bifrost LangModel Prov. ori"::Anthropic);
         Response := RunComplete(Model.Code, PngTok, 'image/png', 400, ProviderBody, LanguageId);
         AssertRefusal(Response, Model, VisionModel, LanguageId);
         VisionModel.Delete(true);
@@ -230,7 +230,7 @@ codeunit 96077 "LLM 135 Image Refusal Tests"
         Response: JsonObject;
     begin
         CreateModel(Model, "Bifrost LangModel Prov. ori"::"Custom LLM", 'qwen3:8b');
-        CreateModel(VisionModel, "Bifrost LangModel Prov. ori"::OpenAI, 'vision-model');
+        CreateVisionModel(VisionModel, "Bifrost LangModel Prov. ori"::OpenAI);
         Data.Add('roleCode', Model.Code);
         Data.Add('question', 'What is in the picture?');
         Data.Add('file', FileObject(PngTok, 'image/png'));
@@ -309,6 +309,25 @@ codeunit 96077 "LLM 135 Image Refusal Tests"
         Response := Dispatch("Message Type ori"::"LLM.Prompt.Complete", RequestJson, LanguageId);
         UnbindSubscription(HttpMock);
         Assert.IsTrue(HttpMock.GetCallCount() > 0, 'The provider is called: the refusal comes from the provider answer.');
+    end;
+
+    /// <summary>
+    /// The suggestion lists at most three image-capable models in code order, so the fixture takes a code that sorts
+    /// before every demo or customer code and is always among them, however many eligible models already exist.
+    /// </summary>
+    local procedure CreateVisionModel(var Model: Record "Bifrost Language Model ori"; ProviderType: Enum "Bifrost LangModel Prov. ori")
+    var
+        Secrets: Codeunit "LangModel Secrets ori";
+        KeyValue: SecretText;
+    begin
+        Model.Init();
+        Model.Code := CopyStr('!135' + DelChr(Format(CreateGuid()), '=', '{}-'), 1, MaxStrLen(Model.Code));
+        Model.Validate("Chat Provider", ProviderType);
+        Model.Model := 'vision-model';
+        Model."Base URL" := 'https://xlm135.invalid';
+        Model.Insert(true);
+        KeyValue := Format(FakeKeyTok);
+        Secrets.SetUserKey(Model.Code, KeyValue);
     end;
 
     local procedure CreateModel(var Model: Record "Bifrost Language Model ori"; ProviderType: Enum "Bifrost LangModel Prov. ori"; ModelName: Text[100])
