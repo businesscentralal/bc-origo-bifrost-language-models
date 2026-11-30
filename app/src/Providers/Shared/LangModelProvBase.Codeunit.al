@@ -1034,6 +1034,13 @@ codeunit 10035410 "LangModel Prov. Base ori"
             InputTokens := PromptToken.AsValue().AsInteger();
         if UsageObject.Get('completion_tokens', CompletionToken) then
             OutputTokens := CompletionToken.AsValue().AsInteger();
+        // #181: the Responses API names the counts input_tokens and output_tokens.
+        if InputTokens = 0 then
+            if UsageObject.Get('input_tokens', PromptToken) then
+                InputTokens := PromptToken.AsValue().AsInteger();
+        if OutputTokens = 0 then
+            if UsageObject.Get('output_tokens', CompletionToken) then
+                OutputTokens := CompletionToken.AsValue().AsInteger();
     end;
 
     /// <summary>

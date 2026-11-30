@@ -2230,9 +2230,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page Bifrost LangModel Card ori - Control Base URL - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3015956304 - Control 1989412485 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the chat endpoint path. Leave empty for /v1/chat/completions.</source>
-          <target>Tilgreinir spjallslóð. Skildu eftir autt fyrir /v1/chat/completions.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir spjallslóð. Skildu eftir autt fyrir /v1/chat/completions.</note>
+          <source>Chat endpoint path. Empty means /v1/chat/completions. For Foundry models on the Responses API, enter a path ending in /responses, with its api-version query.</source>
+          <target>Slóð spjallendapunkts. Autt þýðir /v1/chat/completions. Fyrir Foundry-líkön á Responses API: slóð sem endar á /responses ásamt api-version fyrirspurn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slóð spjallendapunkts. Autt þýðir /v1/chat/completions. Fyrir Foundry-líkön á Responses API: slóð sem endar á /responses ásamt api-version fyrirspurn.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Bifrost LangModel Card ori - Control Chat Path - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3015956304 - Control 3898104680 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">

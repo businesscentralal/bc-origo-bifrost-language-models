@@ -611,7 +611,7 @@ codeunit 10035411 "LangModel API Client ori"
         ContentToken: JsonToken;
     begin
         if not Response.Get('choices', ChoicesToken) then
-            exit('');
+            exit(ExtractResponsesText(Response));
         if not ChoicesToken.IsArray() then
             exit('');
         if ChoicesToken.AsArray().Count() = 0 then
@@ -625,6 +625,40 @@ codeunit 10035411 "LangModel API Client ori"
         if ContentToken.IsValue() then
             if not ContentToken.AsValue().IsNull() then
                 ResultText := ContentToken.AsValue().AsText();
+    end;
+
+    /// <summary>
+    /// Reads the reply text of an OpenAI Responses answer: the output_text parts of every message item in output.
+    /// </summary>
+    local procedure ExtractResponsesText(Response: JsonObject) ResultText: Text
+    var
+        OutputToken: JsonToken;
+        ItemToken: JsonToken;
+        ContentToken: JsonToken;
+        PartToken: JsonToken;
+        TypeToken: JsonToken;
+        TextToken: JsonToken;
+        Builder: TextBuilder;
+    begin
+        if not Response.Get('output', OutputToken) then
+            exit('');
+        if not OutputToken.IsArray() then
+            exit('');
+        foreach ItemToken in OutputToken.AsArray() do begin
+            if not ItemToken.IsObject() then
+                continue;
+            if not ItemToken.AsObject().Get('content', ContentToken) then
+                continue;
+            if not ContentToken.IsArray() then
+                continue;
+            foreach PartToken in ContentToken.AsArray() do
+                if PartToken.IsObject() then
+                    if PartToken.AsObject().Get('type', TypeToken) then
+                        if TypeToken.AsValue().AsText() = 'output_text' then
+                            if PartToken.AsObject().Get('text', TextToken) then
+                                Builder.Append(TextToken.AsValue().AsText());
+        end;
+        ResultText := Builder.ToText();
     end;
 
     local procedure GetErrorDetail(ResponseText: Text): Text

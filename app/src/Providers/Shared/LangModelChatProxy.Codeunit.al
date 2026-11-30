@@ -96,6 +96,10 @@ codeunit 10035412 "LangModel Chat Proxy ori"
         ApiKey: SecretText;
         ChatUrl: Text;
     begin
+        // #181: a Responses Chat Path (Azure Foundry, Custom LLM) sends the Responses request, not Chat Completions.
+        if UsesResponsesApi(Argument) then
+            exit(SendChatMessageResponses(Argument, PayloadJson, AuthHeaderName, ExtraRequestFields));
+
         if not PayloadObject.ReadFrom(PayloadJson) then
             exit(BuildErrorResponse('Invalid payload JSON.'));
 
@@ -155,6 +159,9 @@ codeunit 10035412 "LangModel Chat Proxy ori"
         ApiKey: SecretText;
         ChatUrl: Text;
     begin
+        if UsesResponsesApi(Argument) then
+            exit(ContinueWithToolResultsResponses(Argument, ConversationState, ToolResultsJson, AuthHeaderName, ExtraRequestFields));
+
         ApiKey := Argument.GetApiKey();
         if ApiKey.IsEmpty() then
             exit(BuildErrorResponse('API key not configured.'));
@@ -645,7 +652,42 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     var
         ProviderBase: Codeunit "LangModel Prov. Base ori";
     begin
+        // #181: keep the configured Responses path and its query (api-version); /v1/responses only when nothing is configured.
+        if IsResponsesPath(Argument."Chat Path") then
+            exit(ProviderBase.JoinEndpointUrl(ProviderBase.GetBaseUrl(Argument, ''), Argument."Chat Path"));
+        if Argument."Chat Path" = '' then
+            if IsResponsesPath(ProviderBase.GetBaseUrl(Argument, '')) then
+                exit(ProviderBase.GetBaseUrl(Argument, ''));
         exit(ProviderBase.JoinEndpointUrl(ProviderBase.GetBaseUrl(Argument, ''), '/v1/responses'));
+    end;
+
+    /// <summary>
+    /// True when the model is configured for the Responses API: the Chat Path (or, with no Chat Path, the Base URL)
+    /// ends in /responses, with or without a query string.
+    /// </summary>
+    procedure UsesResponsesApi(var Argument: Record "Bifrost Chat Argument ori" temporary): Boolean
+    var
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+    begin
+        if Argument."Chat Path" <> '' then
+            exit(IsResponsesPath(Argument."Chat Path"));
+        exit(IsResponsesPath(ProviderBase.GetBaseUrl(Argument, '')));
+    end;
+
+    /// <summary>
+    /// True when the path or URL, ignoring any query string and trailing slash, ends in /responses.
+    /// </summary>
+    procedure IsResponsesPath(PathOrUrl: Text): Boolean
+    var
+        Normalized: Text;
+        QueryPos: Integer;
+    begin
+        Normalized := LowerCase(PathOrUrl);
+        QueryPos := StrPos(Normalized, '?');
+        if QueryPos > 0 then
+            Normalized := CopyStr(Normalized, 1, QueryPos - 1);
+        Normalized := Normalized.TrimEnd('/');
+        exit(Normalized.EndsWith('/responses'));
     end;
 
     local procedure GetChatPath(var Argument: Record "Bifrost Chat Argument ori" temporary): Text
