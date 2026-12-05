@@ -140,6 +140,7 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
         RequestBody: JsonObject;
         PayloadObject: JsonObject;
         Messages: JsonArray;
+        Input: JsonArray;
         SystemMsg: JsonObject;
         Response: JsonObject;
         ResponseObj: JsonObject;
@@ -160,15 +161,16 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
             Messages.Add(SystemMsg);
         end;
         AppendPayloadMessages(PayloadObject, Messages);
-        ProviderBase.AttachCompletionFilesToMessages(PayloadObject, Messages);
 
         RequestBody.Add('model', ProviderBase.GetModel(Argument, ''));
         SetAzureChatPath(Argument);
         if LangModelChatProxy.UsesResponsesApi(Argument) then begin
             RequestBody.Add('max_output_tokens', ProviderBase.GetMaxTokens(Argument, 16384));
-            RequestBody.Add('input', Messages);
+            LangModelChatProxy.BuildCompletionResponsesInput(PayloadObject, Messages, Input);
+            RequestBody.Add('input', Input);
             ChatUrl := LangModelChatProxy.GetResponsesUrl(Argument);
         end else begin
+            ProviderBase.AttachCompletionFilesToMessages(PayloadObject, Messages);
             RequestBody.Add('max_completion_tokens', ProviderBase.GetMaxTokens(Argument, 16384));
             RequestBody.Add('messages', Messages);
             ChatUrl := ProviderBase.JoinEndpointUrl(ProviderBase.GetBaseUrl(Argument, ''), Argument."Chat Path");

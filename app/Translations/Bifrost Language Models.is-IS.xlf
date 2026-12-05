@@ -1701,6 +1701,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Veitandi valins mállíkans getur ekki keyrt verkfæri í aðskildum skrefum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType NoSplitErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1468868992 - NamedType 3026652631" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask uses the configured Chat Path and retains the provider HTTP status on failure. A Responses endpoint uses Responses input and tool definitions; non-authentication 4xx errors may include an allowlisted diagnostic reason.</source>
+          <target>Ask notar stillta spjallslóð og varðveitir HTTP-stöðu veitanda við villu. Responses-endapunktur notar Responses-inntak og verkfæraskilgreiningar; 4xx-villur sem tengjast ekki auðkenningu geta innihaldið greiningarástæðu úr leyfðum orðaforða.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ask notar stillta spjallslóð og varðveitir HTTP-stöðu veitanda við villu. Responses-endapunktur notar Responses-inntak og verkfæraskilgreiningar; 4xx-villur sem tengjast ekki auðkenningu geta innihaldið greiningarástæðu úr leyfðum orðaforða.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType ProviderRoutingNoteTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 1848437636" size-unit="char" translate="yes" xml:space="preserve">
           <source>a non-empty JSON string</source>
           <target>JSON-strengur sem er ekki tómur</target>
