@@ -6,24 +6,30 @@
 
 ## Purpose
 Chat with Business Central beside the open record, through Copilot, OpenAI, Azure OpenAI, Anthropic, Google Gemini,
-xAI or a custom model; chat providers, the MCP tool server and LLM prompt message types (README, public docs data).
+xAI or a custom model. This app supplies chat providers, integrations with Foundation's chat and MCP Tool Server,
+and LLM prompt message types (README, AGENTS.md).
 
 ## In scope
-- Chat providers and their setup, the in-BC chat, the tool server, `LLM.*` message types.
+- Chat providers and their setup, tool-calling integrations that consume Foundation's MCP Tool Server,
+  page extensions that add Foundation's chat FactBox, and `LLM.*` message types.
 
 ## Out of scope
 - Playbook execution and scheduling (Bifrost Orchestrator); LLM steps run inside playbooks there.
-- MCP server/gateway defects: reported to the MCP server's repository, never worked around here.
+- Foundation's shared chat infrastructure and MCP Tool Server: defects belong in Foundation.
+- The separate public MCP server/gateway: defects are reported to its repository, never worked around here.
   UNVERIFIED (from architect memory, 06.11 and 18.11.2026).
 
 ## Neighbours and ownership
-- Depends on Foundation 28.0.17 (app.json). Orchestrator calls `LLM.*` types as playbook steps.
+- Depends on Foundation 28.0.17 (app.json). Foundation owns the chat control add-in, FactBox and Focus pages,
+  chat management and permission gate, and MCP Tool Server; this app owns their provider and tool-calling
+  integrations and the page extensions that add the FactBox (AGENTS.md "What This Extension Does", README "Overview").
+- Orchestrator calls `LLM.*` types as playbook steps.
 - Secrets (API keys) live in Foundation's secret store (CLAUDE.md "Setup Page and Secrets").
 
 ## Standing design rules
 | Rule | Date | Source |
 |---|---|---|
-| `LLM.Prompt.Complete` is left out of the public MCP roster by design; its value is as an Orchestrator playbook step; never file "missing from roster" | 14.10.2026 | UNVERIFIED (memory foundation-design-rules, language-models#63) |
+| `LLM.Prompt.Complete` is left out of the public MCP roster by design; its value is as an Orchestrator playbook step; never file "missing from roster" | 14.10.2026 | [Gunnar's decision, language-models#63](https://github.com/businesscentralal/bc-origo-bifrost-language-models/issues/63#issuecomment-6172326431) |
 | No per-app HTTP workaround (`Allow HttpClient Requests` writes) | 15.10.2026 | UNVERIFIED (memory) |
 | Three-part names; new types need Gunnar's decision | 16.10 / 06.11.2026 | UNVERIFIED in this repo |
 | Icelandic XLF generated from `is-IS=` comments; fix the comment, regenerate | 14.10.2026 | UNVERIFIED (memory appsource-readiness-includes-translations) |
