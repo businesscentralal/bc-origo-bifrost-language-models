@@ -4,6 +4,12 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-12-05) - Stored-model Responses routing and prompt failures (#186)
+
+- Ask and Complete retain the configured Chat Path and Models Path when building their provider argument. Azure OpenAI and Custom LLM Responses endpoints receive native input parts for inline and staged text files.
+- Chat HTTP failures return safe metadata before leaving the client; Ask retains coded classification, HTTP status, run counters and allowlisted non-authentication 4xx reasons without reflecting provider bodies. Existing reasoning retry and image refusal consumers are preserved.
+- Extended test codeunit **96175** with stored-model dispatcher coverage for both locales, routing defaults, attachments, tool continuation, failure redaction and invalid Base64; MCP fixtures reuse **96087**. No new object IDs.
+
 ### Fixed (2026-11-30) - Tests: image-refusal assertions no longer depend on an empty model candidate list (#183)
 
 - Codeunit **96077** `LLM 135 Image Refusal Tests`: the vision fixture takes a code that sorts before every other model, so `GetImageCapableRoleCodes` (first three in code order) always names it, also on a populated demo tenant. Test-only; no product or message contract change, no new objects.

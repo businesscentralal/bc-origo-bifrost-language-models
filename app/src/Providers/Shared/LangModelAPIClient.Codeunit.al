@@ -77,6 +77,31 @@ codeunit 10035411 "LangModel API Client ori"
         Usage.FinishCall(TempEntry, Response, not ProviderBase.HasProviderError(Response), 200);
     end;
 
+    /// <summary>Returns a safe chat failure before an exception can discard the client instance's HTTP metadata.</summary>
+    [NonDebuggable]
+    procedure SendChatWithFailure(ChatUrl: Text; AuthHeaderName: Text; ApiKey: SecretText; TimeoutMs: Integer; RequestBody: JsonObject) Response: JsonObject
+    var
+        TempEntry: Record "LLM Usage Log ori" temporary;
+        Usage: Codeunit "LLM Usage Recorder ori";
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+        ChatProxy: Codeunit "LangModel Chat Proxy ori";
+        FailureStatus: Integer;
+    begin
+        Usage.BeginCall(TempEntry);
+        if not TrySendEndpoint(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody, Response) then begin
+            FailureStatus := LastChatFailureStatus;
+            if FailureStatus = 0 then
+                FailureStatus := -1;
+            Response := ProviderBase.BuildPromptError(FailureStatus, false, '', LastChatFailureReason);
+            if ChatProxy.NeedsReasoningOff(RequestBody, GetLastErrorText()) then
+                Response.Add('reasoningOffRequired', true);
+            ClearLastError();
+            Usage.FinishCall(TempEntry, Response, false, LastChatFailureStatus);
+            exit;
+        end;
+        Usage.FinishCall(TempEntry, Response, not ProviderBase.HasProviderError(Response), 200);
+    end;
+
     [TryFunction]
     [NonDebuggable]
     local procedure TrySendEndpoint(ChatUrl: Text; AuthHeaderName: Text; ApiKey: SecretText; TimeoutMs: Integer; RequestBody: JsonObject; var Response: JsonObject)

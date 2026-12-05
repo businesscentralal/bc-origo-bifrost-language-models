@@ -240,8 +240,14 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             end;
         end;
         ApiClient.LogLastRequest();
-        // Gemini chat uses the safe prompt error (status and a redacted reason) instead of a thrown text (#134).
-        if (XaiTransport or GeminiSafeTransport) and ProviderBaseHasError(Response) then begin
+        if Response.Contains('reasoningOffRequired') then begin
+            RequestBody.Add('reasoning_effort', 'none');
+            RememberReasoningOff(ExtraRequestFields);
+            if not TrySendToModel(ApiClient, ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody, Response) then
+                exit(BuildChatFailureResponse(ApiClient, GetLastErrorText()));
+            ApiClient.LogLastRequest();
+        end;
+        if ProviderBaseHasError(Response) then begin
             Response.WriteTo(Reply);
             exit(Reply);
         end;
@@ -472,7 +478,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             if GeminiSafeTransport then
                 Response := ApiClient.SendPromptToEndpoint(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody)
             else
-                Response := ApiClient.SendToEndpoint(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody);
+                Response := ApiClient.SendChatWithFailure(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody);
     end;
 
     local procedure ParseMessages(PayloadObject: JsonObject; var Messages: JsonArray)
@@ -705,6 +711,8 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     var
         ProviderBase: Codeunit "LangModel Prov. Base ori";
         ApiClient: Codeunit "LangModel API Client ori";
+        FileHandling: Codeunit "LangModel File Handling ori";
+        Failure: Text;
         PayloadObject: JsonObject;
         Input: JsonArray;
         Messages: JsonArray;
@@ -717,6 +725,9 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     begin
         if not PayloadObject.ReadFrom(PayloadJson) then
             exit(BuildErrorResponse('Invalid payload JSON.'));
+
+        if not FileHandling.AcceptFiles(PayloadObject, Failure) then
+            exit(Failure);
 
         ApiKey := Argument.GetApiKey();
         if ApiKey.IsEmpty() then
@@ -825,7 +836,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             exit(BuildChatFailureResponse(ApiClient, GetLastErrorText()));
         end;
         ApiClient.LogLastRequest();
-        if XaiTransport and ProviderBaseHasError(Response) then begin
+        if ProviderBaseHasError(Response) then begin
             Response.WriteTo(Reply);
             exit(Reply);
         end;
@@ -948,6 +959,17 @@ codeunit 10035412 "LangModel Chat Proxy ori"
         end;
     end;
 
+    /// <summary>Builds one-shot Responses input with native attachment parts and validates files before transport.</summary>
+    [NonDebuggable]
+    procedure BuildCompletionResponsesInput(Payload: JsonObject; Messages: JsonArray; var Input: JsonArray)
+    var
+        Message: JsonToken;
+    begin
+        foreach Message in Messages do
+            AppendChatMessageToResponsesInput(Input, Message);
+        AttachFilesToResponsesInput(Payload, Input);
+    end;
+
     local procedure AddResponsesInputItem(var Input: JsonArray; Role: Text; Content: Text)
     var
         Item: JsonObject;
@@ -960,6 +982,8 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     [NonDebuggable]
     local procedure AttachFilesToResponsesInput(Payload: JsonObject; var Input: JsonArray)
     var
+        Base64Convert: Codeunit "Base64 Convert";
+        FileHandling: Codeunit "LangModel File Handling ori";
         FilesToken: JsonToken;
         FileToken: JsonToken;
         LastToken: JsonToken;
@@ -989,11 +1013,15 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             if MimeType.StartsWith('image/') then begin
                 Block.Add('type', 'input_image');
                 Block.Add('image_url', 'data:' + MimeType + ';base64,' + GetTextProperty(FileObject, 'data'));
-            end else begin
-                Block.Add('type', 'input_file');
-                Block.Add('filename', GetTextProperty(FileObject, 'fileName'));
-                Block.Add('file_data', 'data:' + MimeType + ';base64,' + GetTextProperty(FileObject, 'data'));
-            end;
+            end else
+                if FileHandling.IsInlineTextMime(MimeType) then begin
+                    Block.Add('type', 'input_text');
+                    Block.Add('text', 'Attached file ' + GetTextProperty(FileObject, 'fileName') + ': ' + Base64Convert.FromBase64(GetTextProperty(FileObject, 'data')));
+                end else begin
+                    Block.Add('type', 'input_file');
+                    Block.Add('filename', GetTextProperty(FileObject, 'fileName'));
+                    Block.Add('file_data', 'data:' + MimeType + ';base64,' + GetTextProperty(FileObject, 'data'));
+                end;
             Content.Add(Block);
         end;
         LastMessage.Replace('content', Content);
