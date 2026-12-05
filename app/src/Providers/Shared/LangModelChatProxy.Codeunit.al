@@ -744,7 +744,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             AddResponsesInputItem(Input, 'system', SystemPrompt);
         foreach MessageToken in Messages do
             AppendChatMessageToResponsesInput(Input, MessageToken);
-        AttachFilesToResponsesInput(PayloadObject, Input);
+        AttachFilesToResponsesInput(PayloadObject, Input, InlineTextFiles);
 
         HasAllowedTools := AskPolicy.ReadAllowedTools(PayloadObject, AllowedTools);
         BuildResponsesToolDefinitions(ResponsesTools);
@@ -967,7 +967,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     begin
         foreach Message in Messages do
             AppendChatMessageToResponsesInput(Input, Message);
-        AttachFilesToResponsesInput(Payload, Input);
+        AttachFilesToResponsesInput(Payload, Input, true);
     end;
 
     local procedure AddResponsesInputItem(var Input: JsonArray; Role: Text; Content: Text)
@@ -980,7 +980,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     end;
 
     [NonDebuggable]
-    local procedure AttachFilesToResponsesInput(Payload: JsonObject; var Input: JsonArray)
+    local procedure AttachFilesToResponsesInput(Payload: JsonObject; var Input: JsonArray; InlineText: Boolean)
     var
         Base64Convert: Codeunit "Base64 Convert";
         FileHandling: Codeunit "LangModel File Handling ori";
@@ -1014,7 +1014,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
                 Block.Add('type', 'input_image');
                 Block.Add('image_url', 'data:' + MimeType + ';base64,' + GetTextProperty(FileObject, 'data'));
             end else
-                if FileHandling.IsInlineTextMime(MimeType) then begin
+                if InlineText and FileHandling.IsInlineTextMime(MimeType) then begin
                     Block.Add('type', 'input_text');
                     Block.Add('text', 'Attached file ' + GetTextProperty(FileObject, 'fileName') + ': ' + Base64Convert.FromBase64(GetTextProperty(FileObject, 'data')));
                 end else begin

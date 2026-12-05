@@ -243,12 +243,16 @@ codeunit 96175 "LLM 181 Responses Path Tests"
             Assert.IsTrue(Item.AsObject().Contains('name'), 'Flat Responses function definition.');
             Assert.IsFalse(Item.AsObject().Contains('function'), 'No nested chat function definition.');
         end;
-        if FileMode > 0 then begin
+        if (FileMode > 0) and ((MessageType = MessageType::"LLM.Prompt.Complete") or (Provider = Provider::"Custom LLM")) then begin
             Assert.IsTrue(BodyText.Contains('input_text'), 'Native Responses text part.');
             Assert.IsTrue(BodyText.Contains('HEKLA'), 'Decoded text reaches provider.');
             Assert.IsFalse(BodyText.Contains('SEVLTEE='), 'No encoded text payload.');
             Assert.IsFalse(BodyText.Contains('input_file'), 'Plain text is inline.');
-        end;
+        end else
+            if FileMode > 0 then begin
+                Assert.IsTrue(BodyText.Contains('input_file'), 'Ask retains the Responses file part.');
+                Assert.IsTrue(BodyText.Contains('SEVLTEE='), 'Native file part retains the bytes.');
+            end;
     end;
 
     local procedure VerifyRouting(Provider: Enum "Bifrost LangModel Prov. ori"; MessageType: Enum "Message Type ori"; Locale: Integer; BaseResponses: Boolean; ExplicitChat: Boolean)
