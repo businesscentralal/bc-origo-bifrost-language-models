@@ -16,6 +16,7 @@ codeunit 10035411 "LangModel API Client ori"
     var
         LastProviderReason: Text;
         LastChatFailureReason: Text;
+        LastChatFailureCode: Text;
         LastChatFailureStatus: Integer;
         LastOperation: Text[50];
         LastHttpMethod: Text[10];
@@ -101,6 +102,7 @@ codeunit 10035411 "LangModel API Client ori"
         HasPendingLog := false;
         LastChatFailureStatus := 0;
         LastChatFailureReason := '';
+        LastChatFailureCode := '';
         // A subscriber (tests) can answer the chat request instead of the provider; nothing leaves the service then.
         OnBeforeChatPostWithStatus(ChatUrl, RequestBody, Handled, MockStatus, ResponseText);
         if Handled and ((MockStatus < 200) or (MockStatus > 299)) then begin
@@ -162,6 +164,13 @@ codeunit 10035411 "LangModel API Client ori"
         exit(HttpStatus <> 0);
     end;
 
+    /// <summary>Returns chat failure metadata plus its sanitized non-authentication provider code.</summary>
+    procedure GetLastChatFailure(var HttpStatus: Integer; var ProviderReason: Text; var ProviderErrorCode: Text): Boolean
+    begin
+        ProviderErrorCode := LastChatFailureCode;
+        exit(GetLastChatFailure(HttpStatus, ProviderReason));
+    end;
+
     [NonDebuggable]
     local procedure RememberChatFailure(HttpStatus: Integer; ResponseText: Text)
     var
@@ -169,8 +178,11 @@ codeunit 10035411 "LangModel API Client ori"
     begin
         LastChatFailureStatus := HttpStatus;
         LastChatFailureReason := '';
-        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then
+        LastChatFailureCode := '';
+        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then begin
             LastChatFailureReason := ProviderBase.ReadProviderReason(ResponseText);
+            LastChatFailureCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
+        end;
     end;
 
     /// <summary>Sends a one-shot prompt with safe failure metadata and no provider error text.</summary>

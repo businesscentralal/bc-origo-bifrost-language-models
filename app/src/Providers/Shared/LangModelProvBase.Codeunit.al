@@ -246,7 +246,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
                 ReceivedText := ResponsesStageReceivedTxt + ' ' + ReceivedText;
         end;
         if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then
-            if Response.Get('providerReason', ReasonToken) then begin
+            if Response.Get('providerReason', ReasonToken) or Response.Get('chatProviderReason', ReasonToken) then begin
                 ProviderReason := RedactProviderReason(JsonValueText(ReasonToken));
                 if ProviderReason <> '' then
                     MessageText := StrSubstNo(PromptReasonTxt, MessageText, ProviderReason);
@@ -763,7 +763,10 @@ codeunit 10035410 "LangModel Prov. Base ori"
     begin
         ProviderErrorCode := '';
         if Response.Contains('providerStatus') then
-            HttpStatus := Response.GetInteger('providerStatus');
+            HttpStatus := Response.GetInteger('providerStatus')
+        else
+            if Response.Contains('chatProviderStatus') then
+                HttpStatus := Response.GetInteger('chatProviderStatus');
         if Response.Contains('httpBlocked') then
             HttpBlocked := Response.GetBoolean('httpBlocked');
         if Response.Contains('providerErrorCode') then
@@ -918,6 +921,8 @@ codeunit 10035410 "LangModel Prov. Base ori"
         TempChatArg."Language Model SystemId" := BifrostLanguageModel.SystemId;
         TempChatArg."Base URL" := BifrostLanguageModel."Base URL";
         TempChatArg.Model := BifrostLanguageModel.Model;
+        TempChatArg."Chat Path" := BifrostLanguageModel."Chat Path";
+        TempChatArg."Models Path" := BifrostLanguageModel."Models Path";
         TempChatArg."Timeout Ms" := BifrostLanguageModel."Timeout Seconds" * 1000;
         TempChatArg."Max Tokens" := BifrostLanguageModel."Max Tokens";
         TempChatArg."Context Tokens" := BifrostLanguageModel.GetContextTokens();

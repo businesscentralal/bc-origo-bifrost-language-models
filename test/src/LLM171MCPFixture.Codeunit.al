@@ -19,6 +19,13 @@ codeunit 96087 "LLM 171 MCP Fixture"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"LangModel API Client ori", 'OnBeforePromptPost', '', false, false)]
     local procedure Prompt(Url: Text; RequestBody: JsonObject; var Handled: Boolean; var Sent: Boolean; var HttpStatus: Integer; var HttpBlocked: Boolean; var ResponseText: Text)
     begin
+        if Url.StartsWith('https://example.invalid/x186-fixture/') then begin
+            Handled := true;
+            Sent := true;
+            HttpBlocked := false;
+            AnswerResponses(Url, RequestBody, HttpStatus, ResponseText);
+            exit;
+        end;
         if not Url.StartsWith(FixtureUrlTok) then
             exit;
         Handled := true;
@@ -30,10 +37,36 @@ codeunit 96087 "LLM 171 MCP Fixture"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"LangModel API Client ori", 'OnBeforeChatPostWithStatus', '', false, false)]
     local procedure Chat(Url: Text; RequestBody: JsonObject; var Handled: Boolean; var HttpStatus: Integer; var ResponseText: Text)
     begin
+        if Url.StartsWith('https://example.invalid/x186-fixture/') then begin
+            Handled := true;
+            AnswerResponses(Url, RequestBody, HttpStatus, ResponseText);
+            exit;
+        end;
         if not Url.StartsWith(FixtureUrlTok) then
             exit;
         Handled := true;
         Answer(Url, RequestBody, HttpStatus, ResponseText);
+    end;
+
+    local procedure AnswerResponses(Url: Text; RequestBody: JsonObject; var HttpStatus: Integer; var ResponseText: Text)
+    var
+        RequestText: Text;
+    begin
+        // Reserved invalid-host fixture. Reject an incorrect transport before returning the expected answer.
+        RequestBody.WriteTo(RequestText);
+        HttpStatus := 400;
+        ResponseText := '{"error":{"message":"unsupported parameter input X186SENSITIVE"}}';
+        if not Url.Contains('/openai/v1/responses') or not RequestBody.Contains('input') or
+           not RequestBody.Contains('max_output_tokens') or RequestBody.Contains('messages')
+        then
+            exit;
+        if Url.Contains('/fail/') then
+            exit;
+        HttpStatus := 200;
+        if Url.Contains('/tool/') and not RequestText.Contains('function_call_output') then
+            ResponseText := '{"output":[{"type":"function_call","call_id":"x186","name":"who_am_i","arguments":"{}"}],"usage":{"input_tokens":11,"output_tokens":7}}'
+        else
+            ResponseText := '{"output":[{"type":"message","content":[{"type":"output_text","text":"HEKLA"}]}],"usage":{"input_tokens":13,"output_tokens":5}}';
     end;
 
     local procedure Answer(Url: Text; RequestBody: JsonObject; var HttpStatus: Integer; var ResponseText: Text)

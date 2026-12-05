@@ -266,7 +266,7 @@ codeunit 96071 "LLM Staging Files Tests"
         MessageObject.Add('content', 'Read the file');
         Messages.Add(MessageObject);
         Payload.Add('messages', Messages);
-        FileObject.Add('data', 'c3RhZ2VkIGZpbGU=');
+        FileObject.Add('data', 'JVBERi0xLjQKc3RhZ2VkIGZpbGU=');
         FileObject.Add('fileName', 'fixture.pdf');
         FileObject.Add('mimeType', 'application/pdf');
         Files.Add(FileObject);
@@ -293,7 +293,7 @@ codeunit 96071 "LLM Staging Files Tests"
         UnbindSubscription(Mock);
         // [THEN] The outgoing body carries file bytes, not only the text question.
         Assert.AreEqual(1, Mock.GetCallCount(), ResultText);
-        Assert.IsTrue(Mock.GetBody(1).Contains('c3RhZ2VkIGZpbGU='), 'provider request retains attachment bytes');
+        Assert.IsTrue(Mock.GetBody(1).Contains('JVBERi0xLjQKc3RhZ2VkIGZpbGU='), 'provider request retains attachment bytes');
         Assert.IsTrue(Mock.GetBody(1).Contains('application/pdf'), 'provider request retains MIME type');
     end;
 

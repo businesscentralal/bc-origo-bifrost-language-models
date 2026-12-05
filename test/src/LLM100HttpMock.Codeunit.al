@@ -10,6 +10,8 @@ codeunit 96044 "LLM 100 HTTP Mock"
 
     var
         ResponseBody: Text;
+        NextResponseBody: Text;
+        NextResponseStatus: Integer;
         Bodies: List of [Text];
         ResponseStatus: Integer;
         Urls: List of [Text];
@@ -19,6 +21,8 @@ codeunit 96044 "LLM 100 HTTP Mock"
     begin
         ResponseBody := NewResponseBody;
         ResponseStatus := 0;
+        NextResponseBody := '';
+        NextResponseStatus := 0;
         Clear(Bodies);
         Clear(Urls);
     end;
@@ -28,6 +32,43 @@ codeunit 96044 "LLM 100 HTTP Mock"
     begin
         Configure(NewResponseBody);
         ResponseStatus := NewStatus;
+    end;
+
+    /// <summary>Configures the answer after a tool round without discarding the captured first request.</summary>
+    procedure ConfigureNext(NewStatus: Integer; NewResponseBody: Text)
+    begin
+        NextResponseStatus := NewStatus;
+        NextResponseBody := NewResponseBody;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"LangModel API Client ori", 'OnBeforeChatPostWithStatus', '', false, false)]
+    local procedure ChatStatus(Url: Text; RequestBody: JsonObject; var Handled: Boolean; var HttpStatus: Integer; var ResponseText: Text)
+    begin
+        if (ResponseStatus = 0) and (NextResponseStatus = 0) then
+            exit;
+        Urls.Add(Url);
+        Capture(RequestBody, Handled, ResponseText);
+        HttpStatus := 200;
+        if ResponseStatus <> 0 then
+            HttpStatus := ResponseStatus;
+        if (Bodies.Count() > 1) and (NextResponseStatus <> 0) then
+            HttpStatus := NextResponseStatus;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"LangModel API Client ori", 'OnBeforePromptPost', '', false, false)]
+    local procedure Prompt(Url: Text; RequestBody: JsonObject; var Handled: Boolean; var Sent: Boolean; var HttpStatus: Integer; var HttpBlocked: Boolean; var ResponseText: Text)
+    begin
+        Urls.Add(Url);
+        Capture(RequestBody, Handled, ResponseText);
+        Sent := true;
+        HttpBlocked := false;
+        HttpStatus := 200;
+        if ResponseStatus <> 0 then
+            HttpStatus := 200;
+        if ResponseStatus <> 0 then
+            HttpStatus := ResponseStatus;
+        if (Bodies.Count() > 1) and (NextResponseStatus <> 0) then
+            HttpStatus := NextResponseStatus;
     end;
 
     /// <summary>Number of requests captured since Configure.</summary>
@@ -101,5 +142,7 @@ codeunit 96044 "LLM 100 HTTP Mock"
         Bodies.Add(BodyText);
         Handled := true;
         ResponseText := ResponseBody;
+        if (Bodies.Count() > 1) and (NextResponseBody <> '') then
+            ResponseText := NextResponseBody;
     end;
 }
