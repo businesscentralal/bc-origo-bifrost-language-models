@@ -315,6 +315,8 @@ codeunit 96175 "LLM 181 Responses Path Tests"
         Assert.AreEqual(0, Response.GetInteger('deniedToolCalls'), Describe(Response));
         if Status <> 200 then
             Assert.IsTrue(Response.GetText('received').Contains(Format(Status, 0, 9)), Describe(Response));
+        if Status = 400 then
+            Assert.AreEqual('400 invalid_request_error', Response.GetText('received'), 'Status plus sanitized provider code.');
         if (Status = 400) or (Status = 429) then
             Assert.IsTrue(Response.GetText('error').Contains('unsupported parameter input'), 'Allowlisted diagnostic reason.');
         if Status in [401, 403, 503] then

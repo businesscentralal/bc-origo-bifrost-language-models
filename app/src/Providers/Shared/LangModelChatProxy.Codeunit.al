@@ -240,13 +240,6 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             end;
         end;
         ApiClient.LogLastRequest();
-        if Response.Contains('reasoningOffRequired') then begin
-            RequestBody.Add('reasoning_effort', 'none');
-            RememberReasoningOff(ExtraRequestFields);
-            if not TrySendToModel(ApiClient, ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody, Response) then
-                exit(BuildChatFailureResponse(ApiClient, GetLastErrorText()));
-            ApiClient.LogLastRequest();
-        end;
         if ProviderBaseHasError(Response) then begin
             Response.WriteTo(Reply);
             exit(Reply);
@@ -478,7 +471,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             if GeminiSafeTransport then
                 Response := ApiClient.SendPromptToEndpoint(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody)
             else
-                Response := ApiClient.SendChatWithFailure(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody);
+                Response := ApiClient.SendToEndpoint(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody);
     end;
 
     local procedure ParseMessages(PayloadObject: JsonObject; var Messages: JsonArray)
@@ -594,10 +587,13 @@ codeunit 10035412 "LangModel Chat Proxy ori"
         ErrorObject: JsonObject;
         HttpStatus: Integer;
         ProviderReason: Text;
+        ProviderErrorCode: Text;
     begin
         ErrorObject.Add('error', ErrorMessage);
-        if ApiClient.GetLastChatFailure(HttpStatus, ProviderReason) then begin
+        if ApiClient.GetLastChatFailure(HttpStatus, ProviderReason, ProviderErrorCode) then begin
             ErrorObject.Add('chatProviderStatus', HttpStatus);
+            if ProviderErrorCode <> '' then
+                ErrorObject.Add('providerErrorCode', ProviderErrorCode);
             if ProviderReason <> '' then
                 ErrorObject.Add('chatProviderReason', ProviderReason);
         end;

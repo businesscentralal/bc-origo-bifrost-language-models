@@ -16,6 +16,7 @@ codeunit 10035411 "LangModel API Client ori"
     var
         LastProviderReason: Text;
         LastChatFailureReason: Text;
+        LastChatFailureCode: Text;
         LastChatFailureStatus: Integer;
         LastOperation: Text[50];
         LastHttpMethod: Text[10];
@@ -77,31 +78,6 @@ codeunit 10035411 "LangModel API Client ori"
         Usage.FinishCall(TempEntry, Response, not ProviderBase.HasProviderError(Response), 200);
     end;
 
-    /// <summary>Returns a safe chat failure before an exception can discard the client instance's HTTP metadata.</summary>
-    [NonDebuggable]
-    procedure SendChatWithFailure(ChatUrl: Text; AuthHeaderName: Text; ApiKey: SecretText; TimeoutMs: Integer; RequestBody: JsonObject) Response: JsonObject
-    var
-        TempEntry: Record "LLM Usage Log ori" temporary;
-        Usage: Codeunit "LLM Usage Recorder ori";
-        ProviderBase: Codeunit "LangModel Prov. Base ori";
-        ChatProxy: Codeunit "LangModel Chat Proxy ori";
-        FailureStatus: Integer;
-    begin
-        Usage.BeginCall(TempEntry);
-        if not TrySendEndpoint(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody, Response) then begin
-            FailureStatus := LastChatFailureStatus;
-            if FailureStatus = 0 then
-                FailureStatus := -1;
-            Response := ProviderBase.BuildPromptError(FailureStatus, false, '', LastChatFailureReason);
-            if ChatProxy.NeedsReasoningOff(RequestBody, GetLastErrorText()) then
-                Response.Add('reasoningOffRequired', true);
-            ClearLastError();
-            Usage.FinishCall(TempEntry, Response, false, LastChatFailureStatus);
-            exit;
-        end;
-        Usage.FinishCall(TempEntry, Response, not ProviderBase.HasProviderError(Response), 200);
-    end;
-
     [TryFunction]
     [NonDebuggable]
     local procedure TrySendEndpoint(ChatUrl: Text; AuthHeaderName: Text; ApiKey: SecretText; TimeoutMs: Integer; RequestBody: JsonObject; var Response: JsonObject)
@@ -126,6 +102,7 @@ codeunit 10035411 "LangModel API Client ori"
         HasPendingLog := false;
         LastChatFailureStatus := 0;
         LastChatFailureReason := '';
+        LastChatFailureCode := '';
         // A subscriber (tests) can answer the chat request instead of the provider; nothing leaves the service then.
         OnBeforeChatPostWithStatus(ChatUrl, RequestBody, Handled, MockStatus, ResponseText);
         if Handled and ((MockStatus < 200) or (MockStatus > 299)) then begin
@@ -187,6 +164,13 @@ codeunit 10035411 "LangModel API Client ori"
         exit(HttpStatus <> 0);
     end;
 
+    /// <summary>Returns chat failure metadata plus its sanitized non-authentication provider code.</summary>
+    procedure GetLastChatFailure(var HttpStatus: Integer; var ProviderReason: Text; var ProviderErrorCode: Text): Boolean
+    begin
+        ProviderErrorCode := LastChatFailureCode;
+        exit(GetLastChatFailure(HttpStatus, ProviderReason));
+    end;
+
     [NonDebuggable]
     local procedure RememberChatFailure(HttpStatus: Integer; ResponseText: Text)
     var
@@ -194,8 +178,11 @@ codeunit 10035411 "LangModel API Client ori"
     begin
         LastChatFailureStatus := HttpStatus;
         LastChatFailureReason := '';
-        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then
+        LastChatFailureCode := '';
+        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then begin
             LastChatFailureReason := ProviderBase.ReadProviderReason(ResponseText);
+            LastChatFailureCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
+        end;
     end;
 
     /// <summary>Sends a one-shot prompt with safe failure metadata and no provider error text.</summary>
