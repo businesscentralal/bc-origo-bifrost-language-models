@@ -1,5 +1,7 @@
 # Bifrost Language Models — Agent Context
 
+> **Story writers and checkers:** read [docs/big-picture.md](docs/big-picture.md) first: scope, neighbours, standing design rules with date and source, and what a story in this repository must always state. The cross-app rules are on the portfolio page in the private support repository.
+
 This file gives AI agents the big-picture context needed to work in this repository correctly and safely.
 Project rules (object ids, naming, secrets, setup) are in `.claude/CLAUDE.md`; read both.
 
