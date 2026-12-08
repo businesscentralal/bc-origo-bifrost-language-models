@@ -95,6 +95,8 @@ Each provider answers `GetDefaultContextTokens` (32,000 Custom LLM, 128,000 Open
   Issue #135: **96077** `LLM 135 Image Refusal Tests` (an image refused by a model that cannot read images is a coded InvalidParameter naming the model and a roleCode that takes images).
   Reserved in Claude-owned PR #66: **96032** `LLM Prompt Compl Perm Tests`. Free: 96005-96008, 96035-96199.
 
+- Issue #189: codeunit **10035449** `LangModel App Status ori`; test codeunit **96089** `LangModel 189 Status Tests`, mock codeunit **96090** and enumextension **96091** `LangModel 189 Status Mock`.
+
 ### Testing the chat of every provider
 - `tools/Set-TestLanguageModels.ps1` creates one language model per provider from `%USERPROFILE%\.bifrost\test-language-models.json`
   (outside every repo; it names where each key is, never the key) and stores the keys through **Test.LanguageModel.Set**.

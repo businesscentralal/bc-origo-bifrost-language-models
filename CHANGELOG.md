@@ -4,6 +4,13 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Added (2026-12-08) - Language Models setup status (#189)
+
+- Requires Foundation 28.0.22.0 and reports the caller's assigned or default model, provider access and HTTP permission to Help.Apps.Get. Reads are local and do not use credentials, contact providers or change setup.
+- Detail lists three setup steps and a note about chat assignments and interactive Copilot sessions, in English and Icelandic. Ready callers are directed to Help.MessageTypes.Get.
+- New codeunit **10035449** `LangModel App Status ori` and test codeunit **96089** `LangModel 189 Status Tests`, metadata-only test mock codeunit **96090** and enumextension **96091**; the read, full and chat permission sets cover the subscriber.
+
+
 ### Fixed (2026-12-05) - Stored-model Responses routing and prompt failures (#186)
 
 - Ask and Complete retain the configured Chat Path and Models Path when building their provider argument. Azure OpenAI and Custom LLM Responses endpoints receive native input parts for inline and staged text files.

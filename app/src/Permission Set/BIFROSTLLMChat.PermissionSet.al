@@ -14,6 +14,7 @@ permissionset 10035398 "BIFROST LLM Chat ori"
     Caption = 'Bifrost LLM Chat', MaxLength = 30, Comment = 'is-IS=Bifröst LLM-spjall';
 
     Permissions =
+        codeunit "LangModel App Status ori" = X,
         codeunit "LLM Usage Recorder ori" = X,
         codeunit "LLM Usage Copilot ori" = X,
         codeunit "LLM Staging Files ori" = X,
