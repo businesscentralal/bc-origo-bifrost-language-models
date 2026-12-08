@@ -20,7 +20,7 @@ codeunit 96089 "LangModel 189 Status Tests"
         Result: JsonObject;
     begin
         Initialize();
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1033);
         AssertStatus(Result, false);
         AssertStep(Result, 0, 'MODEL', false);
         Assert.AreNotEqual('', TextOf(Result, 'nextStep'), 'A missing model has an action.');
@@ -34,7 +34,7 @@ codeunit 96089 "LangModel 189 Status Tests"
     begin
         Initialize();
         CreateModel(Enum::"Bifrost LangModel Prov. ori"::"Custom LLM", '', true);
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1033);
         AssertStatus(Result, false);
         AssertStep(Result, 0, 'MODEL', false);
         AssertStep(Result, 1, 'ACCESS', false);
@@ -48,7 +48,7 @@ codeunit 96089 "LangModel 189 Status Tests"
     begin
         Initialize();
         CreateModel(Enum::"Bifrost LangModel Prov. ori"::"Custom LLM", 'https://example.invalid/x189/', true);
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1033);
         AssertStatus(Result, false);
         AssertStep(Result, 0, 'MODEL', true);
         AssertStep(Result, 1, 'ACCESS', false);
@@ -64,7 +64,7 @@ codeunit 96089 "LangModel 189 Status Tests"
     begin
         Initialize();
         CreateModel(Enum::"Bifrost LangModel Prov. ori"::"Status Mock", '', true);
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1033);
         AssertStatus(Result, true);
         AssertStep(Result, 0, 'MODEL', true);
         AssertStep(Result, 1, 'ACCESS', true);
@@ -84,7 +84,7 @@ codeunit 96089 "LangModel 189 Status Tests"
     begin
         Initialize();
         CreateModel(Enum::"Bifrost LangModel Prov. ori"::"Status Mock", '', false);
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1033);
         AssertStatus(Result, false);
     end;
 
@@ -103,7 +103,7 @@ codeunit 96089 "LangModel 189 Status Tests"
             UserSetup.Insert(false);
         UserSetup."Bifrost Language Model Code" := 'X189';
         UserSetup.Modify(false);
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1033);
         AssertStatus(Result, true);
     end;
 
@@ -119,7 +119,7 @@ codeunit 96089 "LangModel 189 Status Tests"
     begin
         Initialize();
         CreateModel(Enum::"Bifrost LangModel Prov. ori"::"Status Mock", '', true);
-        Result := Execute('');
+        Result := Execute('', 1033);
         Assert.IsTrue(Result.Get('ready', Token), 'Overview contains ready bucket.');
         foreach EntryToken in Token.AsArray() do begin
             Entry := EntryToken.AsObject();
@@ -140,7 +140,7 @@ codeunit 96089 "LangModel 189 Status Tests"
         Serialized: Text;
     begin
         Initialize();
-        Result := Execute('Bifrost Foundation');
+        Result := Execute('Bifrost Foundation', 1033);
         Result.WriteTo(Serialized);
         Assert.IsFalse(Serialized.Contains('Choose a language model and provider'), 'Never answer for Foundation.');
         Assert.IsFalse(Serialized.Contains('Veldu mállíkan og veitanda'), 'Never answer for Foundation in Icelandic.');
@@ -154,23 +154,18 @@ codeunit 96089 "LangModel 189 Status Tests"
         Result: JsonObject;
         Token: JsonToken;
         Step: JsonObject;
-        PreviousLanguage: Integer;
     begin
         Initialize();
-        PreviousLanguage := GlobalLanguage();
-        GlobalLanguage(1033);
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1033);
         Result.Get('setupSteps', Token);
         Token.AsArray().Get(0, Token);
         Step := Token.AsObject();
         Assert.AreEqual('Choose a language model and provider', TextOf(Step, 'name'), 'English step.');
-        GlobalLanguage(1039);
-        Result := Execute('Bifrost Language Models');
+        Result := Execute('Bifrost Language Models', 1039);
         Result.Get('setupSteps', Token);
         Token.AsArray().Get(0, Token);
         Step := Token.AsObject();
         Assert.AreEqual('Veldu mállíkan og veitanda', TextOf(Step, 'name'), 'Icelandic step.');
-        GlobalLanguage(PreviousLanguage);
     end;
 
     local procedure Initialize()
@@ -197,7 +192,8 @@ codeunit 96089 "LangModel 189 Status Tests"
         Model.Insert(false);
     end;
 
-    local procedure Execute(Subject: Text): JsonObject
+    /// <summary>Dispatches Help.Apps.Get in an explicit language; Dispatcher.Execute would always use the tenant default language.</summary>
+    local procedure Execute(Subject: Text; WindowsLanguageId: Integer): JsonObject
     var
         Dispatcher: Codeunit "Dispatcher ori";
         Request: BigText;
@@ -206,9 +202,12 @@ codeunit 96089 "LangModel 189 Status Tests"
         ResponseText: Text;
         Root: JsonObject;
         Token: JsonToken;
+        NoTaskId: Guid;
+        MessageId: Guid;
+        ResponseTime: Duration;
     begin
         Request.AddText('{}');
-        Dispatcher.Execute(Enum::"Message Type ori"::"Help.Apps.Get", Enum::"Message Version ori"::"1.0", CopyStr(Subject, 1, 250), '', 'text/json', Request, Response, ContentType);
+        Dispatcher.EnqueueAndProcess(Enum::"Message Type ori"::"Help.Apps.Get", Enum::"Message Version ori"::"1.0", CopyStr(Subject, 1, 250), '', 'text/json', Request, NoTaskId, WindowsLanguageId, MessageId, Response, ContentType, ResponseTime);
         Response.GetSubText(ResponseText, 1);
         Assert.IsTrue(Root.ReadFrom(ResponseText), 'Dispatcher response is JSON.');
         Assert.AreEqual('Success', TextOf(Root, 'status'), ResponseText);
