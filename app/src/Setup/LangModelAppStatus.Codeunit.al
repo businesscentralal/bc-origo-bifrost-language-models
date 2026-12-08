@@ -10,7 +10,14 @@ codeunit 10035449 "LangModel App Status ori"
     Access = Internal;
     InherentPermissions = X;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Help Apps Events ori", OnGetAppStatus, '', false, false)]
+    local procedure OnGetAppStatus(AppId: Guid; Detail: Boolean; var AppStatus: Codeunit "Help App Status ori")
     var
+        Model: Record "Bifrost Language Model ori";
+        AppInfo: ModuleInfo;
+        ModelReady: Boolean;
+        AccessReady: Boolean;
+        HttpReady: Boolean;
         ModelStepTxt: Label 'Choose a language model and provider', Comment = 'is-IS=Veldu mállíkan og veitanda';
         ModelActionTxt: Label 'Open Language Models, configure a provider and endpoint, and choose a default model or assign one to your user.', Comment = 'is-IS=Opnaðu Mállíkön, stilltu veitanda og endapunkt og veldu sjálfgefið líkan eða úthlutaðu þér líkani.';
         AccessStepTxt: Label 'Configure provider access', Comment = 'is-IS=Stilltu aðgang að veitanda';
@@ -20,14 +27,6 @@ codeunit 10035449 "LangModel App Status ori"
         ReadyTxt: Label 'Read the available message types before sending a prompt.', Comment = 'is-IS=Lestu tiltækar skilaboðategundir áður en þú sendir fyrirmæli.';
         ScopeTxt: Label 'Status uses your assigned model, then the default model. Chat also needs a user model assignment and chat permissions. Copilot prompts need an interactive client session.', Comment = 'is-IS=Staðan notar úthlutað líkan þitt, annars sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.';
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Help Apps Events ori", OnGetAppStatus, '', false, false)]
-    local procedure OnGetAppStatus(AppId: Guid; Detail: Boolean; var AppStatus: Codeunit "Help App Status ori")
-    var
-        Model: Record "Bifrost Language Model ori";
-        AppInfo: ModuleInfo;
-        ModelReady: Boolean;
-        AccessReady: Boolean;
-        HttpReady: Boolean;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
         if AppId <> AppInfo.Id() then

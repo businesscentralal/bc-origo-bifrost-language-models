@@ -909,53 +909,53 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Ógilt svar barst frá LLM API.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel API Client ori - NamedType InvalidResponseErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 1160059302" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Enter a shared or personal API key for the selected model in Bifrost App Secrets. For Copilot, activate the Bifrost capability on Copilot &amp; agent capabilities.</source>
-          <target>Skráðu sameiginlegan eða persónulegan API-lykil valda líkansins í leyndarmálum forrita Bifröst. Fyrir Copilot skaltu virkja Bifröst á síðunni Copilot &amp; agent capabilities.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Skráðu sameiginlegan eða persónulegan API-lykil valda líkansins í leyndarmálum forrita Bifröst. Fyrir Copilot skaltu virkja Bifröst á síðunni Copilot &amp; agent capabilities.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType AccessActionTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 1316544250" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Configure provider access</source>
-          <target>Stilltu aðgang að veitanda</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Stilltu aðgang að veitanda</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType AccessStepTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 1186908418" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Allow HTTP requests for Bifrost Language Models in Extension Management, Configure. Copilot does not need this setting.</source>
-          <target>Leyfðu HTTP-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun, Stilla. Copilot þarf ekki þessa stillingu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leyfðu HTTP-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun, Stilla. Copilot þarf ekki þessa stillingu.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType HttpActionTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 1900930974" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Allow provider HTTP requests</source>
-          <target>Leyfðu HTTP-beiðnir til veitanda</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Leyfðu HTTP-beiðnir til veitanda</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType HttpStepTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 1311660219" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Open Language Models, configure a provider and endpoint, and choose a default model or assign one to your user.</source>
-          <target>Opnaðu Mállíkön, stilltu veitanda og endapunkt og veldu sjálfgefið líkan eða úthlutaðu þér líkani.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu Mállíkön, stilltu veitanda og endapunkt og veldu sjálfgefið líkan eða úthlutaðu þér líkani.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType ModelActionTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 946970111" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 946970111" size-unit="char" translate="yes" xml:space="preserve">
           <source>Choose a language model and provider</source>
           <target>Veldu mállíkan og veitanda</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Veldu mállíkan og veitanda</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType ModelStepTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ModelStepTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 645831373" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 1311660219" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open Language Models, configure a provider and endpoint, and choose a default model or assign one to your user.</source>
+          <target>Opnaðu Mállíkön, stilltu veitanda og endapunkt og veldu sjálfgefið líkan eða úthlutaðu þér líkani.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnaðu Mállíkön, stilltu veitanda og endapunkt og veldu sjálfgefið líkan eða úthlutaðu þér líkani.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ModelActionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 1316544250" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Configure provider access</source>
+          <target>Stilltu aðgang að veitanda</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Stilltu aðgang að veitanda</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType AccessStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 1160059302" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a shared or personal API key for the selected model in Bifrost App Secrets. For Copilot, activate the Bifrost capability on Copilot &amp; agent capabilities.</source>
+          <target>Skráðu sameiginlegan eða persónulegan API-lykil valda líkansins í leyndarmálum forrita Bifröst. Fyrir Copilot skaltu virkja Bifröst á síðunni Copilot &amp; agent capabilities.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skráðu sameiginlegan eða persónulegan API-lykil valda líkansins í leyndarmálum forrita Bifröst. Fyrir Copilot skaltu virkja Bifröst á síðunni Copilot &amp; agent capabilities.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType AccessActionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 1900930974" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allow provider HTTP requests</source>
+          <target>Leyfðu HTTP-beiðnir til veitanda</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leyfðu HTTP-beiðnir til veitanda</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType HttpStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 1186908418" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Allow HTTP requests for Bifrost Language Models in Extension Management, Configure. Copilot does not need this setting.</source>
+          <target>Leyfðu HTTP-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun, Stilla. Copilot þarf ekki þessa stillingu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Leyfðu HTTP-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun, Stilla. Copilot þarf ekki þessa stillingu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType HttpActionTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 645831373" size-unit="char" translate="yes" xml:space="preserve">
           <source>Read the available message types before sending a prompt.</source>
           <target>Lestu tiltækar skilaboðategundir áður en þú sendir fyrirmæli.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Lestu tiltækar skilaboðategundir áður en þú sendir fyrirmæli.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType ReadyTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ReadyTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1344738886 - NamedType 3812260238" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 3812260238" size-unit="char" translate="yes" xml:space="preserve">
           <source>Status uses your assigned model, then the default model. Chat also needs a user model assignment and chat permissions. Copilot prompts need an interactive client session.</source>
           <target>Staðan notar úthlutað líkan þitt, annars sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Staðan notar úthlutað líkan þitt, annars sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - NamedType ScopeTxt</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2369826372 - Method 3174596470 - NamedType 3128834846" size-unit="char" translate="yes" xml:space="preserve">
           <source>Thinking...</source>
