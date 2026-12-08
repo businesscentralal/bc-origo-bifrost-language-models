@@ -73,6 +73,7 @@ codeunit 10035449 "LangModel App Status ori"
     begin
         if not Model.ReadPermission() or not UserSetup.ReadPermission() then
             exit;
+        Model.ReadIsolation := IsolationLevel::ReadCommitted;
         Model.SetLoadFields(Code, "Chat Provider", "Base URL", Model);
         UserSetup.SetLoadFields("Bifrost Language Model Code");
         if UserSetup.Get(UserSecurityId()) then
