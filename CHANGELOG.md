@@ -4,6 +4,8 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+## [28.0.7] - 2026-12-09
+
 ### Added (2026-12-08) - Language Models setup status (#189)
 
 - Requires Foundation 28.0.22.0 and reports the caller's assigned or default model, provider access and HTTP permission to Help.Apps.Get. Reads are local and do not use credentials, contact providers or change setup.
