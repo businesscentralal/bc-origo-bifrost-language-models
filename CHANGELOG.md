@@ -12,6 +12,7 @@ All notable changes to Bifrost Language Models are documented here.
 - **Usage record row**: the `LLM usage` row has no HTTP method, reads "Usage record for provider call (entry N)" and points at the call row (new usage log field 29 **Provider Call Entry No.**).
 - **Usage recording is now OFF by default.** New field **Record LLM Usage** (`Record Usage`, field 4) on `LLM Usage Setup ori`; install inserts it as false and the upgrade sets it to false once (upgrade tag `ORI-LM-197-USAGE-RECORDING-OFF`). Switch it on in LLM Usage Setup. When off there is no usage row, no usage Request Log row and no `ORI-LM-USAGE` telemetry; provider-call rows, compression and retention are unchanged. LLM Usage Log and LLM Usage Daily show a notification with an action that opens the setup. Existing usage rows are kept.
 - New codeunits **10035450** `LLM Usage Notice ori` and **10035451** `LLM Call Log ori`; tests **96177** `LLM 197 Anthropic Opus Tests`, mock **96176**.
+## [28.0.7] - 2026-12-09
 
 ### Added (2026-12-08) - Language Models setup status (#189)
 
