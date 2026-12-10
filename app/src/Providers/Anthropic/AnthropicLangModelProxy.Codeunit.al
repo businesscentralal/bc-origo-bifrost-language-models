@@ -24,6 +24,14 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         LastHttpStatus: Integer;
         LastProviderErrorCode: Text;
         LastProviderReason: Text;
+        LastCallDuration: Duration;
+        LastCallUrl: Text;
+        LastRequestText: Text;
+        LastResponseText: Text;
+        CallOperation: Text[100];
+        RetriedWithoutThinking: Boolean;
+        MessagesOpTok: Label 'messages', Locked = true;
+        MessagesRetryOpTok: Label 'messages (retry without thinking)', Locked = true;
         AnthropicVersionTok: Label '2023-06-01', Locked = true;
         MessagesPathTok: Label '%1/v1/messages', Locked = true;
         ModelsPathTok: Label '%1/v1/models?limit=100', Locked = true;
@@ -229,6 +237,7 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         AnthropicResults: JsonArray;
         UserMessage: JsonObject;
         MessagesToken: JsonToken;
+        ToolsToken: JsonToken;
         Model: Text;
         SystemPrompt: Text;
         ApiKey: SecretText;
@@ -245,7 +254,11 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         if StateObject.Get('messages', MessagesToken) then
             Messages := MessagesToken.AsArray();
         HasAllowedTools := AskPolicy.ReadAllowedTools(StateObject, AllowedTools);
-        BuildToolDefinitions(AnthropicTools);
+        // #197: round 2 replays the tools round 1 sent when the state carries them; older states rebuild them.
+        if StateObject.Get('tools', ToolsToken) and ToolsToken.IsArray() then
+            AnthropicTools := ToolsToken.AsArray()
+        else
+            BuildToolDefinitions(AnthropicTools);
 
         ConvertToolResults(ToolResultsJson, AnthropicResults);
         UserMessage.Add('role', 'user');
@@ -271,21 +284,35 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         UsageObject: JsonObject;
         UsageToken: JsonToken;
         Reply: Text;
+        HistoryBefore: Text;
+        Sent: Boolean;
     begin
+        HistoryBefore := MessagesText(Messages);
         ChatUtils.CompactOlderToolResults(Messages, 5, 500);
         // The budget follows the model's context size (#40).
         ChatUtils.TrimMessageHistory(Messages, TurnGuard.HistoryBudgetChars(ContextTokens, MaxTokens, AnthropicTools));
         RemoveOrphanedToolMessages(Messages);
+        // #197: a thinking block is bound to the exact prefix it was produced for. When the history was edited, every
+        // thinking block goes with the edit; an unedited history is replayed byte for byte.
+        if ContainsThinking(Messages) and (MessagesText(Messages) <> HistoryBefore) then
+            StripThinking(Messages);
 
-        RequestBody.Add('model', Model);
-        RequestBody.Add('max_tokens', MaxTokens);
-        if SystemPrompt <> '' then
-            RequestBody.Add('system', SystemPrompt);
-        RequestBody.Add('messages', Messages);
-        if AnthropicTools.Count() > 0 then
-            RequestBody.Add('tools', AnthropicTools);
+        BuildRequestBody(RequestBody, Messages, AnthropicTools, Model, SystemPrompt, MaxTokens);
+        CallOperation := MessagesOpTok;
+        Sent := SendMessagesWithUsage(BaseUrl, ApiKey, TimeoutMs, RequestBody, Response);
+        // #197: Anthropic refuses a thinking replay with a 400 about the signature: retry once without thinking blocks.
+        if not Sent then
+            if IsThinkingReplayRefusal() and ContainsThinking(Messages) and not RetriedWithoutThinking then begin
+                RetriedWithoutThinking := true;
+                StripThinking(Messages);
+                Clear(RequestBody);
+                BuildRequestBody(RequestBody, Messages, AnthropicTools, Model, SystemPrompt, MaxTokens);
+                CallOperation := MessagesRetryOpTok;
+                Sent := SendMessagesWithUsage(BaseUrl, ApiKey, TimeoutMs, RequestBody, Response);
+            end;
+        RetriedWithoutThinking := false;
 
-        if not SendMessagesWithUsage(BaseUrl, ApiKey, TimeoutMs, RequestBody, Response) then begin
+        if not Sent then begin
             // #125 AC03: an HTTP failure keeps its status, a sanitised error code and a redacted 4xx reason, as Complete does.
             if LastHttpStatus <> 0 then begin
                 ClearLastError();
@@ -307,7 +334,7 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
                 UsageObject := UsageToken.AsObject();
 
         if GetText(Response, 'stop_reason') = 'tool_use' then
-            exit(BuildToolCallsResponse(ContentToken.AsArray(), Messages, Model, SystemPrompt, UsageObject));
+            exit(BuildToolCallsResponse(ContentToken.AsArray(), Messages, Model, SystemPrompt, AnthropicTools, UsageObject));
 
         Reply := ExtractText(Response);
         // Figures stated without a tool call in this turn get one follow-up asking the model to verify them (#40).
@@ -345,7 +372,7 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
     begin
         LastHttpStatus := HttpStatus;
         LastProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
-        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then
+        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then
             LastProviderReason := ProviderBase.ReadProviderReason(ResponseText);
     end;
 
@@ -353,11 +380,16 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
     var
         TempEntry: Record "LLM Usage Log ori" temporary;
         Usage: Codeunit "LLM Usage Recorder ori";
+        CallNo: Integer;
         Succeeded: Boolean;
     begin
         Usage.BeginCall(TempEntry);
         Succeeded := TrySendMessages(BaseUrl, ApiKey, TimeoutMs, RequestBody, Response);
-        Usage.FinishCall(TempEntry, Response, Succeeded, LastHttpStatus);
+        if Succeeded and (LastHttpStatus = 0) then
+            LastHttpStatus := 200;
+        // #197 AC04: every provider round has its own Request Log row, success or failure; bodies only in request debug mode.
+        CallNo := Usage.QueueCall(CallOperation, LastCallUrl, LastHttpStatus, LastCallDuration, LastProviderErrorCode, LastProviderReason, LastRequestText, LastResponseText);
+        Usage.FinishCall(TempEntry, Response, Succeeded, LastHttpStatus, CallNo, LastProviderErrorCode, LastProviderReason);
         exit(Succeeded);
     end;
 
@@ -386,6 +418,10 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         LastHttpStatus := 0;
         LastProviderErrorCode := '';
         LastProviderReason := '';
+        LastCallDuration := 0;
+        LastRequestText := '';
+        LastResponseText := '';
+        LastCallUrl := StrSubstNo(MessagesPathTok, BaseUrl);
         // A subscriber (tests) can answer the request instead of the provider; nothing leaves the service then.
         OnBeforeMessagesPost(BaseUrl, RequestBody, Handled, ResponseText);
         if Handled then begin
@@ -395,6 +431,7 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         end;
         OnBeforeMessagesPostWithStatus(BaseUrl, RequestBody, Handled, HttpStatus, ResponseText);
         if Handled then begin
+            LastHttpStatus := HttpStatus;
             if (HttpStatus < 200) or (HttpStatus > 299) then begin
                 KeepSafeFailure(HttpStatus, ResponseText);
                 Error(ApiStatusErr, Format(HttpStatus), '');
@@ -416,22 +453,25 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         HttpClientVar.Timeout(TimeoutMs);
 
         RequestUrl := StrSubstNo(MessagesPathTok, BaseUrl);
+        LastRequestText := RequestText;
         StartTime := CurrentDateTime();
-        if not HttpClientVar.Post(RequestUrl, HttpContent, HttpResponse) then
+        if not HttpClientVar.Post(RequestUrl, HttpContent, HttpResponse) then begin
+            LastCallDuration := CurrentDateTime() - StartTime;
             Error(CallFailedErr, GetLastErrorText());
+        end;
 
         HttpResponse.Content.ReadAs(ResponseText);
+        LastCallDuration := CurrentDateTime() - StartTime;
+        LastHttpStatus := HttpResponse.HttpStatusCode();
 
         if not HttpResponse.IsSuccessStatusCode() then begin
             KeepSafeFailure(HttpResponse.HttpStatusCode(), ResponseText);
             Error(ApiStatusErr, Format(HttpResponse.HttpStatusCode()), GetErrorDetail(ResponseText));
         end;
 
+        LastResponseText := ResponseText;
         if not Response.ReadFrom(ResponseText) then
             Error(InvalidResponseErr);
-
-        LogApiCall('messages', 'POST', RequestUrl,
-            HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime, RequestText, ResponseText);
     end;
 
     /// <summary>
@@ -584,7 +624,7 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         end;
     end;
 
-    local procedure BuildToolCallsResponse(ContentArray: JsonArray; Messages: JsonArray; Model: Text; SystemPrompt: Text; Usage: JsonObject) ResponseJson: Text
+    local procedure BuildToolCallsResponse(ContentArray: JsonArray; Messages: JsonArray; Model: Text; SystemPrompt: Text; AnthropicTools: JsonArray; Usage: JsonObject) ResponseJson: Text
     var
         ResponseObject: JsonObject;
         ToolCalls: JsonArray;
@@ -612,6 +652,8 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         StateObject.Add('messages', Messages);
         StateObject.Add('model', Model);
         StateObject.Add('systemPrompt', SystemPrompt);
+        if AnthropicTools.Count() > 0 then
+            StateObject.Add('tools', AnthropicTools);
         if HasAllowedTools then
             AskPolicy.WriteAllowedTools(AllowedTools, StateObject);
         StateObject.WriteTo(StateText);
@@ -764,6 +806,90 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
         for i := 0 to Messages.Count() - 1 do begin
             Messages.Get(i, Token);
             NewMessages.Add(Token);
+        end;
+        Messages := NewMessages;
+    end;
+
+    local procedure BuildRequestBody(var RequestBody: JsonObject; Messages: JsonArray; AnthropicTools: JsonArray; Model: Text; SystemPrompt: Text; MaxTokens: Integer)
+    begin
+        RequestBody.Add('model', Model);
+        RequestBody.Add('max_tokens', MaxTokens);
+        if SystemPrompt <> '' then
+            RequestBody.Add('system', SystemPrompt);
+        RequestBody.Add('messages', Messages);
+        if AnthropicTools.Count() > 0 then
+            RequestBody.Add('tools', AnthropicTools);
+    end;
+
+    local procedure MessagesText(Messages: JsonArray) Result: Text
+    begin
+        Messages.WriteTo(Result);
+    end;
+
+    /// <summary>True when the last failure is a 400 whose provider reason names a thinking block or a signature.</summary>
+    local procedure IsThinkingReplayRefusal(): Boolean
+    var
+        Reason: Text;
+    begin
+        if LastHttpStatus <> 400 then
+            exit(false);
+        Reason := LowerCase(LastProviderReason);
+        exit(Reason.Contains('thinking') or Reason.Contains('signature'));
+    end;
+
+    local procedure ContainsThinking(Messages: JsonArray): Boolean
+    var
+        MessageToken: JsonToken;
+        ContentToken: JsonToken;
+        BlockToken: JsonToken;
+    begin
+        foreach MessageToken in Messages do
+            if MessageToken.IsObject() then
+                if MessageToken.AsObject().Get('content', ContentToken) and ContentToken.IsArray() then
+                    foreach BlockToken in ContentToken.AsArray() do
+                        if BlockToken.IsObject() then
+                            if GetText(BlockToken.AsObject(), 'type') in ['thinking', 'redacted_thinking'] then
+                                exit(true);
+        exit(false);
+    end;
+
+    /// <summary>Removes every thinking and redacted_thinking block; text and tool_use blocks are kept.</summary>
+    local procedure StripThinking(var Messages: JsonArray)
+    var
+        NewMessages: JsonArray;
+        NewContent: JsonArray;
+        MessageToken: JsonToken;
+        ContentToken: JsonToken;
+        BlockToken: JsonToken;
+        MessageObject: JsonObject;
+        NewMessage: JsonObject;
+        MessageKey: Text;
+        ValueToken: JsonToken;
+    begin
+        foreach MessageToken in Messages do begin
+            if not MessageToken.IsObject() then begin
+                NewMessages.Add(MessageToken);
+                continue;
+            end;
+            MessageObject := MessageToken.AsObject();
+            if not (MessageObject.Get('content', ContentToken) and ContentToken.IsArray()) then begin
+                NewMessages.Add(MessageToken);
+                continue;
+            end;
+            Clear(NewContent);
+            foreach BlockToken in ContentToken.AsArray() do
+                if not (BlockToken.IsObject() and (GetText(BlockToken.AsObject(), 'type') in ['thinking', 'redacted_thinking'])) then
+                    NewContent.Add(BlockToken);
+            if NewContent.Count() = 0 then
+                continue;
+            Clear(NewMessage);
+            foreach MessageKey in MessageObject.Keys() do begin
+                MessageObject.Get(MessageKey, ValueToken);
+                if MessageKey <> 'content' then
+                    NewMessage.Add(MessageKey, ValueToken);
+            end;
+            NewMessage.Add('content', NewContent);
+            NewMessages.Add(NewMessage);
         end;
         Messages := NewMessages;
     end;

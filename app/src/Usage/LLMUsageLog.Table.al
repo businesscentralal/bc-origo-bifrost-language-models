@@ -104,6 +104,16 @@ table 10035440 "LLM Usage Log ori"
         {
             Caption = 'Output Price per 1M', Comment = 'is-IS=Verð á milljón úttakstákna';
         }
+        field(28; "Error Reason"; Text[250])
+        {
+            Caption = 'Error Reason', Comment = 'is-IS=Ástæða villu';
+            ToolTip = 'Specifies the provider error type and message of a failed call. Provider error text only; never prompt or response content.', Comment = 'is-IS=Tilgreinir villutegund og skilaboð veitu fyrir misheppnað kall. Aðeins villutexti veitu; aldrei efni kvaðningar eða svars.';
+        }
+        field(29; "Call Request Log Entry No."; BigInteger)
+        {
+            Caption = 'Provider Call Entry No.', Comment = 'is-IS=Færslunr. veitukalls';
+            ToolTip = 'Specifies the Request Log entry of the provider call that this usage record describes.', Comment = 'is-IS=Tilgreinir færslu beiðniskrár fyrir veitukallið sem þessi notkunarskrá lýsir.';
+        }
     }
     keys
     {

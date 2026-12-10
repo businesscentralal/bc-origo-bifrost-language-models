@@ -178,4 +178,10 @@ page 10035440 "LLM Usage Log ori"
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        UsageNotice: Codeunit "LLM Usage Notice ori";
+    begin
+        UsageNotice.ShowIfRecordingOff();
+    end;
 }

@@ -29,5 +29,23 @@ codeunit 10035391 "Copilot Upgrade ori"
         Install.ClaimChatProvider();
         Install.InitAskSetup();
         Install.InitUsageSetup();
+        SetUsageRecordingOff();
+    end;
+
+    /// <summary>#197: the new Record Usage switch is false on every existing company, once.</summary>
+    local procedure SetUsageRecordingOff()
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
+        UpgradeTag: Codeunit "Upgrade Tag";
+        UsageOffTagTok: Label 'ORI-LM-197-USAGE-RECORDING-OFF', Locked = true;
+    begin
+        if UpgradeTag.HasUpgradeTag(UsageOffTagTok) then
+            exit;
+        if UsageSetup.Get() then
+            if UsageSetup."Record Usage" then begin
+                UsageSetup."Record Usage" := false;
+                UsageSetup.Modify(true);
+            end;
+        UpgradeTag.SetUpgradeTag(UsageOffTagTok);
     end;
 }

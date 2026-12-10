@@ -47,6 +47,7 @@ codeunit 10035390 "Copilot Install ori"
         if not UsageSetup.Get() then begin
             UsageSetup.Init();
             UsageSetup."Compress After Days" := 30;
+            UsageSetup."Record Usage" := false;
             UsageSetup.Insert(true);
         end;
     end;

@@ -27,8 +27,24 @@ table 10035442 "LLM Usage Setup ori"
             Caption = 'Keep User in Daily Totals', Comment = 'is-IS=Geyma notanda í dagsamtölum';
             ToolTip = 'Specifies whether compressed rows retain the user identity. Off by default.', Comment = 'is-IS=Tilgreinir hvort þjappaðar færslur geymi auðkenni notanda. Sjálfgefið er slökkt.';
         }
+        field(4; "Record Usage"; Boolean)
+        {
+            Caption = 'Record LLM Usage', Comment = 'is-IS=Skrá notkun mállíkana';
+            InitValue = false;
+            ToolTip = 'Specifies whether every language model call writes a usage row, a metadata-only Request Log row and telemetry. Off by default; the provider-call Request Log rows are written either way.', Comment = 'is-IS=Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur veitukalla eru skráðar hvort sem er.';
+        }
     }
     keys { key(PK; "Primary Key") { Clustered = true; } }
+
+    /// <summary>True when usage recording is switched on for the company. Off by default (#197).</summary>
+    internal procedure IsRecordingEnabled(): Boolean
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
+    begin
+        if not UsageSetup.Get() then
+            exit(false);
+        exit(UsageSetup."Record Usage");
+    end;
 
     /// <summary>Creates the company setup with the default compression period when absent.</summary>
     internal procedure EnsureDefault()

@@ -16,6 +16,11 @@ page 10035442 "LLM Usage Setup ori"
     {
         area(Content)
         {
+            group(Recording)
+            {
+                Caption = 'Recording', Comment = 'is-IS=Skráning';
+                field("Record Usage"; Rec."Record Usage") { ApplicationArea = All; }
+            }
             group(Compression)
             {
                 Caption = 'Compression', Comment = 'is-IS=Þjöppun';
