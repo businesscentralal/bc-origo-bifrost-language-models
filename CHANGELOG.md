@@ -4,6 +4,8 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+- #199: CI: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started (port of iceland#394). A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise Test fails after 10 minutes (5 with no new log line) and Default after 20 minutes (10 with no new log line), with a clear message. Patched fixture `tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1` registered in `.AL-Go/settings.json` fullBuildPatterns. CI tooling only; no new object IDs.
+
 ### Fixed (2026-12-10) - Anthropic tool round after thinking, provider reasons in the logs, usage recording off by default (#197)
 
 - **Anthropic round 2**: the conversation state now carries the `tools` round 1 sent, and round 2 replays them instead of rebuilding. When history compaction or trimming edits earlier messages, every `thinking` / `redacted_thinking` block is dropped with the edit; an unedited history is replayed byte for byte. A 400 whose reason names a thinking block or signature is retried **once** with the thinking blocks stripped (the retry has its own Request Log row, operation `messages (retry without thinking)`).
