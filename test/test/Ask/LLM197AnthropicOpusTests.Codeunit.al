@@ -147,6 +147,21 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
     end;
 
     [Test]
+    procedure UsageLogPage_DistinguishesUsageRecordFromProviderCall()
+    var
+        UsageLog: Record "LLM Usage Log ori";
+        UsageLogPage: TestPage "LLM Usage Log ori";
+    begin
+        // Story #197 AC05 | Risk: the page shows an ambiguous Request Log Entry No. and hides the provider call.
+        UsageLogPage.OpenView();
+        Assert.IsTrue(UsageLogPage."Call Request Log Entry No.".Visible(), 'Provider Call Entry No. is on the page.');
+        Assert.IsTrue(UsageLogPage."Error Reason".Visible(), 'Error Reason is on the page.');
+        Assert.AreEqual('Usage Record Entry No.', UsageLog.FieldCaption("Request Log Entry No."), 'The own-row field is a usage record.');
+        Assert.AreEqual('Provider Call Entry No.', UsageLog.FieldCaption("Call Request Log Entry No."), 'The call reference names the provider call.');
+        UsageLogPage.Close();
+    end;
+
+    [Test]
     procedure UsageRow_IsARecord_NoMethod_LinksCall()
     var
         UsageLog: Record "LLM Usage Log ori";
