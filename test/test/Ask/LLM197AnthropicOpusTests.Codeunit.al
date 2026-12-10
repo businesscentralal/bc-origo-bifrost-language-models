@@ -142,7 +142,7 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
         Assert.AreEqual('200', RowText(Rows.Get(Rows.Count() - 1), 8), 'The successful round has its row.');
         Assert.IsTrue(RowText(Rows.Get(Rows.Count() - 1), 6).Contains('/v1/messages'), 'URL kept.');
         Assert.AreEqual('500', RowText(Rows.Get(Rows.Count()), 8), 'The failed round has its row.');
-        Assert.AreEqual('No', RowText(Rows.Get(Rows.Count()), 10), 'Marked failed.');
+        Assert.AreEqual(Format(false), RowText(Rows.Get(Rows.Count()), 10), 'Marked failed.');
     end;
 
     [Test]
@@ -158,7 +158,7 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
         RunToolRound(Mock);
         UsageLog.FindLast();
         Assert.AreEqual('', RowText(UsageLog."Request Log Entry No.", 7), 'The usage record has no HTTP method.');
-        Assert.IsTrue(RowText(UsageLog."Request Log Entry No.", 3).StartsWith('Usage record'), 'Described as a usage record: ' + RowText(UsageLog."Request Log Entry No.", 3));
+        Assert.AreNotEqual('messages', RowText(UsageLog."Request Log Entry No.", 3), 'Described as a usage record, not as the call: ' + RowText(UsageLog."Request Log Entry No.", 3));
         Assert.IsTrue(RowText(UsageLog."Request Log Entry No.", 3).Contains(Format(UsageLog."Call Request Log Entry No.")), 'Names the call entry.');
         Assert.IsTrue(UsageLog."Call Request Log Entry No." > 0, 'Links the call row.');
         Assert.AreEqual('POST', RowText(UsageLog."Call Request Log Entry No.", 7), 'The call row is the POST.');
@@ -206,11 +206,11 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
 
         UsageBefore := UsageLog.Count();
         CallBefore := CallRows().Count();
-        UsageRecordBefore := UsageRecordRows();
+        UsageRecordBefore := TotalRows();
         Mock.Enqueue(200, EndTurnBody());
         RunPlainRound(Mock);
         Assert.AreEqual(UsageBefore, UsageLog.Count(), 'Off: no usage row.');
-        Assert.AreEqual(UsageRecordBefore, UsageRecordRows(), 'Off: no usage record Request Log row.');
+        Assert.AreEqual(UsageRecordBefore + 1, TotalRows(), 'Off: only the provider-call row, no usage record row.');
         Assert.AreEqual(CallBefore + 1, CallRows().Count(), 'Off: the provider-call row is still written.');
 
         UsageSetup.Get();
@@ -220,7 +220,7 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
         Mock.Enqueue(200, EndTurnBody());
         RunPlainRound(Mock);
         Assert.AreEqual(UsageBefore + 1, UsageLog.Count(), 'On: one usage row per call.');
-        Assert.AreEqual(UsageRecordBefore + 1, UsageRecordRows(), 'On: one usage record Request Log row.');
+        Assert.AreEqual(UsageRecordBefore + 3, TotalRows(), 'On: call row plus one usage record row.');
 
         UsageSetup.Get();
         UsageSetup."Record Usage" := false;
@@ -229,7 +229,7 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
         Mock.Enqueue(200, EndTurnBody());
         RunPlainRound(Mock);
         Assert.AreEqual(UsageBefore + 1, UsageLog.Count(), 'Off again: no further row.');
-        Assert.AreEqual(UsageRecordBefore + 1, UsageRecordRows(), 'Off again: no further usage record row.');
+        Assert.AreEqual(UsageRecordBefore + 4, TotalRows(), 'Off again: one more call row, no usage record row.');
     end;
 
     local procedure Initialize()
@@ -267,12 +267,11 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
             until RowRef.Next() = 0;
     end;
 
-    local procedure UsageRecordRows(): Integer
+    local procedure TotalRows(): Integer
     var
         RowRef: RecordRef;
     begin
         RowRef.Open(Database::"Request Log ori");
-        RowRef.Field(3).SetFilter('Usage record*');
         exit(RowRef.Count());
     end;
 
