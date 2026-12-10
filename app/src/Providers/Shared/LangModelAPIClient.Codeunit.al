@@ -28,9 +28,7 @@ codeunit 10035411 "LangModel API Client ori"
         LastErrorText: Text;
         LastHttpStatus: Integer;
         LastElapsed: Duration;
-        LastIsSuccess: Boolean;
         HasPendingLog: Boolean;
-        ServiceNameTok: Label 'LLM', Locked = true;
         BearerTok: Label 'Bearer %1', Locked = true;
         CallFailedErr: Label 'Could not reach the LLM API. %1', Comment = '%1 = error detail, is-IS=Náði ekki sambandi við LLM API. %1';
         ApiStatusErr: Label 'LLM API returned status %1. %2', Comment = '%1 = status code, %2 = detail, is-IS=LLM API skilaði stöðu %1. %2';
@@ -109,13 +107,13 @@ codeunit 10035411 "LangModel API Client ori"
         OnBeforeChatPostWithStatus(ChatUrl, RequestBody, Handled, MockStatus, ResponseText);
         if Handled and ((MockStatus < 200) or (MockStatus > 299)) then begin
             RememberChatFailure(MockStatus, ResponseText);
-            BufferLog('chat/completions', 'POST', ChatUrl, '', '', '', MockStatus, 0, false);
+            BufferLog('chat/completions', 'POST', ChatUrl, '', '', '', MockStatus, 0);
             Error(ApiStatusErr, Format(MockStatus), GetErrorDetail(ResponseText));
         end;
         if not Handled then
             OnBeforeChatPost(ChatUrl, RequestBody, Handled, ResponseText);
         if Handled then begin
-            BufferLog('chat/completions', 'POST', ChatUrl, '', '', '', 200, 0, true);
+            BufferLog('chat/completions', 'POST', ChatUrl, '', '', '', 200, 0);
             if not Response.ReadFrom(ResponseText) then
                 Error(InvalidResponseErr);
             exit;
@@ -137,7 +135,7 @@ codeunit 10035411 "LangModel API Client ori"
         StartTime := CurrentDateTime();
         if not HttpClientVar.Post(ChatUrl, HttpContent, HttpResponse) then begin
             BufferLog('chat/completions', 'POST', ChatUrl, RequestText, '',
-                GetLastErrorText(), 0, CurrentDateTime() - StartTime, false);
+                GetLastErrorText(), 0, CurrentDateTime() - StartTime);
             Error(CallFailedErr, GetLastErrorText());
         end;
 
@@ -145,13 +143,13 @@ codeunit 10035411 "LangModel API Client ori"
 
         if not HttpResponse.IsSuccessStatusCode() then begin
             BufferLog('chat/completions', 'POST', ChatUrl, RequestText, ResponseText,
-                GetErrorDetail(ResponseText), HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime, false);
+                GetErrorDetail(ResponseText), HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime);
             RememberChatFailure(HttpResponse.HttpStatusCode(), ResponseText);
             Error(ApiStatusErr, Format(HttpResponse.HttpStatusCode()), GetErrorDetail(ResponseText));
         end;
 
         BufferLog('chat/completions', 'POST', ChatUrl, RequestText, ResponseText,
-            '', HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime, true);
+            '', HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime);
 
         if not Response.ReadFrom(ResponseText) then
             Error(InvalidResponseErr);
@@ -716,7 +714,7 @@ codeunit 10035411 "LangModel API Client ori"
         exit(CopyStr(ResponseText, 1, 1000));
     end;
 
-    local procedure BufferLog(Operation: Text[50]; HttpMethod: Text[10]; RequestUrl: Text; RequestText: Text; ResponseText: Text; ErrorText: Text; HttpStatus: Integer; Elapsed: Duration; IsSuccess: Boolean)
+    local procedure BufferLog(Operation: Text[50]; HttpMethod: Text[10]; RequestUrl: Text; RequestText: Text; ResponseText: Text; ErrorText: Text; HttpStatus: Integer; Elapsed: Duration)
     begin
         LastOperation := Operation;
         LastHttpMethod := HttpMethod;
@@ -726,7 +724,6 @@ codeunit 10035411 "LangModel API Client ori"
         LastErrorText := ErrorText;
         LastHttpStatus := HttpStatus;
         LastElapsed := Elapsed;
-        LastIsSuccess := IsSuccess;
         HasPendingLog := true;
     end;
 }
