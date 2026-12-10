@@ -4,6 +4,14 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Fixed (2026-12-10) - Anthropic tool round after thinking, provider reasons in the logs, usage recording off by default (#197)
+
+- **Anthropic round 2**: the conversation state now carries the `tools` round 1 sent, and round 2 replays them instead of rebuilding. When history compaction or trimming edits earlier messages, every `thinking` / `redacted_thinking` block is dropped with the edit; an unedited history is replayed byte for byte. A 400 whose reason names a thinking block or signature is retried **once** with the thinking blocks stripped (the retry has its own Request Log row, operation `messages (retry without thinking)`).
+- **Reasons shown**: every failed provider call stores the provider `error.type` and a redacted `error.message` in the Request Log row and in the new field **Error Reason** (usage log, field 28); `Error Code` reads e.g. `HTTP_400 INVALID_REQUEST_ERROR`. The redaction vocabulary gained the Anthropic protocol words (signature, thinking, block, tool_use, tool_result, ...). Sanitized reasons are retained for 5xx failures as well as 4xx; 401/403 bodies stay hidden.
+- **One Request Log row per provider round** (Anthropic, OpenAI-style, Gemini and prompt calls), success or failure, written when the outermost scope ends; request/response bodies still need request debug mode.
+- **Usage record row**: the `LLM usage` row has no HTTP method, reads "Usage record for provider call (entry N)" and points at the call row (new usage log field 29 **Provider Call Entry No.**).
+- **Usage recording is now OFF by default.** New field **Record LLM Usage** (`Record Usage`, field 4) on `LLM Usage Setup ori`; install inserts it as false and the upgrade sets it to false once (upgrade tag `ORI-LM-197-USAGE-RECORDING-OFF`). Fresh installs mark this migration complete, so a later upgrade preserves an administrator's explicit enabled setting. Switch it on in LLM Usage Setup. When off there is no usage row, no usage Request Log row and no `ORI-LM-USAGE` telemetry; provider-call rows, compression and retention are unchanged. LLM Usage Log and LLM Usage Daily show a notification with an action that opens the setup. Existing usage rows are kept.
+- New codeunits **10035450** `LLM Usage Notice ori` and **10035451** `LLM Call Log ori`; tests **96177** `LLM 197 Anthropic Opus Tests`, mock **96176**.
 ## [28.0.7] - 2026-12-09
 
 ### Added (2026-12-08) - Language Models setup status (#189)

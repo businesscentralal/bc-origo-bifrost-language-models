@@ -100,4 +100,10 @@ page 10035441 "LLM Usage Daily ori"
             }
         }
     }
+    trigger OnOpenPage()
+    var
+        UsageNotice: Codeunit "LLM Usage Notice ori";
+    begin
+        UsageNotice.ShowIfRecordingOff();
+    end;
 }

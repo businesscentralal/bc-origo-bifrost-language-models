@@ -14,8 +14,13 @@ codeunit 10035440 "LLM Usage Recorder ori"
         TempContext: Record "LLM Usage Log ori" temporary;
         TempPending: Record "LLM Usage Log ori" temporary;
         PendingStatuses: Dictionary of [BigInteger, Integer];
+        UsageRecordLbl: Label 'Usage record for provider call (entry %1)', Comment = '%1 = Request Log entry number of the provider call, is-IS=Notkunarskrá fyrir veitukall (færsla %1)';
+        UsageRecordNoCallLbl: Label 'Usage record for provider call', Comment = 'is-IS=Notkunarskrá fyrir veitukall';
         ScopeDepth: Integer;
         SequenceNo: BigInteger;
+        PendingCalls: JsonArray;
+        CallCounter: Integer;
+        CallEntryNos: Dictionary of [Integer, BigInteger];
 
     /// <summary>Resolves call metadata without retaining the prompt, response or credentials.</summary>
     [InherentPermissions(PermissionObjectType::TableData, Database::"Bifrost Language Model ori", 'R', InherentPermissionsScope::Both)]
@@ -65,22 +70,93 @@ codeunit 10035440 "LLM Usage Recorder ori"
     /// <summary>Persists only numeric usage and controlled failure codes; response content is never stored.</summary>
     procedure FinishCall(var TempEntry: Record "LLM Usage Log ori" temporary; Response: JsonObject; Success: Boolean; HttpStatus: Integer)
     begin
+        FinishCall(TempEntry, Response, Success, HttpStatus, 0, '', '');
+    end;
+
+    /// <summary>As above; also keeps the provider-call Request Log entry and, for a failure, the provider error type and reason (#197).</summary>
+    procedure FinishCall(var TempEntry: Record "LLM Usage Log ori" temporary; Response: JsonObject; Success: Boolean; HttpStatus: Integer; CallNo: Integer; ErrorType: Text; ErrorReason: Text)
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
+        CallLog: Codeunit "LLM Call Log ori";
+    begin
+        // #197: usage recording is off by default; nothing is buffered, logged or sent to telemetry then.
+        if not UsageSetup.IsRecordingEnabled() then
+            exit;
         TempEntry."Duration Ms" := CurrentDateTime() - TempEntry."Called At";
         TempEntry.Success := Success;
         TempEntry."Usage Not Reported" := true;
+        TempEntry."Call Request Log Entry No." := CallNo;
         if Success then
             ReadUsage(Response, TempEntry)
         else
             if HttpStatus = 0 then
                 TempEntry."Error Code" := 'TRANSPORT_OR_INVALID_RESPONSE'
             else
-                TempEntry."Error Code" := CopyStr('HTTP_' + Format(HttpStatus, 0, 9), 1, MaxStrLen(TempEntry."Error Code"));
+                TempEntry."Error Code" := CopyStr(CallLog.ErrorDetail(HttpStatus, ErrorType, ''), 1, MaxStrLen(TempEntry."Error Code"));
+        if not Success then
+            TempEntry."Error Reason" := CopyStr(CallLog.ErrorDetail(HttpStatus, ErrorType, ErrorReason), 1, MaxStrLen(TempEntry."Error Reason"));
         TempEntry.Cost := (TempEntry."Input Tokens" * TempEntry."Input Price per 1M" + TempEntry."Output Tokens" * TempEntry."Output Price per 1M") / 1000000;
         SequenceNo += 1;
         TempPending := TempEntry;
         TempPending."Entry No." := SequenceNo;
         TempPending.Insert();
         PendingStatuses.Add(SequenceNo, HttpStatus);
+    end;
+
+    /// <summary>
+    /// Queues the Request Log row of one provider round (#197 AC04) and returns its call number. The row is written when the
+    /// outermost scope ends, because provider rounds run inside try functions that cannot insert. Always queued, whether or
+    /// not usage recording is on. Outside a scope the row is written at once.
+    /// </summary>
+    procedure QueueCall(Operation: Text; RequestUrl: Text; HttpStatus: Integer; Elapsed: Duration; ErrorType: Text; ErrorReason: Text; RequestText: Text; ResponseText: Text): Integer
+    var
+        CallLog: Codeunit "LLM Call Log ori";
+        Call: JsonObject;
+    begin
+        CallCounter += 1;
+        if ScopeDepth = 0 then begin
+            CallEntryNos.Set(CallCounter, CallLog.WriteCall(CopyStr(Operation, 1, 100), RequestUrl, HttpStatus, Elapsed, ErrorType, ErrorReason, RequestText, ResponseText));
+            exit(CallCounter);
+        end;
+        Call.Add('no', CallCounter);
+        Call.Add('operation', Operation);
+        Call.Add('url', RequestUrl);
+        Call.Add('status', HttpStatus);
+        Call.Add('elapsed', Format(Elapsed, 0, 9));
+        Call.Add('type', ErrorType);
+        Call.Add('reason', ErrorReason);
+        Call.Add('request', RequestText);
+        Call.Add('response', ResponseText);
+        PendingCalls.Add(Call);
+        exit(CallCounter);
+    end;
+
+    local procedure WritePendingCalls()
+    var
+        CallLog: Codeunit "LLM Call Log ori";
+        CallToken: JsonToken;
+        Call: JsonObject;
+        Elapsed: Duration;
+    begin
+        foreach CallToken in PendingCalls do begin
+            Call := CallToken.AsObject();
+            Evaluate(Elapsed, Call.GetText('elapsed'), 9);
+            CallEntryNos.Set(Call.GetInteger('no'), CallLog.WriteCall(CopyStr(Call.GetText('operation'), 1, 100), Call.GetText('url'), Call.GetInteger('status'), Elapsed,
+                Call.GetText('type'), Call.GetText('reason'), Call.GetText('request'), Call.GetText('response')));
+        end;
+        Clear(PendingCalls);
+    end;
+
+    /// <summary>Links the newest buffered usage row to the Request Log entry of the provider call it records (#197).</summary>
+    procedure LinkLastCall(CallNo: Integer)
+    begin
+        if (ScopeDepth = 0) or (SequenceNo = 0) then
+            exit;
+        if TempPending.Get(SequenceNo) then
+            if TempPending."Call Request Log Entry No." = 0 then begin
+                TempPending."Call Request Log Entry No." := CallNo;
+                TempPending.Modify();
+            end;
     end;
 
     /// <summary>Defers database writes while provider rounds and Foundation tools are still running.</summary>
@@ -91,6 +167,9 @@ codeunit 10035440 "LLM Usage Recorder ori"
             TempPending.DeleteAll();
             Clear(PendingStatuses);
             SequenceNo := 0;
+            Clear(PendingCalls);
+            Clear(CallEntryNos);
+            CallCounter := 0;
         end;
         ScopeDepth += 1;
     end;
@@ -105,10 +184,13 @@ codeunit 10035440 "LLM Usage Recorder ori"
         ScopeDepth -= 1;
         if ScopeDepth > 0 then
             exit;
+        WritePendingCalls();
         if TempPending.FindSet() then
             repeat
                 TempEntry := TempPending;
                 TempEntry."Entry No." := 0;
+                if not CallEntryNos.Get(TempPending."Call Request Log Entry No.", TempEntry."Call Request Log Entry No.") then
+                    TempEntry."Call Request Log Entry No." := 0;
                 Persist(TempEntry, PendingStatuses.Get(TempPending."Entry No."));
             until TempPending.Next() = 0;
         TempPending.DeleteAll();
@@ -121,9 +203,15 @@ codeunit 10035440 "LLM Usage Recorder ori"
         UsageLog: Record "LLM Usage Log ori";
         RequestLogger: Codeunit "Request Logger ori";
         Dimensions: Dictionary of [Text, Text];
+        Description: Text;
     begin
         // The correlated Request Log is metadata-only even when request debugging is enabled.
-        RequestLogger.InsertLog('LLM usage', 'POST', '', 'LLM', HttpStatus, TempEntry."Duration Ms", TempEntry.Success, TempEntry."Error Code", '', '', Enum::"Request Log Type ori"::LLM);
+        // #197 AC05: a usage record, not a call: no HTTP method, a description and the entry of the provider call it records.
+        if TempEntry."Call Request Log Entry No." <> 0 then
+            Description := StrSubstNo(UsageRecordLbl, TempEntry."Call Request Log Entry No.")
+        else
+            Description := UsageRecordNoCallLbl;
+        RequestLogger.InsertLog(CopyStr(Description, 1, 100), '', '', 'LLM', HttpStatus, TempEntry."Duration Ms", TempEntry.Success, TempEntry."Error Reason", '', '', Enum::"Request Log Type ori"::LLM);
         TempEntry."Request Log Entry No." := RequestLogger.GetLastEntryNo();
         UsageLog := TempEntry;
         UsageLog.Insert(true);

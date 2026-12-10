@@ -438,6 +438,7 @@ codeunit 96083 "LLM 168 Usage Tests"
         end;
         Setup."Compress After Days" := 30;
         Setup."Keep User in Daily Totals" := false;
+        Setup."Record Usage" := true;
         Setup.Modify();
     end;
 
