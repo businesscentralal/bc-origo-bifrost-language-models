@@ -507,6 +507,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Dagsetning kalls</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Call Date - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 503294060 - Field 4161755016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Request Log entry of the provider call that this usage record describes.</source>
+          <target>Tilgreinir færslu beiðniskrár fyrir veitukallið sem þessi notkunarskrá lýsir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir veitukallið sem þessi notkunarskrá lýsir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Call Request Log Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 503294060 - Field 4161755016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Provider Call Entry No.</source>
+          <target>Færslunr. veitukalls</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færslunr. veitukalls</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Call Request Log Entry No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 503294060 - Field 18345306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Called At</source>
           <target>Tími kalls</target>
@@ -548,6 +560,18 @@
           <target>Villukóði</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Villukóði</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Error Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 503294060 - Field 1339798720 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the provider error type and message of a failed call. Provider error text only; never prompt or response content.</source>
+          <target>Tilgreinir villutegund og skilaboð veitu fyrir misheppnað kall. Aðeins villutexti veitu; aldrei efni kvaðningar eða svars.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir villutegund og skilaboð veitu fyrir misheppnað kall. Aðeins villutexti veitu; aldrei efni kvaðningar eða svars.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Error Reason - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 503294060 - Field 1339798720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Error Reason</source>
+          <target>Ástæða villu</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ástæða villu</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Error Reason - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 503294060 - Field 640125924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Input Price per 1M</source>
@@ -662,6 +686,18 @@
           <target>Aðallykill</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Aðallykill</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Setup ori - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3643768765 - Field 855962788 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether every language model call writes a usage row, a metadata-only Request Log row and telemetry. Off by default; the provider-call Request Log rows are written either way.</source>
+          <target>Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur veitukalla eru skráðar hvort sem er.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur veitukalla eru skráðar hvort sem er.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Setup ori - Field Record Usage - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3643768765 - Field 855962788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record LLM Usage</source>
+          <target>Skrá notkun mállíkana</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skrá notkun mállíkana</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Setup ori - Field Record Usage - Property Caption</note>
         </trans-unit>
         <trans-unit id="Codeunit 3867329394 - NamedType 1415688405" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get key from Anthropic Console</source>
@@ -2078,6 +2114,30 @@
           <target>Stilltu verð á milljón inntaks- og úttakstákna ásamt gjaldmiðli á mállíkanaspjaldinu. Kostnaður miðast við verð kalls; verðbreyting breytir ekki sögunni. Vöntun táknanotkunar er merkt og misheppnuð köll hafa engin tákn.\Síaðu notkunarskrána eftir dagsetningu, mállíkani, notanda eða uppruna. Mánaðarsamtöl á spjaldinu leggja saman nákvæmar færslur og dagsamtöl í völdum gjaldmiðli.\Uppsetning þjöppunar geymir sjálfgefið 30 daga af nákvæmum færslum. Þjappa notkun nær yfir allt fyrirtækið þótt listinn sé síaður. Aðgerðin leggur eldri daga saman og eyðir nákvæmum færslum þeirra í einni færslu. Sjálfgefið er ekki geymt auðkenni notanda í dagsamtölum. Tímasettu kóðaeiningu 10035445 í verkröð til sjálfvirkrar þjöppunar.\Staðlaðar varðveislureglur innihalda óvirkar sjálfgefnar reglur: 90 dagar fyrir nákvæmar færslur og tvö ár fyrir dagsamtöl. Virkjaðu og breyttu þeim þar. Tímasettu þjöppun á undan varðveislu til að halda dagsögu. Engar kvaðningar, svör, skráainnihald eða API-lyklar eru geymd í notkunargögnum.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Stilltu verð á milljón inntaks- og úttakstákna ásamt gjaldmiðli á mállíkanaspjaldinu. Kostnaður miðast við verð kalls; verðbreyting breytir ekki sögunni. Vöntun táknanotkunar er merkt og misheppnuð köll hafa engin tákn.\Síaðu notkunarskrána eftir dagsetningu, mállíkani, notanda eða uppruna. Mánaðarsamtöl á spjaldinu leggja saman nákvæmar færslur og dagsamtöl í völdum gjaldmiðli.\Uppsetning þjöppunar geymir sjálfgefið 30 daga af nákvæmum færslum. Þjappa notkun nær yfir allt fyrirtækið þótt listinn sé síaður. Aðgerðin leggur eldri daga saman og eyðir nákvæmum færslum þeirra í einni færslu. Sjálfgefið er ekki geymt auðkenni notanda í dagsamtölum. Tímasettu kóðaeiningu 10035445 í verkröð til sjálfvirkrar þjöppunar.\Staðlaðar varðveislureglur innihalda óvirkar sjálfgefnar reglur: 90 dagar fyrir nákvæmar færslur og tvö ár fyrir dagsamtöl. Virkjaðu og breyttu þeim þar. Tímasettu þjöppun á undan varðveislu til að halda dagsögu. Engar kvaðningar, svör, skráainnihald eða API-lyklar eru geymd í notkunargögnum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Usage Help ori - Method Show - NamedType UsageGuideMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 104405450 - NamedType 2217831699" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open LLM Usage Setup</source>
+          <target>Opna uppsetningu mállíkananotkunar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opna uppsetningu mállíkananotkunar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Usage Notice ori - NamedType OpenSetupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 104405450 - NamedType 1362565053" size-unit="char" translate="yes" xml:space="preserve">
+          <source>LLM usage recording is off. New calls are not added to this list. Switch on Record LLM Usage in LLM Usage Setup to record them.</source>
+          <target>Skráning mállíkananotkunar er slökkt. Ný köll bætast ekki við þennan lista. Kveiktu á Skrá notkun mállíkana í uppsetningu mállíkananotkunar til að skrá þau.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skráning mállíkananotkunar er slökkt. Ný köll bætast ekki við þennan lista. Kveiktu á Skrá notkun mállíkana í uppsetningu mállíkananotkunar til að skrá þau.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Usage Notice ori - NamedType RecordingOffMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1708101346 - NamedType 648811894" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage record for provider call (entry %1)</source>
+          <target>Notkunarskrá fyrir veitukall (færsla %1)</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Request Log entry number of the provider call, is-IS=Notkunarskrá fyrir veitukall (færsla %1)</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Usage Recorder ori - NamedType UsageRecordLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1708101346 - NamedType 1887629243" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage record for provider call</source>
+          <target>Notkunarskrá fyrir veitukall</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notkunarskrá fyrir veitukall</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Usage Recorder ori - NamedType UsageRecordNoCallLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1571639434 - NamedType 1415688405" size-unit="char" translate="yes" xml:space="preserve">
           <source>Get key from OpenAI Platform</source>
@@ -3656,6 +3716,12 @@
           <target>Þjöppun</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Þjöppun</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Setup ori - Control Compression - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3643768765 - Control 3860252311 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Recording</source>
+          <target>Skráning</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skráning</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Setup ori - Control Recording - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 518916197 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 2901867346">
           <source>Chat about this customer in Business Central.</source>

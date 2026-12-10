@@ -82,8 +82,14 @@ codeunit 96174 "LLM 179 Usage Perm Tests"
     end;
 
     local procedure PrepareModel(var Model: Record "Bifrost Language Model ori")
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
     begin
         LibraryLowerPermissions.SetOutsideO365Scope();
+        // #197: usage recording is off by default; these scenarios are about a recording user.
+        UsageSetup.EnsureDefault();
+        UsageSetup."Record Usage" := true;
+        UsageSetup.Modify();
         Model.Init();
         Model.Code := CopyStr('X179-' + DelChr(Format(CreateGuid(), 0, 4), '=', '-'), 1, 20);
         Model."Chat Provider" := Enum::"Bifrost LangModel Prov. ori"::"Custom LLM";

@@ -17,6 +17,8 @@ codeunit 10035411 "LangModel API Client ori"
         LastProviderReason: Text;
         LastChatFailureReason: Text;
         LastChatFailureCode: Text;
+        LastLogErrorCode: Text;
+        LastLogErrorReason: Text;
         LastChatFailureStatus: Integer;
         LastOperation: Text[50];
         LastHttpMethod: Text[10];
@@ -26,9 +28,7 @@ codeunit 10035411 "LangModel API Client ori"
         LastErrorText: Text;
         LastHttpStatus: Integer;
         LastElapsed: Duration;
-        LastIsSuccess: Boolean;
         HasPendingLog: Boolean;
-        ServiceNameTok: Label 'LLM', Locked = true;
         BearerTok: Label 'Bearer %1', Locked = true;
         CallFailedErr: Label 'Could not reach the LLM API. %1', Comment = '%1 = error detail, is-IS=Náði ekki sambandi við LLM API. %1';
         ApiStatusErr: Label 'LLM API returned status %1. %2', Comment = '%1 = status code, %2 = detail, is-IS=LLM API skilaði stöðu %1. %2';
@@ -40,22 +40,20 @@ codeunit 10035411 "LangModel API Client ori"
     /// </summary>
     procedure LogLastRequest()
     var
-        Setup: Record "Setup ori";
-        Logger: Codeunit "Request Logger ori";
+        Usage: Codeunit "LLM Usage Recorder ori";
+        CallNo: Integer;
+        ResponseBody: Text;
     begin
         if not HasPendingLog then
             exit;
         HasPendingLog := false;
 
-        if not Setup.GetRequestDebugMode() then
-            exit;
-
-        Logger.Log(
-            LastOperation, LastHttpMethod, LastRequestUrl, ServiceNameTok,
-            LastHttpStatus, LastElapsed, LastIsSuccess, LastErrorText,
-            LastRequestText, LastResponseText,
-            Enum::"Request Log Type ori"::"LLM");
-        Logger.Insert();
+        // #197 AC04: the metadata row of every provider round is always written; bodies follow request debug mode,
+        // and the body of an authentication failure is never kept.
+        if not (LastHttpStatus in [401, 403]) then
+            ResponseBody := LastResponseText;
+        CallNo := Usage.QueueCall(LastOperation, LastRequestUrl, LastHttpStatus, LastElapsed, LastLogErrorCode, LastLogErrorReason, LastRequestText, ResponseBody);
+        Usage.LinkLastCall(CallNo);
     end;
 
     /// <summary>
@@ -72,7 +70,7 @@ codeunit 10035411 "LangModel API Client ori"
         Usage.BeginCall(TempEntry);
         if not TrySendEndpoint(ChatUrl, AuthHeaderName, ApiKey, TimeoutMs, RequestBody, Response) then begin
             FailureText := GetLastErrorText();
-            Usage.FinishCall(TempEntry, Response, false, LastChatFailureStatus);
+            Usage.FinishCall(TempEntry, Response, false, LastChatFailureStatus, 0, LastLogErrorCode, LastLogErrorReason);
             Error(FailureText);
         end;
         Usage.FinishCall(TempEntry, Response, not ProviderBase.HasProviderError(Response), 200);
@@ -103,15 +101,19 @@ codeunit 10035411 "LangModel API Client ori"
         LastChatFailureStatus := 0;
         LastChatFailureReason := '';
         LastChatFailureCode := '';
+        LastLogErrorCode := '';
+        LastLogErrorReason := '';
         // A subscriber (tests) can answer the chat request instead of the provider; nothing leaves the service then.
         OnBeforeChatPostWithStatus(ChatUrl, RequestBody, Handled, MockStatus, ResponseText);
         if Handled and ((MockStatus < 200) or (MockStatus > 299)) then begin
             RememberChatFailure(MockStatus, ResponseText);
+            BufferLog('chat/completions', 'POST', ChatUrl, '', '', '', MockStatus, 0);
             Error(ApiStatusErr, Format(MockStatus), GetErrorDetail(ResponseText));
         end;
         if not Handled then
             OnBeforeChatPost(ChatUrl, RequestBody, Handled, ResponseText);
         if Handled then begin
+            BufferLog('chat/completions', 'POST', ChatUrl, '', '', '', 200, 0);
             if not Response.ReadFrom(ResponseText) then
                 Error(InvalidResponseErr);
             exit;
@@ -133,7 +135,7 @@ codeunit 10035411 "LangModel API Client ori"
         StartTime := CurrentDateTime();
         if not HttpClientVar.Post(ChatUrl, HttpContent, HttpResponse) then begin
             BufferLog('chat/completions', 'POST', ChatUrl, RequestText, '',
-                GetLastErrorText(), 0, CurrentDateTime() - StartTime, false);
+                GetLastErrorText(), 0, CurrentDateTime() - StartTime);
             Error(CallFailedErr, GetLastErrorText());
         end;
 
@@ -141,13 +143,13 @@ codeunit 10035411 "LangModel API Client ori"
 
         if not HttpResponse.IsSuccessStatusCode() then begin
             BufferLog('chat/completions', 'POST', ChatUrl, RequestText, ResponseText,
-                GetErrorDetail(ResponseText), HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime, false);
+                GetErrorDetail(ResponseText), HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime);
             RememberChatFailure(HttpResponse.HttpStatusCode(), ResponseText);
             Error(ApiStatusErr, Format(HttpResponse.HttpStatusCode()), GetErrorDetail(ResponseText));
         end;
 
         BufferLog('chat/completions', 'POST', ChatUrl, RequestText, ResponseText,
-            '', HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime, true);
+            '', HttpResponse.HttpStatusCode(), CurrentDateTime() - StartTime);
 
         if not Response.ReadFrom(ResponseText) then
             Error(InvalidResponseErr);
@@ -179,7 +181,12 @@ codeunit 10035411 "LangModel API Client ori"
         LastChatFailureStatus := HttpStatus;
         LastChatFailureReason := '';
         LastChatFailureCode := '';
-        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then begin
+        // #197 AC03: the provider error type and reason of any failed round (not an authentication failure) go to the log row.
+        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then begin
+            LastLogErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
+            LastLogErrorReason := ProviderBase.ReadProviderReason(ResponseText);
+        end;
+        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then begin
             LastChatFailureReason := ProviderBase.ReadProviderReason(ResponseText);
             LastChatFailureCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
         end;
@@ -202,12 +209,28 @@ codeunit 10035411 "LangModel API Client ori"
         Usage: Codeunit "LLM Usage Recorder ori";
         ProviderBase: Codeunit "LangModel Prov. Base ori";
         Status: Integer;
+        StartTime: DateTime;
+        Success: Boolean;
+        ErrorType: Text;
+        ErrorReason: Text;
+        CallNo: Integer;
     begin
         Usage.BeginCall(TempEntry);
+        StartTime := CurrentDateTime();
         Response := DoSendPromptToEndpoint(Url, AuthHeaderName, ApiKey, TimeoutMs, RequestBody, ExtraHeaders);
         if Response.Contains('providerStatus') then
             Status := Response.GetInteger('providerStatus');
-        Usage.FinishCall(TempEntry, Response, not ProviderBase.HasProviderError(Response), Status);
+        Success := not ProviderBase.HasProviderError(Response);
+        if Response.Contains('providerErrorCode') then
+            ErrorType := Response.GetText('providerErrorCode');
+        if Response.Contains('providerReason') then
+            ErrorReason := Response.GetText('providerReason');
+        // #197 AC04: one Request Log row per provider round; this path keeps no bodies by design.
+        if Success and (Status = 0) then
+            CallNo := Usage.QueueCall('prompt', Url, 200, CurrentDateTime() - StartTime, '', '', '', '')
+        else
+            CallNo := Usage.QueueCall('prompt', Url, Status, CurrentDateTime() - StartTime, ErrorType, ErrorReason, '', '');
+        Usage.FinishCall(TempEntry, Response, Success, Status, CallNo, ErrorType, ErrorReason);
     end;
 
     [NonDebuggable]
@@ -286,7 +309,7 @@ codeunit 10035411 "LangModel API Client ori"
             // Read only long enough to keep a sanitised error code. The body itself is discarded.
             HttpResponse.Content.ReadAs(FailureText);
             ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(FailureText);
-            if (HttpResponse.HttpStatusCode() >= 400) and (HttpResponse.HttpStatusCode() < 500) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
+            if (HttpResponse.HttpStatusCode() >= 400) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
                 LastProviderReason := ProviderBase.ReadProviderReason(FailureText);
             ResponseText := '';
         end;
@@ -299,7 +322,7 @@ codeunit 10035411 "LangModel API Client ori"
     begin
         if (HttpStatus < 200) or (HttpStatus > 299) then begin
             ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
-            if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then
+            if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then
                 LastProviderReason := ProviderBase.ReadProviderReason(ResponseText);
             ResponseText := '';
         end;
@@ -493,7 +516,7 @@ codeunit 10035411 "LangModel API Client ori"
         else begin
             HttpResponse.Content.ReadAs(FailureText);
             ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(FailureText);
-            if (HttpResponse.HttpStatusCode() >= 400) and (HttpResponse.HttpStatusCode() < 500) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
+            if (HttpResponse.HttpStatusCode() >= 400) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
                 LastProviderReason := ProviderBase.ReadProviderReason(FailureText);
             ResponseText := '';
         end;
@@ -691,7 +714,7 @@ codeunit 10035411 "LangModel API Client ori"
         exit(CopyStr(ResponseText, 1, 1000));
     end;
 
-    local procedure BufferLog(Operation: Text[50]; HttpMethod: Text[10]; RequestUrl: Text; RequestText: Text; ResponseText: Text; ErrorText: Text; HttpStatus: Integer; Elapsed: Duration; IsSuccess: Boolean)
+    local procedure BufferLog(Operation: Text[50]; HttpMethod: Text[10]; RequestUrl: Text; RequestText: Text; ResponseText: Text; ErrorText: Text; HttpStatus: Integer; Elapsed: Duration)
     begin
         LastOperation := Operation;
         LastHttpMethod := HttpMethod;
@@ -701,7 +724,6 @@ codeunit 10035411 "LangModel API Client ori"
         LastErrorText := ErrorText;
         LastHttpStatus := HttpStatus;
         LastElapsed := Elapsed;
-        LastIsSuccess := IsSuccess;
         HasPendingLog := true;
     end;
 }

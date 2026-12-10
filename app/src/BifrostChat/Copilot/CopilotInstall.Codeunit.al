@@ -2,6 +2,7 @@ namespace Origo.Bifrost.LanguageModels;
 using Origo.Bifrost;
 
 using System.AI;
+using System.Upgrade;
 
 /// <summary>
 /// Install codeunit of Bifrost Language Models.
@@ -29,7 +30,7 @@ codeunit 10035390 "Copilot Install ori"
         RegisterSecrets();
         ClaimChatProvider();
         InitAskSetup();
-        InitUsageSetup();
+        InitUsageSetupForInstall();
     end;
 
     /// <summary>
@@ -47,8 +48,20 @@ codeunit 10035390 "Copilot Install ori"
         if not UsageSetup.Get() then begin
             UsageSetup.Init();
             UsageSetup."Compress After Days" := 30;
+            UsageSetup."Record Usage" := false;
             UsageSetup.Insert(true);
         end;
+    end;
+
+    /// <summary>Initializes a fresh company's usage setup and marks the legacy default migration complete.</summary>
+    internal procedure InitUsageSetupForInstall()
+    var
+        UpgradeTag: Codeunit "Upgrade Tag";
+        UsageOffTagTok: Label 'ORI-LM-197-USAGE-RECORDING-OFF', Locked = true;
+    begin
+        InitUsageSetup();
+        if not UpgradeTag.HasUpgradeTag(UsageOffTagTok) then
+            UpgradeTag.SetUpgradeTag(UsageOffTagTok);
     end;
 
     /// <summary>Initializes the Ask configuration.</summary>

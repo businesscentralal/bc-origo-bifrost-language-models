@@ -148,7 +148,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
                 Response.Remove('error');
     end;
 
-    /// <summary>Preserves only allowlisted diagnostic words from a non-authentication provider 4xx reason.</summary>
+    /// <summary>Preserves only allowlisted diagnostic words from a non-authentication provider failure reason.</summary>
     procedure BuildPromptError(HttpStatus: Integer; HttpBlocked: Boolean; ProviderErrorCode: Text; ProviderReason: Text) Response: JsonObject
     var
         ErrorCode: Enum "Bifrost Error Code ori";
@@ -163,7 +163,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
         SafeCode := AcceptProviderCodeToken(ProviderErrorCode);
         if SafeCode <> '' then
             Response.Add('providerErrorCode', SafeCode);
-        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then begin
+        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then begin
             ProviderReason := RedactProviderReason(ProviderReason);
             if ProviderReason <> '' then
                 Response.Add('providerReason', ProviderReason);
@@ -245,7 +245,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
             else
                 ReceivedText := ResponsesStageReceivedTxt + ' ' + ReceivedText;
         end;
-        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then
+        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then
             if Response.Get('providerReason', ReasonToken) or Response.Get('chatProviderReason', ReasonToken) then begin
                 ProviderReason := RedactProviderReason(JsonValueText(ReasonToken));
                 if ProviderReason <> '' then
@@ -729,9 +729,9 @@ codeunit 10035410 "LangModel Prov. Base ori"
 
     local procedure AppendDiagnosticWord(Word: Text; var Result: Text; var HasDiagnostic: Boolean)
     var
-        VocabularyTok: Label '|a|an|the|is|are|was|be|must|not|only|and|or|for|in|of|to|with|this|that|as|at|by|on|from|cannot|does|do|has|have|please|use|instead|provided|received|valid|invalid|unsupported|supported|unknown|unrecognized|missing|required|expected|allowed|not_allowed|too|large|long|exceeds|maximum|minimum|limit|request|parameter|parameters|field|fields|value|type|format|content|message|messages|input|output|model|file|files|image|document|text|html|json|object|array|string|number|boolean|null|file_data|file_id|purpose|upload|uploaded|multipart|form|form-data|bytes|size|empty|name|extension|mime|encoding|attachment|attachments|file_url|filename|input_file|input_image|input_text|image_url|response_format|max_tokens|max_completion_tokens|max_output_tokens|instructions|tools|tool_choice|function|functions|role|user|system|assistant|store|reasoning_effort|authorized|billing|capability|capabilities|background|session|sessions|service|services|web|api|odata|copilot|microsoft|enabled|configured|authentication|resources|resource|usage|deployment|quota|rate|exceeded|content_filter|filter|policy|redacted|multimodal|vision|images|support|supports|requests|', Locked = true;
+        VocabularyTok: Label '|a|an|the|is|are|was|be|must|not|only|and|or|for|in|of|to|with|this|that|as|at|by|on|from|cannot|does|do|has|have|please|use|instead|provided|received|valid|invalid|unsupported|supported|unknown|unrecognized|missing|required|expected|allowed|not_allowed|too|large|long|exceeds|maximum|minimum|limit|request|parameter|parameters|field|fields|value|type|format|content|message|messages|input|output|model|file|files|image|document|text|html|json|object|array|string|number|boolean|null|file_data|file_id|purpose|upload|uploaded|multipart|form|form-data|bytes|size|empty|name|extension|mime|encoding|attachment|attachments|file_url|filename|input_file|input_image|input_text|image_url|response_format|max_tokens|max_completion_tokens|max_output_tokens|instructions|tools|tool_choice|function|functions|role|user|system|assistant|store|reasoning_effort|authorized|billing|capability|capabilities|background|session|sessions|service|services|web|api|odata|copilot|microsoft|enabled|configured|authentication|resources|resource|usage|deployment|quota|rate|exceeded|content_filter|filter|policy|redacted|multimodal|vision|images|support|supports|requests|signature|signatures|thinking|redacted_thinking|block|blocks|tool_use|tool_result|tool_use_id|tools|tool|id|ids|input|system|bound|different|conversation|prefix|unchanged|modified|internal|server|error|temporarily|unavailable|overloaded|capacity|upstream|timeout|', Locked = true;
     begin
-        if Word in ['invalid', 'unsupported', 'unknown', 'unrecognized', 'missing', 'required', 'expected', 'exceeds', 'cannot', 'not'] then
+        if Word in ['invalid', 'unsupported', 'unknown', 'unrecognized', 'missing', 'required', 'expected', 'exceeds', 'cannot', 'not', 'internal', 'unavailable', 'overloaded', 'timeout'] then
             HasDiagnostic := true;
         if not VocabularyTok.Contains('|' + Word + '|') or (Word = 'redacted') then
             Word := '[redacted]';
