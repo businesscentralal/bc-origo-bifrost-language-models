@@ -37,6 +37,7 @@ table 10035442 "LLM Usage Setup ori"
     keys { key(PK; "Primary Key") { Clustered = true; } }
 
     /// <summary>True when usage recording is switched on for the company. Off by default (#197).</summary>
+    [InherentPermissions(PermissionObjectType::TableData, Database::"LLM Usage Setup ori", 'R', InherentPermissionsScope::Both)]
     internal procedure IsRecordingEnabled(): Boolean
     var
         UsageSetup: Record "LLM Usage Setup ori";

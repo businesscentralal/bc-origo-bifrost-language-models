@@ -1235,6 +1235,7 @@ codeunit 96034 "LLM 65 Prompt Tests"
         SetupPage: TestPage "Setup ori";
     begin
         OriginalDebugMode := Setup.GetRequestDebugMode();
+        EnableUsageRecording();
         SetupPage.OpenEdit();
         SetupPage."Request Debug Mode".SetValue(true);
         SetupPage.Close();
@@ -1248,11 +1249,14 @@ codeunit 96034 "LLM 65 Prompt Tests"
         UnbindSubscription(HttpMock);
         AssertCodedError(Response, 'PreconditionFailed');
         AssertSecretAbsent(Response);
-        Assert.AreEqual(CountBefore + 1, RequestLog.Count(), 'Only the content-free usage correlation is logged.');
+        // #197: the provider-call row (metadata only: no body) and the usage record row (no URL, no method).
+        Assert.AreEqual(CountBefore + 2, RequestLog.Count(), 'Only the provider-call row and the content-free usage record are logged.');
         RequestLog.FindLast();
-        Assert.AreEqual('LLM usage', RequestLog.Operation, 'No provider debug log was buffered.');
-        Assert.AreEqual('', RequestLog."Service Base URL", 'No provider URL is retained.');
+        Assert.IsTrue(RequestLog.Operation.StartsWith('Usage record'), 'The usage record is the last row.');
+        Assert.AreEqual('', RequestLog."Service Base URL", 'No provider URL is retained on the usage record.');
         Assert.AreEqual('', RequestLogReader.GetRequestBody(RequestLog."Entry No."), 'No prompt or provider content is retained.');
+        RequestLog.Next(-1);
+        Assert.AreEqual('', RequestLogReader.GetRequestBody(RequestLog."Entry No."), 'The provider-call row keeps no prompt body even in debug mode.');
         Model.Delete(true);
         SetupPage.OpenEdit();
         SetupPage."Request Debug Mode".SetValue(OriginalDebugMode);
@@ -1645,5 +1649,15 @@ codeunit 96034 "LLM 65 Prompt Tests"
         Assert.IsFalse(ResponseText.Contains(FakeKeyTok), 'Fake key must not escape.');
         Assert.IsFalse(ResponseText.Contains('Z9Q7'), 'Even the last four characters must not escape.');
         Assert.IsFalse(ResponseText.Contains('Invalid key'), 'Raw provider text must not escape.');
+    end;
+
+    local procedure EnableUsageRecording()
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
+    begin
+        UsageSetup.EnsureDefault();
+        UsageSetup.Get();
+        UsageSetup."Record Usage" := true;
+        UsageSetup.Modify();
     end;
 }
