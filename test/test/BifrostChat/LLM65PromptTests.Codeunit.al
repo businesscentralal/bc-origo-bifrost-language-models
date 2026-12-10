@@ -1255,7 +1255,8 @@ codeunit 96034 "LLM 65 Prompt Tests"
         Assert.IsTrue(RequestLog.Operation.StartsWith('Usage record'), 'The usage record is the last row.');
         Assert.AreEqual('', RequestLog."Service Base URL", 'No provider URL is retained on the usage record.');
         Assert.AreEqual('', RequestLogReader.GetRequestBody(RequestLog."Entry No."), 'No prompt or provider content is retained.');
-        RequestLog.Next(-1);
+        RequestLog.SetFilter("Entry No.", '<%1', RequestLog."Entry No.");
+        RequestLog.FindLast();
         Assert.AreEqual('', RequestLogReader.GetRequestBody(RequestLog."Entry No."), 'The provider-call row keeps no prompt body even in debug mode.');
         Model.Delete(true);
         SetupPage.OpenEdit();
