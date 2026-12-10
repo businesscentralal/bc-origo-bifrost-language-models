@@ -33,7 +33,7 @@ codeunit 10035391 "Copilot Upgrade ori"
     end;
 
     /// <summary>#197: the new Record Usage switch is false on every existing company, once.</summary>
-    local procedure SetUsageRecordingOff()
+    internal procedure SetUsageRecordingOff()
     var
         UsageSetup: Record "LLM Usage Setup ori";
         UpgradeTag: Codeunit "Upgrade Tag";

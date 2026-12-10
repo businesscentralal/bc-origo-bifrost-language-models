@@ -3,6 +3,7 @@ namespace Origo.Bifrost.LanguageModels.Test;
 using Origo.Bifrost;
 using Origo.Bifrost.LanguageModels;
 using System.TestLibraries.Utilities;
+using System.Upgrade;
 
 /// <summary>
 /// Issue 197: the Anthropic tool round after thinking blocks, the provider reason in the usage and Request Log rows,
@@ -230,6 +231,165 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
         RunPlainRound(Mock);
         Assert.AreEqual(UsageBefore + 1, UsageLog.Count(), 'Off again: no further row.');
         Assert.AreEqual(UsageRecordBefore + 4, TotalRows(), 'Off again: one more call row, no usage record row.');
+    end;
+
+    [Test]
+    procedure AC03_Prompt500_ReasonInReplyUsageAndCallLog()
+    begin
+        VerifySharedFailure(500, false);
+    end;
+
+    [Test]
+    procedure AC03_Prompt503_ReasonInReplyUsageAndCallLog()
+    begin
+        VerifySharedFailure(503, false);
+    end;
+
+    [Test]
+    procedure AC03_Chat500_ReasonInReplyUsageAndCallLog()
+    begin
+        VerifySharedFailure(500, true);
+    end;
+
+    [Test]
+    procedure AC03_Chat503_ReasonInReplyUsageAndCallLog()
+    begin
+        VerifySharedFailure(503, true);
+    end;
+
+    [Test]
+    procedure AC03_Prompt401_BodyStaysHidden()
+    begin
+        VerifySharedFailure(401, false);
+    end;
+
+    [Test]
+    procedure AC03_Chat403_BodyStaysHidden()
+    begin
+        VerifySharedFailure(403, true);
+    end;
+
+    local procedure VerifySharedFailure(Status: Integer; IsChat: Boolean)
+    var
+        TempArgument: Record "Bifrost Chat Argument ori" temporary;
+        TempMessageArgument: Record "Message Argument ori" temporary;
+        UsageLog: Record "LLM Usage Log ori";
+        Client: Codeunit "LangModel API Client ori";
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+        Usage: Codeunit "LLM Usage Recorder ori";
+        Mock: Codeunit "LLM 197 Anthropic Mock";
+        Request: JsonObject;
+        Response: JsonObject;
+        EmptyKey: SecretText;
+        ActualStatus: Integer;
+        Reason: Text;
+        ProviderCode: Text;
+        ResponseText: Text;
+        CallText: Text;
+    begin
+        // Story #197 AC03 | Risk: 5xx loses diagnostics while authentication bodies or arbitrary tokens escape.
+        Initialize();
+        SetUpArgument(TempArgument);
+        Usage.SetContext(TempArgument);
+        Mock.Enqueue(Status, '{"error":{"type":"api_error","message":"internal server error ' + SecretMarkerTok + '"}}');
+        BindSubscription(Mock);
+        Usage.BeginScope();
+        if IsChat then begin
+            asserterror Response := Client.SendToEndpoint('https://example.invalid/chat/completions', 'Authorization', EmptyKey, 1000, Request);
+            Assert.IsTrue(Client.GetLastChatFailure(ActualStatus, Reason, ProviderCode), 'Chat exposes failure metadata.');
+            Assert.AreEqual(Status, ActualStatus, 'Chat preserves the HTTP status.');
+            Client.LogLastRequest();
+            Response := ProviderBase.BuildPromptError(ActualStatus, false, ProviderCode, Reason);
+        end else
+            Response := Client.SendPromptToEndpoint('https://example.invalid/prompt', 'Authorization', EmptyKey, 1000, Request);
+        Usage.EndScope();
+        UnbindSubscription(Mock);
+        Assert.AreEqual(1, Mock.GetCallCount(), 'Exactly one mocked provider call.');
+        ProviderBase.RespondPromptError(TempMessageArgument, Response);
+        ResponseText := TempMessageArgument.GetResponseText();
+        UsageLog.FindLast();
+        Assert.AreEqual(Status, Response.GetInteger('providerStatus'), 'The reply preserves the HTTP status.');
+        Assert.IsFalse(UsageLog.Success, 'The failed call records failure.');
+        Assert.IsTrue(UsageLog."Call Request Log Entry No." > 0, 'The usage record links its call.');
+        Assert.AreEqual(Format(Status, 0, 9), RowText(UsageLog."Call Request Log Entry No.", 8), 'The call log preserves the status.');
+        CallText := RowText(UsageLog."Call Request Log Entry No.", 11);
+        if Status in [401, 403] then begin
+            Assert.IsFalse(ResponseText.Contains('internal server error'), 'Authentication reply hides the provider body.');
+            Assert.IsFalse(UsageLog."Error Reason".Contains('internal server error'), 'Authentication usage hides the provider body.');
+            Assert.IsFalse(CallText.Contains('internal server error'), 'Authentication call log hides the provider body.');
+        end else begin
+            Assert.IsTrue(Response.GetText('providerReason').Contains('internal server error'), 'The reply includes a safe 5xx reason.');
+            Assert.IsTrue(UsageLog."Error Reason".Contains('internal server error'), 'Usage includes the safe 5xx reason.');
+            Assert.IsTrue(CallText.Contains('internal server error'), 'The call log includes the safe 5xx reason.');
+            Assert.IsTrue(Format(UsageLog."Error Code").Contains('API_ERROR'), 'Usage includes the provider error type.');
+            Assert.IsTrue(CallText.Contains('api_error'), 'The call log includes the provider error type.');
+        end;
+        Assert.IsFalse(ResponseText.Contains(SecretMarkerTok), 'Arbitrary provider tokens never enter the reply.');
+        Assert.IsFalse(UsageLog."Error Reason".Contains(SecretMarkerTok), 'Arbitrary provider tokens never enter usage.');
+        Assert.IsFalse(CallText.Contains(SecretMarkerTok), 'Arbitrary provider tokens never enter the call log.');
+    end;
+
+    [Test]
+    procedure AC08_FreshInstall_EnabledChoiceSurvivesMigration()
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
+        Install: Codeunit "Copilot Install ori";
+        Upgrade: Codeunit "Copilot Upgrade ori";
+        UpgradeTag: Codeunit "Upgrade Tag";
+    begin
+        // Story #197 AC08 | Assumption: test the install/upgrade usage steps; real version transition is separate evidence.
+        Initialize();
+        RemoveUsageOffTag();
+        UsageSetup.DeleteAll();
+        Install.InitUsageSetupForInstall();
+        Assert.IsTrue(UpgradeTag.HasUpgradeTag('ORI-LM-197-USAGE-RECORDING-OFF'), 'Fresh install completes the legacy migration.');
+        UsageSetup.Get();
+        Assert.IsFalse(UsageSetup."Record Usage", 'Fresh install defaults off.');
+        UsageSetup."Record Usage" := true;
+        UsageSetup.Modify();
+        Install.InitUsageSetup();
+        Upgrade.SetUsageRecordingOff();
+        UsageSetup.Get();
+        Assert.IsTrue(UsageSetup."Record Usage", 'A later upgrade preserves the administrator enable.');
+    end;
+
+    [Test]
+    procedure AC08_LegacyMigration_RunsOnceAndKeepsUsageRows()
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
+        UsageLog: Record "LLM Usage Log ori";
+        Install: Codeunit "Copilot Install ori";
+        Upgrade: Codeunit "Copilot Upgrade ori";
+        Mock: Codeunit "LLM 197 Anthropic Mock";
+        RowsBefore: Integer;
+    begin
+        // Story #197 AC08 | Risk: install stamp bypasses legacy migration or migration removes existing usage.
+        Initialize();
+        Mock.Enqueue(200, EndTurnBody());
+        RunPlainRound(Mock);
+        RowsBefore := UsageLog.Count();
+        RemoveUsageOffTag();
+        Install.InitUsageSetup();
+        Upgrade.SetUsageRecordingOff();
+        UsageSetup.Get();
+        Assert.IsFalse(UsageSetup."Record Usage", 'Legacy company gets the new default once.');
+        Assert.AreEqual(RowsBefore, UsageLog.Count(), 'Existing usage rows remain.');
+        UsageSetup."Record Usage" := true;
+        UsageSetup.Modify();
+        Upgrade.SetUsageRecordingOff();
+        UsageSetup.Get();
+        Assert.IsTrue(UsageSetup."Record Usage", 'An explicit enable survives subsequent upgrades.');
+    end;
+
+    local procedure RemoveUsageOffTag()
+    var
+        UpgradeTags: RecordRef;
+    begin
+        // Microsoft Upgrade Tags is internal; remove only this company's migration fixture through its table ID.
+        UpgradeTags.Open(9999);
+        UpgradeTags.Field(1).SetRange('ORI-LM-197-USAGE-RECORDING-OFF');
+        UpgradeTags.Field(3).SetRange(CompanyName());
+        UpgradeTags.DeleteAll();
     end;
 
     local procedure Initialize()

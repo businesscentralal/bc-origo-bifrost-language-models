@@ -35,8 +35,27 @@ codeunit 96176 "LLM 197 Anthropic Mock"
         exit(Request);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"LangModel API Client ori", 'OnBeforeChatPostWithStatus', '', false, false)]
+    local procedure Chat(Url: Text; RequestBody: JsonObject; var Handled: Boolean; var HttpStatus: Integer; var ResponseText: Text)
+    begin
+        Answer(RequestBody, Handled, HttpStatus, ResponseText);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"LangModel API Client ori", 'OnBeforePromptPost', '', false, false)]
+    local procedure Prompt(Url: Text; RequestBody: JsonObject; var Handled: Boolean; var Sent: Boolean; var HttpStatus: Integer; var HttpBlocked: Boolean; var ResponseText: Text)
+    begin
+        Answer(RequestBody, Handled, HttpStatus, ResponseText);
+        Sent := true;
+        HttpBlocked := false;
+    end;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Anthropic LangModel Proxy ori", 'OnBeforeMessagesPostWithStatus', '', false, false)]
     local procedure Anthropic(BaseUrl: Text; RequestBody: JsonObject; var Handled: Boolean; var HttpStatus: Integer; var ResponseText: Text)
+    begin
+        Answer(RequestBody, Handled, HttpStatus, ResponseText);
+    end;
+
+    local procedure Answer(RequestBody: JsonObject; var Handled: Boolean; var HttpStatus: Integer; var ResponseText: Text)
     var
         RequestText: Text;
         Index: Integer;

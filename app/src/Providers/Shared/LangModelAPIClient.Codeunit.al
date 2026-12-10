@@ -186,7 +186,7 @@ codeunit 10035411 "LangModel API Client ori"
             LastLogErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
             LastLogErrorReason := ProviderBase.ReadProviderReason(ResponseText);
         end;
-        if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then begin
+        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then begin
             LastChatFailureReason := ProviderBase.ReadProviderReason(ResponseText);
             LastChatFailureCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
         end;
@@ -309,7 +309,7 @@ codeunit 10035411 "LangModel API Client ori"
             // Read only long enough to keep a sanitised error code. The body itself is discarded.
             HttpResponse.Content.ReadAs(FailureText);
             ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(FailureText);
-            if (HttpResponse.HttpStatusCode() >= 400) and (HttpResponse.HttpStatusCode() < 500) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
+            if (HttpResponse.HttpStatusCode() >= 400) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
                 LastProviderReason := ProviderBase.ReadProviderReason(FailureText);
             ResponseText := '';
         end;
@@ -322,7 +322,7 @@ codeunit 10035411 "LangModel API Client ori"
     begin
         if (HttpStatus < 200) or (HttpStatus > 299) then begin
             ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
-            if (HttpStatus >= 400) and (HttpStatus < 500) and not (HttpStatus in [401, 403]) then
+            if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then
                 LastProviderReason := ProviderBase.ReadProviderReason(ResponseText);
             ResponseText := '';
         end;
@@ -516,7 +516,7 @@ codeunit 10035411 "LangModel API Client ori"
         else begin
             HttpResponse.Content.ReadAs(FailureText);
             ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(FailureText);
-            if (HttpResponse.HttpStatusCode() >= 400) and (HttpResponse.HttpStatusCode() < 500) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
+            if (HttpResponse.HttpStatusCode() >= 400) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
                 LastProviderReason := ProviderBase.ReadProviderReason(FailureText);
             ResponseText := '';
         end;
