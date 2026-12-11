@@ -627,16 +627,10 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Röksemdafærslutákn</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Reasoning Tokens - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Table 503294060 - Field 2274578874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the Request Log entry of this usage record itself, not of the provider call. See Provider Call Entry No. for the call.</source>
-          <target>Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Request Log Entry No. - Property ToolTip</note>
-        </trans-unit>
         <trans-unit id="Table 503294060 - Field 2274578874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Usage Record Entry No.</source>
-          <target>Færslunr. notkunarskrár</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Færslunr. notkunarskrár</note>
+          <source>Request Log Entry No.</source>
+          <target>Færslunr. beiðniskrár</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færslunr. beiðniskrár</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Request Log Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 503294060 - Field 3878926381 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -3626,6 +3620,18 @@
           <target>Tilgreinir röksemdafærslutákn fyrir skráð köll.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir röksemdafærslutákn fyrir skráð köll.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Log ori - Control Reasoning Tokens - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 503294060 - Control 2274578874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Request Log entry of this usage record itself, not of the provider call. See Provider Call Entry No. for the call.</source>
+          <target>Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Log ori - Control Request Log Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 503294060 - Control 2274578874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Record Entry No.</source>
+          <target>Færslunr. notkunarskrár</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færslunr. notkunarskrár</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Log ori - Control Request Log Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 503294060 - Control 3878926381 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies success for the recorded calls.</source>
