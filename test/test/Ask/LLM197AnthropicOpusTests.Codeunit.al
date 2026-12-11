@@ -147,6 +147,31 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
     end;
 
     [Test]
+    procedure UsageLogPage_DistinguishesUsageRecordFromProviderCall()
+    var
+        UsageLogPage: TestPage "LLM Usage Log ori";
+        SavedLanguage: Integer;
+    begin
+        // Story #197 AC05 | Risk: the page shows an ambiguous Request Log Entry No. and hides the provider call.
+        SavedLanguage := GlobalLanguage();
+        GlobalLanguage(1033);
+        UsageLogPage.OpenView();
+        Assert.IsTrue(UsageLogPage."Request Log Entry No.".Visible(), 'Usage record entry control is on the page (1033).');
+        Assert.IsTrue(UsageLogPage."Call Request Log Entry No.".Visible(), 'Provider call entry control is on the page (1033).');
+        Assert.AreEqual('Usage Record Entry No.', UsageLogPage."Request Log Entry No.".Caption(), 'Page caption of the own-row field (1033).');
+        Assert.AreEqual('Provider Call Entry No.', UsageLogPage."Call Request Log Entry No.".Caption(), 'Page caption of the call reference (1033).');
+        UsageLogPage.Close();
+        GlobalLanguage(1039);
+        UsageLogPage.OpenView();
+        Assert.IsTrue(UsageLogPage."Request Log Entry No.".Visible(), 'Usage record entry control is on the page (1039).');
+        Assert.IsTrue(UsageLogPage."Call Request Log Entry No.".Visible(), 'Provider call entry control is on the page (1039).');
+        Assert.AreEqual('Færslunr. notkunarskrár', UsageLogPage."Request Log Entry No.".Caption(), 'Page caption of the own-row field (1039).');
+        Assert.AreEqual('Færslunr. veitukalls', UsageLogPage."Call Request Log Entry No.".Caption(), 'Page caption of the call reference (1039).');
+        UsageLogPage.Close();
+        GlobalLanguage(SavedLanguage);
+    end;
+
+    [Test]
     procedure UsageRow_IsARecord_NoMethod_LinksCall()
     var
         UsageLog: Record "LLM Usage Log ori";

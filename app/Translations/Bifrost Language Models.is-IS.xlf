@@ -3622,10 +3622,16 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Log ori - Control Reasoning Tokens - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 503294060 - Control 2274578874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies request log entry no. for the recorded calls.</source>
-          <target>Tilgreinir færslunúmer beiðniskrár fyrir skráð köll.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslunúmer beiðniskrár fyrir skráð köll.</note>
+          <source>Specifies the Request Log entry of this usage record itself, not of the provider call. See Provider Call Entry No. for the call.</source>
+          <target>Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Log ori - Control Request Log Entry No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 503294060 - Control 2274578874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage Record Entry No.</source>
+          <target>Færslunr. notkunarskrár</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færslunr. notkunarskrár</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Log ori - Control Request Log Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 503294060 - Control 3878926381 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies success for the recorded calls.</source>

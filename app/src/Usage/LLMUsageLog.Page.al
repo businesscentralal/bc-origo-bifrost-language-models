@@ -112,10 +112,15 @@ page 10035440 "LLM Usage Log ori"
                     ApplicationArea = All;
                     ToolTip = 'Specifies usage not reported for the recorded calls.', Comment = 'is-IS=Tilgreinir hvort notkun vanti fyrir skráð köll.';
                 }
+                field("Call Request Log Entry No."; Rec."Call Request Log Entry No.")
+                {
+                    ApplicationArea = All;
+                }
                 field("Request Log Entry No."; Rec."Request Log Entry No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies request log entry no. for the recorded calls.', Comment = 'is-IS=Tilgreinir færslunúmer beiðniskrár fyrir skráð köll.';
+                    Caption = 'Usage Record Entry No.', Comment = 'is-IS=Færslunr. notkunarskrár';
+                    ToolTip = 'Specifies the Request Log entry of this usage record itself, not of the provider call. See Provider Call Entry No. for the call.', Comment = 'is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.';
                 }
             }
         }
