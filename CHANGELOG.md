@@ -4,6 +4,7 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+- #202: CI: Runtime Package skips a BC major below app.json application with a step-summary line instead of failing (sync of core 19d3bfc, refs core#1832). CI only; no object IDs.
 - #199: CI: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started (port of iceland#394). A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise Test fails after 10 minutes (5 with no new log line) and Default after 20 minutes (10 with no new log line), with a clear message. Patched fixture `tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1` registered in `.AL-Go/settings.json` fullBuildPatterns. CI tooling only; no new object IDs.
 
 ### Fixed (2026-12-10) - Anthropic tool round after thinking, provider reasons in the logs, usage recording off by default (#197)
