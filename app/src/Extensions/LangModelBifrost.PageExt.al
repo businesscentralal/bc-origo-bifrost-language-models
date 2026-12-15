@@ -3,12 +3,18 @@ namespace Origo.Bifrost.LanguageModels;
 using Origo.Bifrost;
 
 /// <summary>
-/// Opens Language Models setup from the Related menu of the Bifrost page.
+/// Opens Language Models setup from the Setup menu of the Bifrost page.
 /// </summary>
 pageextension 10035448 "LangModel Bifrost ori" extends "Bifrost ori"
 {
     actions
     {
+        addlast(Category_Setup)
+        {
+            actionref(LangModelSetup_Promoted; LangModelSetup)
+            {
+            }
+        }
         addafter(BifrostSetup)
         {
             action(LangModelSetup)

@@ -4,6 +4,13 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+### Changed (2026-12-15) - Language Models setup in the Bifröst Setup menu (#204)
+
+- Page extension **10035448** `LangModel Bifrost ori` promotes the existing `LangModelSetup` action under **Setup**. It opens the same setup page, with the same captions and permissions, in English and Icelandic; no existing actions or objects are renamed or removed. No new objects.
+- Raise the Bifrost Foundation dependency to **28.0.26.0**, which supplies `Category_Setup` (core#1878). BC application, platform and runtime stay unchanged. The draft waits for that Foundation release before its CI pin moves and it can merge.
+- AppSourceCop uses released **28.0.7.0** as its compatibility baseline. Permission-set **10035441** retains its English and Icelandic caption text; its declared maximum length increases from 30 to 31 to fit the existing Icelandic translation without AL0473.
+- Extend navigation tests in existing codeunit **96088** with bilingual Full, Read and restricted-permission scenarios; no new test objects.
+
 - #202: CI: Runtime Package skips a BC major below app.json application with a step-summary line instead of failing (sync of core 19d3bfc, refs core#1832). CI only; no object IDs.
 - #199: CI: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started (port of iceland#394). A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise Test fails after 10 minutes (5 with no new log line) and Default after 20 minutes (10 with no new log line), with a clear message. Patched fixture `tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1` registered in `.AL-Go/settings.json` fullBuildPatterns. CI tooling only; no new object IDs.
 

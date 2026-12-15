@@ -5,7 +5,7 @@ using Origo.Bifrost.LanguageModels;
 using System.TestLibraries.Utilities;
 
 /// <summary>
-/// Issue 175: the Bifrost Related action opens Language Models setup in either supported language.
+/// Issues 175/204: Bifrost setup navigation and permission boundaries in both supported languages.
 /// </summary>
 codeunit 96088 "LangModel 175 Navigation Tests"
 {
@@ -14,6 +14,7 @@ codeunit 96088 "LangModel 175 Navigation Tests"
 
     var
         Assert: Codeunit "Library Assert";
+        LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
 
     /// <summary>
     /// AC1/AC3: the English Related action is visible, enabled and opens the setup page.
@@ -55,6 +56,77 @@ codeunit 96088 "LangModel 175 Navigation Tests"
         // [THEN] The original assertion is preserved and the session language is restored.
         Assert.ExpectedError('The setup page must open in the requested language.');
         Assert.AreEqual(PreviousLanguage, GlobalLanguage(), 'Failed navigation must restore the session language.');
+    end;
+
+    /// <summary>Issue 204 AC2: Full retains bilingual access to the same setup page.</summary>
+    [Test]
+    [TestPermissions(TestPermissions::Restrictive)]
+    procedure Issue204_AC02_FullOpensSetupBothLanguages()
+    begin
+        // [GIVEN] The unchanged Full role, including its Language Models permission extension.
+        LibraryLowerPermissions.SetO365Basic();
+        LibraryLowerPermissions.AddPermissionSet('BIFROST Full ori');
+        // [WHEN/THEN] The original action still opens the same destination in either language.
+        VerifyNavigation(1033, 'Bifrost Language Models Setup');
+        VerifyNavigation(1039, 'Uppsetning Bifröst mállíkana');
+        LibraryLowerPermissions.SetOutsideO365Scope();
+    end;
+
+    /// <summary>Issue 204 AC2: Read retains bilingual access to the same setup page.</summary>
+    [Test]
+    [TestPermissions(TestPermissions::Restrictive)]
+    procedure Issue204_AC02_ReadOpensSetupBothLanguages()
+    begin
+        // [GIVEN] The unchanged Read role, including its Language Models permission extension.
+        LibraryLowerPermissions.SetO365Basic();
+        LibraryLowerPermissions.AddPermissionSet('BIFROST Read ori');
+        // [WHEN/THEN] The original action still opens the same destination in either language.
+        VerifyNavigation(1033, 'Bifrost Language Models Setup');
+        VerifyNavigation(1039, 'Uppsetning Bifröst mállíkana');
+        LibraryLowerPermissions.SetOutsideO365Scope();
+    end;
+
+    /// <summary>Issue 204 AC2: a caller without setup execution retains the denied navigation boundary.</summary>
+    [Test]
+    [TestPermissions(TestPermissions::Restrictive)]
+    procedure Issue204_AC02_RestrictedCannotOpenSetup()
+    begin
+        // [ASSUMPTION] The API role can open the inherent Bifrost overview but grants no LLM setup execution.
+        LibraryLowerPermissions.SetO365Basic();
+        LibraryLowerPermissions.AddPermissionSet('BIFROST API ori');
+        VerifyRestrictedNavigation(1033);
+        VerifyRestrictedNavigation(1039);
+        LibraryLowerPermissions.SetOutsideO365Scope();
+    end;
+
+    local procedure VerifyRestrictedNavigation(LanguageId: Integer)
+    var
+        BifrostPage: TestPage "Bifrost ori";
+        PreviousLanguage: Integer;
+        NavigationSucceeded: Boolean;
+        NavigationError: Text;
+    begin
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        NavigationSucceeded := TryVerifyRestrictedNavigation(BifrostPage);
+        if not NavigationSucceeded then
+            NavigationError := GetLastErrorText();
+        GlobalLanguage(PreviousLanguage);
+        if not NavigationSucceeded then
+            Error(NavigationError);
+    end;
+
+    [TryFunction]
+    local procedure TryVerifyRestrictedNavigation(var BifrostPage: TestPage "Bifrost ori")
+    begin
+        // [GIVEN] A user who can open the overview but lacks setup-page execution.
+        BifrostPage.OpenView();
+        // [WHEN/THEN] Keep the platform's original disabled or hidden action, or its access-denied response.
+        if BifrostPage.LangModelSetup.Visible() and BifrostPage.LangModelSetup.Enabled() then begin
+            asserterror BifrostPage.LangModelSetup.Invoke();
+            Assert.AreNotEqual('', GetLastErrorText(), 'Setup execution must remain denied.');
+        end;
+        BifrostPage.Close();
     end;
 
     local procedure VerifyNavigation(LanguageId: Integer; ExpectedCaption: Text)
