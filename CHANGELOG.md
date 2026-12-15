@@ -2,7 +2,7 @@
 
 All notable changes to Bifrost Language Models are documented here.
 
-## [Unreleased]
+## [28.0.8.0] - Unreleased
 
 ### Changed (2026-12-15) - Language Models setup in the Bifröst Setup menu (#204)
 
