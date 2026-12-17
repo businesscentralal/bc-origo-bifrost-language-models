@@ -97,7 +97,7 @@ page 10035345 "LangModel Setup Wizard ori"
                 field(DefaultModel; DefaultModel)
                 {
                     Caption = 'Default Language Model', Comment = 'is-IS=Sjálfgefið mállíkan';
-                    ToolTip = 'Choose the default model for requests without a model. Chat users also need a per-user model.', Comment = 'is-IS=Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjallnotendur þurfa einnig eigið mállíkan.';
+                    ToolTip = 'Choose the default model for requests without a model. Chat uses the model of the user, the group or the default group, not this one.', Comment = 'is-IS=Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjall notar líkan notanda, hóps eða sjálfgefins hóps, ekki þetta.';
                     Lookup = true;
                     trigger OnLookup(var Text: Text): Boolean
                     begin

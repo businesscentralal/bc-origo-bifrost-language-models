@@ -149,7 +149,7 @@ codeunit 10035432 "LLM Prompt Ask Impl ori" implements "Msg Interface ori", "Msg
         Parameters.Add(ContractMgt.Parameter('instructions', 'string', false, 'Optional extra instructions, added to the system text after HEADLESS MODE.'));
         StagingFiles.AddParameter(Parameters);
         StagingFiles.AddInlineParameters(Parameters);
-        Parameters.Add(ContractMgt.Parameter('roleCode', 'string', false, 'Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller''s own language model is used, and then the default model.'));
+        Parameters.Add(ContractMgt.Parameter('roleCode', 'string', false, 'Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller''s own language model is used, then the model of the caller''s group, then the model of the default group, and last the default model.'));
 
         Parameter := ContractMgt.Parameter('subject', 'object', false, 'Optional record to look at. It is passed to the model as RECORD CONTEXT; the record itself is read only by the model''s tools.');
         Children.Add(ContractMgt.Parameter('table', 'string', true, 'The table name or caption.'));

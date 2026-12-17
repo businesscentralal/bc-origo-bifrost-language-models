@@ -86,6 +86,7 @@ codeunit 96001 "Mock Bifrost Chat Provider" implements "Bifrost LangModel Provid
                 begin
                     CompletePromptCalled := true;
                     LastCompletePayload := Argument.GetPayload();
+                    CaptureArgument(Argument);
                     Argument.SetResultText(CompleteResponseValue);
                 end;
             ProcType::ContinueWithToolResults:

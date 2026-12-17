@@ -25,7 +25,7 @@ codeunit 10035449 "LangModel App Status ori"
         HttpStepTxt: Label 'Allow provider HTTP requests', Comment = 'is-IS=Leyfðu HTTP-beiðnir til veitanda';
         HttpActionTxt: Label 'Allow HTTP requests for Bifrost Language Models in Extension Management, Configure. Copilot does not need this setting.', Comment = 'is-IS=Leyfðu HTTP-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun, Stilla. Copilot þarf ekki þessa stillingu.';
         ReadyTxt: Label 'Read the available message types before sending a prompt.', Comment = 'is-IS=Lestu tiltækar skilaboðategundir áður en þú sendir fyrirmæli.';
-        ScopeTxt: Label 'Status uses your model: your own, then your group''s, then the default group''s, then the default model. Chat also needs a user model assignment and chat permissions. Copilot prompts need an interactive client session.', Comment = 'is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.';
+        ScopeTxt: Label 'Status uses your model: your own, then your group''s, then the default group''s, then the default model. Chat needs a user, group or default group model (the global Default model is not used for chat) and chat permissions. Copilot prompts need an interactive client session.', Comment = 'is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.';
 
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);

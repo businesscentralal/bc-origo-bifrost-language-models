@@ -988,9 +988,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ReadyTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 3812260238" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Status uses your model: your own, then your group's, then the default group's, then the default model. Chat also needs a user model assignment and chat permissions. Copilot prompts need an interactive client session.</source>
-          <target>Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</note>
+          <source>Status uses your model: your own, then your group's, then the default group's, then the default model. Chat needs a user, group or default group model (the global Default model is not used for chat) and chat permissions. Copilot prompts need an interactive client session.</source>
+          <target>Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2369826372 - Method 3174596470 - NamedType 3128834846" size-unit="char" translate="yes" xml:space="preserve">
@@ -3118,9 +3118,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Setup Wizard ori - Control CopilotStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2383761693 - Control 3956772664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Choose the default model for requests without a model. Chat users also need a per-user model.</source>
-          <target>Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjallnotendur þurfa einnig eigið mállíkan.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjallnotendur þurfa einnig eigið mállíkan.</note>
+          <source>Choose the default model for requests without a model. Chat uses the model of the user, the group or the default group, not this one.</source>
+          <target>Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjall notar líkan notanda, hóps eða sjálfgefins hóps, ekki þetta.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjall notar líkan notanda, hóps eða sjálfgefins hóps, ekki þetta.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Setup Wizard ori - Control DefaultModel - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2383761693 - Control 3956772664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
