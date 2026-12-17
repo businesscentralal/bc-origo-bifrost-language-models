@@ -43,7 +43,13 @@ page 10035428 "LangModel Wizard Users ori"
                 field(UserModel; UserModel)
                 {
                     Caption = 'Language model', Comment = 'is-IS=Mállíkan';
-                    ToolTip = 'Shows the language model assigned to this user in this company.', Comment = 'is-IS=Sýnir mállíkanið sem notandanum er úthlutað í þessu fyrirtæki.';
+                    ToolTip = 'Shows the language model this user chats with in this company: the user''s own, the group''s or the default group''s.', Comment = 'is-IS=Sýnir mállíkanið sem notandinn spjallar við í þessu fyrirtæki: eigið líkan hans, líkan hópsins eða líkan sjálfgefna hópsins.';
+                    Editable = false;
+                }
+                field(UserModelSource; UserModelSource)
+                {
+                    Caption = 'Language model source', Comment = 'is-IS=Uppruni mállíkans';
+                    ToolTip = 'Shows whether the language model comes from the user, the user''s group or the default group. An inherited model is not saved on the user.', Comment = 'is-IS=Sýnir hvort mállíkanið kemur frá notandanum, hópi notandans eða sjálfgefna hópnum. Erfð líkan er ekki vistað á notandanum.';
                     Editable = false;
                 }
                 }
@@ -51,9 +57,11 @@ page 10035428 "LangModel Wizard Users ori"
     }
     var
         WizardMgt: Codeunit "LangModel Wizard Mgt ori";
+        Resolver: Codeunit "LangModel Resolver ori";
         HasFoundationChat: Boolean;
         HasLanguageModelsChat: Boolean;
         UserModel: Code[20];
+        UserModelSource: Text;
         FoundationUsers: Dictionary of [Guid, Boolean];
         LanguageModelUsers: Dictionary of [Guid, Boolean];
         UserModels: Dictionary of [Guid, Code[20]];
@@ -66,12 +74,16 @@ page 10035428 "LangModel Wizard Users ori"
     end;
 
     trigger OnAfterGetRecord()
+    var
+        Source: Enum "LangModel Code Source ori";
     begin
         HasFoundationChat := FoundationUsers.ContainsKey(Rec."User Security ID");
         HasLanguageModelsChat := LanguageModelUsers.ContainsKey(Rec."User Security ID");
-        Clear(UserModel);
-        if UserModels.ContainsKey(Rec."User Security ID") then
-            UserModel := UserModels.Get(Rec."User Security ID");
+        UserModel := Resolver.Resolve(Rec."User Security ID", Source);
+        if Source = Source::None then
+            UserModelSource := ''
+        else
+            UserModelSource := Format(Source);
     end;
 
     /// <summary>Applies an explicit wizard command only to the current enabled-user selection.</summary>

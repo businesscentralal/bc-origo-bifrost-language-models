@@ -65,16 +65,14 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
     end;
 
     /// <summary>
-    /// Returns whether the current user has a language model explicitly assigned in user setup.
+    /// Returns whether the current user has a language model through user setup, the assigned group or the default group.
     /// </summary>
     procedure HasLanguageModelAssignment(): Boolean
     var
-        BifrostUserSetup: Record "User Setup ori";
+        Resolver: Codeunit "LangModel Resolver ori";
+        Source: Enum "LangModel Code Source ori";
     begin
-        BifrostUserSetup.SetLoadFields("Bifrost Language Model Code");
-        if BifrostUserSetup.Get(UserSecurityId()) and (BifrostUserSetup."Bifrost Language Model Code" <> '') then
-            exit(true);
-        exit(false);
+        exit(Resolver.ResolveForCurrentUser(Source) <> '');
     end;
 
     /// <summary>
@@ -315,22 +313,24 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
 
     /// <summary>
     /// Resolves the language model for interactive Bifrost Chat.
-    /// Try It wins, then the user's Language Model Code when that record exists. No Default fallback.
+    /// Try It wins, then the shared chain: user code, assigned group code, default group code, when that record exists. No Default fallback.
     /// </summary>
     local procedure ResolveChatLanguageModel(var LanguageModel: Record "Bifrost Language Model ori"): Boolean
     var
-        BifrostUserSetup: Record "User Setup ori";
         Resolved: Record "Bifrost Language Model ori";
         TestCtx: Codeunit "Bifrost LangModel Test Ctx ori";
+        Resolver: Codeunit "LangModel Resolver ori";
+        Source: Enum "LangModel Code Source ori";
+        ResolvedCode: Code[20];
     begin
         if TestCtx.TryGetLanguageModel(Resolved) then begin
             LanguageModel := Resolved;
             exit(true);
         end;
 
-        BifrostUserSetup.SetLoadFields("Bifrost Language Model Code");
-        if BifrostUserSetup.Get(UserSecurityId()) and (BifrostUserSetup."Bifrost Language Model Code" <> '') then
-            if Resolved.Get(BifrostUserSetup."Bifrost Language Model Code") then begin
+        ResolvedCode := Resolver.ResolveForCurrentUser(Source);
+        if ResolvedCode <> '' then
+            if Resolved.Get(ResolvedCode) then begin
                 LanguageModel := Resolved;
                 exit(true);
             end;
@@ -343,7 +343,7 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
     var
         ErrorJson: JsonObject;
         ResponseText: Text;
-        ChatNotEnabledErr: Label 'Bifrost Chat is not enabled for this user. Set a Language Model Code on your Bifrost User Setup.', Comment = 'is-IS=Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst.';
+        ChatNotEnabledErr: Label 'Bifrost Chat is not enabled for this user. Set a Language Model Code on your Bifrost User Setup or on your Bifrost Group.', Comment = 'is-IS=Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum.';
     begin
         ErrorJson.Add('error', ChatNotEnabledErr);
         ErrorJson.WriteTo(ResponseText);
@@ -439,7 +439,7 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
         PersonalKeySavedLbl: Label 'Personal key saved. You can now chat.', Comment = 'is-IS=Persónulegur lykill vistaður. Nú getur þú spjallað.';
         ServiceKeySavedLbl: Label 'Shared key saved for all users in this company.', Comment = 'is-IS=Sameiginlegur lykill vistaður fyrir alla notendur í þessu fyrirtæki.';
         ServiceKeyExistsLbl: Label 'A shared key is configured. Enter a personal key to override it, or leave empty to use the shared key.', Comment = 'is-IS=Sameiginlegur lykill er stilltur. Sláðu inn persónulegan lykil til að hnekkja honum, eða skildu eftir autt til að nota sameiginlega lykilinn.';
-        ChatDisabledLbl: Label 'Chat via Bifrost is disabled. Assign a Language Model with a provider in your Bifrost User Setup to enable chat.', Comment = 'is-IS=Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst til að virkja spjall.';
+        ChatDisabledLbl: Label 'Chat via Bifrost is disabled. Assign a Language Model with a provider in your Bifrost User Setup or on your Bifrost Group to enable chat.', Comment = 'is-IS=Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum til að virkja spjall.';
         ApiKeyLabelLbl: Label 'API Key', Comment = 'is-IS=API-lykill';
         ApiKeyInstructionLbl: Label 'Enter your key to enable chat.', Comment = 'is-IS=Sláðu inn lykilinn þinn til að virkja spjall.';
     begin

@@ -16,9 +16,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Copilot Install Tests - NamedType DoneMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 2603271315 - NamedType 3848368221" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bifrost Chat is not enabled for this user. Set a Language Model Code on your Bifrost User Setup.</source>
-          <target>Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst.</note>
+          <source>Bifrost Chat is not enabled for this user. Set a Language Model Code on your Bifrost User Setup or on your Bifrost Group.</source>
+          <target>Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Chat Provider Tests - NamedType ChatNotEnabledErrTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 3502724028 - NamedType 3681133756" size-unit="char" translate="yes" xml:space="preserve">
