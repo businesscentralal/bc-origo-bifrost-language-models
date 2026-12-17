@@ -46,7 +46,8 @@ codeunit 10035432 "LLM Prompt Ask Impl ori" implements "Msg Interface ori", "Msg
         RoleNotFoundErr: Label 'Bifrost Language Model "%1" was not found.', Comment = '%1 = language model code, is-IS=Bifröst mállíkanið "%1" fannst ekki.';
         RoleNotFoundWhenTxt: Label 'roleCode is sent but no language model has that code.', Comment = 'is-IS=roleCode er sent en ekkert mállíkan hefur þann kóða.';
         RoleExpectedTxt: Label 'the code of a Bifrost Language Model', Comment = 'is-IS=kóði Bifröst mállíkans';
-        RoleNotFoundNextStepTxt: Label 'Leave roleCode out to use your own or the default language model, or use a code from the Bifrost Language Models list.', Comment = 'is-IS=Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.';
+        RoleNotFoundNextStepTxt: Label 'Leave roleCode out to use your own language model, then your group''s, then the default group''s and last the default model, or use a code from the Bifrost Language Models list.', Comment = 'is-IS=Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.';
+        RoleCodeParamTxt: Label 'Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller''s own language model is used, then the model of the caller''s group, then the model of the default group, and last the default model.', Comment = 'is-IS=Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.';
         NoProviderErr: Label 'No language model with a chat provider is set up for you.', Comment = 'is-IS=Ekkert mállíkan með spjallveitanda er sett upp fyrir þig.';
         ProviderRoutingNoteTxt: Label 'Ask uses the configured Chat Path and retains the provider HTTP status on failure. A Responses endpoint uses Responses input and tool definitions; non-authentication 4xx errors may include an allowlisted diagnostic reason.', Comment = 'is-IS=Ask notar stillta spjallslóð og varðveitir HTTP-stöðu veitanda við villu. Responses-endapunktur notar Responses-inntak og verkfæraskilgreiningar; 4xx-villur sem tengjast ekki auðkenningu geta innihaldið greiningarástæðu úr leyfðum orðaforða.';
         NoProviderWhenTxt: Label 'The selected, the caller''s or the default language model has no usable chat provider or API key.', Comment = 'is-IS=Valið mállíkan, mállíkan kallandans eða sjálfgefna mállíkanið hefur engan nothæfan spjallveitanda eða API-lykil.';
@@ -149,7 +150,7 @@ codeunit 10035432 "LLM Prompt Ask Impl ori" implements "Msg Interface ori", "Msg
         Parameters.Add(ContractMgt.Parameter('instructions', 'string', false, 'Optional extra instructions, added to the system text after HEADLESS MODE.'));
         StagingFiles.AddParameter(Parameters);
         StagingFiles.AddInlineParameters(Parameters);
-        Parameters.Add(ContractMgt.Parameter('roleCode', 'string', false, 'Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller''s own language model is used, then the model of the caller''s group, then the model of the default group, and last the default model.'));
+        Parameters.Add(ContractMgt.Parameter('roleCode', 'string', false, RoleCodeParamTxt));
 
         Parameter := ContractMgt.Parameter('subject', 'object', false, 'Optional record to look at. It is passed to the model as RECORD CONTEXT; the record itself is read only by the model''s tools.');
         Children.Add(ContractMgt.Parameter('table', 'string', true, 'The table name or caption.'));

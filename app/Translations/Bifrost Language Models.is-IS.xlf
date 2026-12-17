@@ -988,10 +988,22 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ReadyTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 3812260238" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Status uses your model: your own, then your group's, then the default group's, then the default model. Chat needs a user, group or default group model (the global Default model is not used for chat) and chat permissions. Copilot prompts need an interactive client session.</source>
-          <target>Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</note>
+          <source>Status uses your model: your own, then your group's, then the default group's, then the default model.</source>
+          <target>Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 4142015040" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Chat needs a user, group or default group model (the global Default model is not used for chat) and chat permissions.</source>
+          <target>Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeChatTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 1866131356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copilot prompts need an interactive client session.</source>
+          <target>Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeCopilotTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2369826372 - Method 3174596470 - NamedType 3128834846" size-unit="char" translate="yes" xml:space="preserve">
           <source>Thinking...</source>
@@ -1803,6 +1815,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu spurninguna sem á að svara í question.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType QuestionNextStepTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1468868992 - NamedType 3080574522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller's own language model is used, then the model of the caller's group, then the model of the default group, and last the default model.</source>
+          <target>Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType RoleCodeParamTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 840745974" size-unit="char" translate="yes" xml:space="preserve">
           <source>the code of a Bifrost Language Model</source>
           <target>kóði Bifröst mállíkans</target>
@@ -1816,9 +1834,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType RoleNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 3589112302" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Leave roleCode out to use your own or the default language model, or use a code from the Bifrost Language Models list.</source>
-          <target>Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
+          <source>Leave roleCode out to use your own language model, then your group's, then the default group's and last the default model, or use a code from the Bifrost Language Models list.</source>
+          <target>Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType RoleNotFoundNextStepTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 693364461" size-unit="char" translate="yes" xml:space="preserve">
@@ -1941,6 +1959,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=JSON-strengur sem er ekki tómur</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType PromptExpectedTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 250906932 - NamedType 3080574522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller's own language model is used, then the model of the caller's group, then the model of the default group, and last the default model.</source>
+          <target>Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleCodeParamTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 250906932 - NamedType 840745974" size-unit="char" translate="yes" xml:space="preserve">
           <source>the code of a Bifrost Language Model</source>
           <target>kóði Bifröst mállíkans</target>
@@ -1954,9 +1978,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 250906932 - NamedType 3589112302" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Leave roleCode out to use your own or the default language model, or use a code from the Bifrost Language Models list.</source>
-          <target>Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
+          <source>Leave roleCode out to use your own language model, then your group's, then the default group's and last the default model, or use a code from the Bifrost Language Models list.</source>
+          <target>Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleNotFoundNextStepTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 250906932 - NamedType 693364461" size-unit="char" translate="yes" xml:space="preserve">
@@ -1964,6 +1988,12 @@
           <target>roleCode er sent en ekkert mállíkan hefur þann kóða.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=roleCode er sent en ekkert mállíkan hefur þann kóða.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleNotFoundWhenTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 250906932 - NamedType 230578638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If roleCode is omitted, the caller's own language model is used, then the model of the caller's group, then the model of the default group, and last the default model.</source>
+          <target>Ef roleCode er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ef roleCode er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleOrderNoteTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 250906932 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sends one prompt to a language model and returns its text answer, with no tools, record context or conversation.</source>
