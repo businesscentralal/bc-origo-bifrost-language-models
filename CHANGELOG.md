@@ -4,6 +4,8 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [Unreleased]
 
+- #207: Bifrost Groups: a language model on the group, overridden by the user's own setup. New field **Bifrost Language Model Code** on `Bifrost Group ori` (table extension **10035452**, page extension **10035453** on the group card; the groups list page is not extensible). One shared resolver, codeunit **10035452** `LangModel Resolver ori`, with enum **10035452** `LangModel Code Source ori` (User, Group, Default): user code, then assigned group, then default group, then none. Chat, headless prompts without roleCode, the app status and the wizard use it; a code naming a deleted model is not skipped. The status still falls back to the Default model when the chain gives none; the wizard users grid shows the model and its source without writing it; the User Setup Editor shows the effective code and source. Chat disabled text and tooltips name the group (en-US, is-IS). Tests: codeunit **96178** `LangModel 207 Group Tests`.
+
 - #202: CI: Runtime Package skips a BC major below app.json application with a step-summary line instead of failing (sync of core 19d3bfc, refs core#1832). CI only; no object IDs.
 - #199: CI: the Alpaca v2.11 container wait no longer hangs when Test reconnects to the container Default already started (port of iceland#394). A live app-info answer skips the replayed log, which does not contain `Ready for connections!`. Otherwise Test fails after 10 minutes (5 with no new log line) and Default after 20 minutes (10 with no new log line), with a clear message. Patched fixture `tools/fixtures/alpaca-v2.11/Wait-AlpacaContainerReady.psm1` registered in `.AL-Go/settings.json` fullBuildPatterns. CI tooling only; no new object IDs.
 

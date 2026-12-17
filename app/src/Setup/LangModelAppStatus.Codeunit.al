@@ -25,7 +25,7 @@ codeunit 10035449 "LangModel App Status ori"
         HttpStepTxt: Label 'Allow provider HTTP requests', Comment = 'is-IS=Leyfðu HTTP-beiðnir til veitanda';
         HttpActionTxt: Label 'Allow HTTP requests for Bifrost Language Models in Extension Management, Configure. Copilot does not need this setting.', Comment = 'is-IS=Leyfðu HTTP-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun, Stilla. Copilot þarf ekki þessa stillingu.';
         ReadyTxt: Label 'Read the available message types before sending a prompt.', Comment = 'is-IS=Lestu tiltækar skilaboðategundir áður en þú sendir fyrirmæli.';
-        ScopeTxt: Label 'Status uses your assigned model, then the default model. Chat also needs a user model assignment and chat permissions. Copilot prompts need an interactive client session.', Comment = 'is-IS=Staðan notar úthlutað líkan þitt, annars sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.';
+        ScopeTxt: Label 'Status uses your model: your own, then your group''s, then the default group''s, then the default model. Chat also needs a user model assignment and chat permissions. Copilot prompts need an interactive client session.', Comment = 'is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.';
 
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
@@ -57,11 +57,13 @@ codeunit 10035449 "LangModel App Status ori"
 
     local procedure ReadStatus(var Model: Record "Bifrost Language Model ori"; var ModelReady: Boolean; var AccessReady: Boolean; var HttpReady: Boolean)
     var
-        UserSetup: Record "User Setup ori";
         AppSetting: Record "NAV App Setting";
         TempArgument: Record "Bifrost Chat Argument ori" temporary;
         Secrets: Codeunit "LangModel Secrets ori";
         Wizard: Codeunit "LangModel Wizard Mgt ori";
+        Resolver: Codeunit "LangModel Resolver ori";
+        Source: Enum "LangModel Code Source ori";
+        ResolvedCode: Code[20];
         Provider: Interface "Bifrost LangModel Provider ori";
         AppInfo: ModuleInfo;
         ModelFound: Boolean;
@@ -71,14 +73,13 @@ codeunit 10035449 "LangModel App Status ori"
         Active: Boolean;
         EndpointReady: Boolean;
     begin
-        if not Model.ReadPermission() or not UserSetup.ReadPermission() then
+        if not Model.ReadPermission() then
             exit;
         Model.ReadIsolation := IsolationLevel::ReadCommitted;
         Model.SetLoadFields(Code, "Chat Provider", "Base URL", Model);
-        UserSetup.SetLoadFields("Bifrost Language Model Code");
-        if UserSetup.Get(UserSecurityId()) then
-            if UserSetup."Bifrost Language Model Code" <> '' then
-                ModelFound := Model.Get(UserSetup."Bifrost Language Model Code");
+        ResolvedCode := Resolver.ResolveForCurrentUser(Source);
+        if ResolvedCode <> '' then
+            ModelFound := Model.Get(ResolvedCode);
         if not ModelFound then begin
             Model.SetRange(Default, true);
             ModelFound := Model.FindFirst();
