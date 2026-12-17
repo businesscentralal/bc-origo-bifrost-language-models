@@ -14,6 +14,7 @@ tableextension 10035452 "Bifrost Group LangModel ori" extends "Bifrost Group ori
         {
             Caption = 'Bifrost Language Model Code', Comment = 'is-IS=Kóði Bifröst mállíkans';
             DataClassification = CustomerContent;
+            AllowInCustomizations = AsReadWrite;
             TableRelation = "Bifrost Language Model ori";
         }
     }
