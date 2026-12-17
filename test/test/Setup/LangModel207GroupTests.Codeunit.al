@@ -26,6 +26,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         AssignGroup(OtherGroupTok);
         SetDefaultGroupCode(DefaultCodeTok);
         AssertResolved(UserCodeTok, Enum::"LangModel Code Source ori"::User);
+        Cleanup();
     end;
 
     [Test]
@@ -36,6 +37,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         AssignGroup(OtherGroupTok);
         SetDefaultGroupCode(DefaultCodeTok);
         AssertResolved(GroupCodeTok, Enum::"LangModel Code Source ori"::Group);
+        Cleanup();
     end;
 
     [Test]
@@ -46,6 +48,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         AssignGroup(OtherGroupTok);
         SetDefaultGroupCode(DefaultCodeTok);
         AssertResolved(DefaultCodeTok, Enum::"LangModel Code Source ori"::Default);
+        Cleanup();
     end;
 
     [Test]
@@ -58,6 +61,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         UserSetup.DeleteAll(false);
         SetDefaultGroupCode(DefaultCodeTok);
         AssertResolved(DefaultCodeTok, Enum::"LangModel Code Source ori"::Default);
+        Cleanup();
     end;
 
     [Test]
@@ -68,6 +72,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         Initialize();
         AssertResolved('', Enum::"LangModel Code Source ori"::None);
         Assert.IsFalse(ChatProvider.HasLanguageModelAssignment(), 'Chat is not available without a code at any level.');
+        Cleanup();
     end;
 
     [Test]
@@ -84,6 +89,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         SetUserCode('');
         AssignGroup('');
         AssertResolved('', Enum::"LangModel Code Source ori"::None);
+        Cleanup();
     end;
 
     [Test]
@@ -100,6 +106,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         AssertResolved(GroupCodeTok, Enum::"LangModel Code Source ori"::Group);
         ChatProvider.GetLangModelProviderWithModel(ResolvedRole);
         Assert.AreEqual('', ResolvedRole.Code, 'A group code naming a missing model does not fall through to the default group.');
+        Cleanup();
     end;
 
     [Test]
@@ -113,6 +120,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         AssignGroup(OtherGroupTok);
         ChatProvider.GetLangModelProviderWithModel(ResolvedRole);
         Assert.AreEqual(GroupCodeTok, ResolvedRole.Code, 'The group model serves a prompt without roleCode.');
+        Cleanup();
     end;
 
     [Test]
@@ -130,6 +138,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         TempArgument."Procedure Type" := TempArgument."Procedure Type"::HasExternalEndpoint;
         Provider.Execute(TempArgument);
         Assert.IsFalse(TempArgument."Result Boolean", 'The explicit roleCode wins over the group model.');
+        Cleanup();
     end;
 
     [Test]
@@ -152,6 +161,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         Result := ExecuteStatus(1039);
         Result.Get('ready', Token);
         Assert.IsFalse(Token.AsValue().AsBoolean(), 'The group model decides before the Default model.');
+        Cleanup();
     end;
 
     [Test]
@@ -173,6 +183,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         Assert.AreEqual(GroupCodeTok, WizardMgt.GetUserModel(UserSecurityId()), 'The explicit command stores the code even when inherited.');
         Resolver.Resolve(UserSecurityId(), Source);
         Assert.AreEqual(Enum::"LangModel Code Source ori"::User, Source, 'Source is now User.');
+        Cleanup();
     end;
 
     [Test]
@@ -185,6 +196,7 @@ codeunit 96178 "LangModel 207 Group Tests"
         AssertResolved(UserCodeTok, Enum::"LangModel Code Source ori"::User);
         SetUserCode('');
         AssertResolved(GroupCodeTok, Enum::"LangModel Code Source ori"::Group);
+        Cleanup();
     end;
 
     [Test]
@@ -201,6 +213,27 @@ codeunit 96178 "LangModel 207 Group Tests"
         Assert.AreEqual('Group', Format(Source::Group), 'en-US group caption.');
         Assert.AreEqual('User', Format(Source::User), 'en-US user caption.');
         GlobalLanguage(CurrentLanguage);
+        Cleanup();
+    end;
+
+    /// <summary>The local runner commits, so each test restores what it touched: models, test groups, the default group code and the caller's user setup.</summary>
+    local procedure Cleanup()
+    var
+        LanguageModel: Record "Bifrost Language Model ori";
+        BifrostGroup: Record "Bifrost Group ori";
+        UserSetup: Record "User Setup ori";
+    begin
+        if UserSetup.Get(UserSecurityId()) then begin
+            UserSetup."Bifrost Language Model Code" := '';
+            UserSetup."Group Code" := '';
+            UserSetup.Modify(false);
+        end;
+        BifrostGroup.SetFilter(Code, 'T207*');
+        BifrostGroup.DeleteAll(false);
+        BifrostGroup.Reset();
+        BifrostGroup.ModifyAll("Bifrost Language Model Code", '', false);
+        LanguageModel.SetFilter(Code, 'T207*');
+        LanguageModel.DeleteAll(false);
     end;
 
     local procedure Initialize()
