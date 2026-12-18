@@ -4359,7 +4359,7 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst mállíkön - Lesaðgangur</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST LLM Rd ori - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PermissionSet 3052691199 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="PermissionSet 3052691199 - Property 2879900210" maxwidth="31" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost LLM usage admin</source>
           <target>Stýra mállíkananotkun Bifrastar</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Stýra mállíkananotkun Bifrastar</note>

@@ -20,7 +20,7 @@ and LLM prompt message types (README, AGENTS.md).
   UNVERIFIED (from architect memory, 06.11 and 18.11.2026).
 
 ## Neighbours and ownership
-- Depends on Foundation 28.0.17 (app.json). Foundation owns the chat control add-in, FactBox and Focus pages,
+- Depends on Foundation 28.0.26.0 (app.json). Foundation owns the chat control add-in, FactBox and Focus pages,
   chat management and permission gate, and MCP Tool Server; this app owns their provider and tool-calling
   integrations and the page extensions that add the FactBox (AGENTS.md "What This Extension Does", README "Overview").
 - Orchestrator calls `LLM.*` types as playbook steps.

@@ -2,7 +2,14 @@
 
 All notable changes to Bifrost Language Models are documented here.
 
-## [Unreleased]
+## [28.0.8.0] - Unreleased
+
+### Changed (2026-12-15) - Language Models setup in the Bifröst Setup menu (#204)
+
+- Page extension **10035448** `LangModel Bifrost ori` promotes the existing `LangModelSetup` action under **Setup**. It opens the same setup page, with the same captions and permissions, in English and Icelandic; no existing actions or objects are renamed or removed. No new objects.
+- Raise the Bifrost Foundation dependency to **28.0.26.0**, which supplies `Category_Setup` (core#1878). BC application, platform and runtime stay unchanged. The draft waits for that Foundation release before its CI pin moves and it can merge.
+- AppSourceCop uses released **28.0.7.0** as its compatibility baseline. Permission-set **10035441** retains its English and Icelandic caption text; its declared maximum length increases from 30 to 31 to fit the existing Icelandic translation without AL0473.
+- Extend navigation tests in existing codeunit **96088** with bilingual Full, Read and restricted-permission scenarios; no new test objects.
 
 - #209: Chat via Bifrost action on Purchase Order List (9307) and Purchase Return Order List (9311). The released page extensions **10035364** and **10035369** extended the lines pages "Purchase Orders" and "Purchase Return Orders" (AS0124 forbids retargeting); they are kept with their action identities, hidden and deprecated in comments only (no `ObsoleteState`: the NoObsolete CI gate forbids it before the next AppSource publish; baseline release 28.0.7). New page extensions **10035454** `Bifrost Chat PurchOrdList ori` and **10035455** `Bifrost Chat PurchRetOrdL ori` add the action to Processing and Category_Process, visible on `ShowBifrostChat()`, context Purchase Header SystemId. Checked and correct: Sales Quotes, Sales Order List, Sales Invoice List, Sales Credit Memos, Sales Return Order List, Purchase Quotes, Purchase Invoices, Purchase Credit Memos. Test codeunit **96179** `LLM 209 Purch List Chat Tests`.
 - #207: Bifrost Groups: a language model on the group, overridden by the user's own setup. New field **Bifrost Language Model Code** on `Bifrost Group ori` (table extension **10035452**, page extension **10035453** on the group card; the groups list page is not extensible). One shared resolver, codeunit **10035452** `LangModel Resolver ori`, with enum **10035452** `LangModel Code Source ori` (User, Group, Default): user code, then assigned group, then default group, then none. Chat, headless prompts without roleCode, the app status and the wizard use it; a code naming a deleted model is not skipped. The status still falls back to the Default model when the chain gives none; the wizard users grid shows the model and its source without writing it; the User Setup Editor shows the effective code and source. Chat disabled text and tooltips name the group (en-US, is-IS). Tests: codeunit **96178** `LangModel 207 Group Tests`.
