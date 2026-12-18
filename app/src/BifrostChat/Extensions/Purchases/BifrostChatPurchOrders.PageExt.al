@@ -5,10 +5,13 @@ using Origo.Bifrost.LanguageModels;
 using Origo.Bifrost;
 
 /// <summary>
-/// Adds the Bifrost Chat action to Purchase Orders.
+/// Obsolete: retained for compatibility. Adds the Bifrost Chat action to Purchase Orders.
 /// </summary>
 pageextension 10035364 "Bifrost Chat PurchOrders ori" extends "Purchase Orders"
 {
+    ObsoleteState = Pending;
+    ObsoleteReason = 'This extension targets the wrong page (a lines page, not the document list). Use the "Purchase Order List" extension instead.';
+    ObsoleteTag = '28.0.8.0';
     ContextSensitiveHelpPage = 'bifrost-chat';
     actions
     {
@@ -19,7 +22,7 @@ pageextension 10035364 "Bifrost Chat PurchOrders ori" extends "Purchase Orders"
                 Caption = 'Chat via Bifrost', Comment = 'is-IS=Spjalla með Bifröst';
                 ToolTip = 'Chat about this order in Business Central.', Comment = 'is-IS=Spjalla um þessa pöntun í Business Central.';
                 ApplicationArea = All;
-                Visible = ChatBoxVisible;
+                Visible = false;
                 Image = SparkleFilled;
 
                 trigger OnAction()
