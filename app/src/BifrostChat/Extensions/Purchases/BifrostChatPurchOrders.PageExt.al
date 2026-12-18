@@ -5,13 +5,10 @@ using Origo.Bifrost.LanguageModels;
 using Origo.Bifrost;
 
 /// <summary>
-/// Obsolete: retained for compatibility. Adds the Bifrost Chat action to Purchase Orders.
+/// Deprecated, not marked Obsolete (the NoObsolete gate forbids it before the next AppSource publish): retained with a hidden action for compatibility with 28.0.7. Adds the Bifrost Chat action to Purchase Orders.
 /// </summary>
 pageextension 10035364 "Bifrost Chat PurchOrders ori" extends "Purchase Orders"
 {
-    ObsoleteState = Pending;
-    ObsoleteReason = 'This extension targets the wrong page (a lines page, not the document list). Use the "Purchase Order List" extension instead.';
-    ObsoleteTag = '28.0.8.0';
     ContextSensitiveHelpPage = 'bifrost-chat';
     actions
     {
