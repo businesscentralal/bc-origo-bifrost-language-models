@@ -5,7 +5,7 @@ using Origo.Bifrost.LanguageModels;
 using Origo.Bifrost;
 
 /// <summary>
-/// Adds the Bifrost Chat action to Purchase Orders.
+/// Deprecated, not marked Obsolete (the NoObsolete gate forbids it before the next AppSource publish): retained with a hidden action for compatibility with 28.0.7. Adds the Bifrost Chat action to Purchase Orders.
 /// </summary>
 pageextension 10035364 "Bifrost Chat PurchOrders ori" extends "Purchase Orders"
 {
@@ -19,7 +19,7 @@ pageextension 10035364 "Bifrost Chat PurchOrders ori" extends "Purchase Orders"
                 Caption = 'Chat via Bifrost', Comment = 'is-IS=Spjalla með Bifröst';
                 ToolTip = 'Chat about this order in Business Central.', Comment = 'is-IS=Spjalla um þessa pöntun í Business Central.';
                 ApplicationArea = All;
-                Visible = ChatBoxVisible;
+                Visible = false;
                 Image = SparkleFilled;
 
                 trigger OnAction()
@@ -37,15 +37,4 @@ pageextension 10035364 "Bifrost Chat PurchOrders ori" extends "Purchase Orders"
             }
         }
     }
-
-    var
-        ChatBoxVisible: Boolean;
-
-    trigger OnOpenPage()
-    var
-        BifrostChatMgt: Codeunit "Bifrost Chat Mgt ori";
-    begin
-        ChatBoxVisible := BifrostChatMgt.ShowBifrostChat();
-    end;
-
 }
