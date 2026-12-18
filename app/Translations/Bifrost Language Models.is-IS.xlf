@@ -3855,6 +3855,30 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchQuotes ori - Action ori_BifrostChat - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2678878430 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
+          <source>Chat about this order in Business Central.</source>
+          <target>Spjalla um þessa pöntun í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla um þessa pöntun í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchOrdList ori - Action ori_BifrostChat - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2678878430 - Action 639024038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
+          <source>Chat via Bifrost</source>
+          <target>Spjalla með Bifröst</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchOrdList ori - Action ori_BifrostChat - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2728928721 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
+          <source>Chat about this return order in Business Central.</source>
+          <target>Spjalla um þessa vöruskilapöntun í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla um þessa vöruskilapöntun í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchRetOrdL ori - Action ori_BifrostChat - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2728928721 - Action 639024038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
+          <source>Chat via Bifrost</source>
+          <target>Spjalla með Bifröst</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchRetOrdL ori - Action ori_BifrostChat - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 742313540 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 849761688">
           <source>Chat about this return order in Business Central.</source>
           <target>Spjalla um þessa vöruskilapöntun í Business Central.</target>
