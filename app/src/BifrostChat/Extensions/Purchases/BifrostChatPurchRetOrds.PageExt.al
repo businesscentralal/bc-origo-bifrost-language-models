@@ -40,15 +40,4 @@ pageextension 10035369 "Bifrost Chat PurchRetOrds ori" extends "Purchase Return 
             }
         }
     }
-
-    var
-        ChatBoxVisible: Boolean;
-
-    trigger OnOpenPage()
-    var
-        BifrostChatMgt: Codeunit "Bifrost Chat Mgt ori";
-    begin
-        ChatBoxVisible := BifrostChatMgt.ShowBifrostChat();
-    end;
-
 }
