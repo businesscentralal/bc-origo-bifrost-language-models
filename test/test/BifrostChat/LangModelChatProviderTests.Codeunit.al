@@ -778,7 +778,7 @@ codeunit 96002 "LangModel Chat Provider Tests"
 
     /// <summary>
     /// Verifies that the actual Purchase Order List chat action opens Foundation's focus for a selected source record.
-    /// Preserves the legacy header-table/line-SystemId mapping; does not prove valid header context.
+    /// Asserts the Purchase Header table, the selected header SystemId and the "Document Type No." caption the list action forwards.
     /// </summary>
     [Test]
     procedure OpenRecordChat_PurchaseOrders_OpensFocus()
@@ -852,7 +852,7 @@ codeunit 96002 "LangModel Chat Provider Tests"
 
     /// <summary>
     /// Verifies that the actual Purchase Return Order List chat action opens Foundation's focus for a selected source record.
-    /// Preserves the legacy header-table/line-SystemId mapping; does not prove valid header context.
+    /// Asserts the Purchase Header table, the selected header SystemId and the "Document Type No." caption the list action forwards.
     /// </summary>
     [Test]
     procedure OpenRecordChat_PurchaseReturnOrders_OpensFocus()
