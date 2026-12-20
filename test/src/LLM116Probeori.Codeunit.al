@@ -72,6 +72,7 @@ codeunit 96070 "LLM116 Probe ori" implements "Msg Interface ori"
         HadSecond: Boolean;
         Token: JsonToken;
     begin
+        Argument.AssertIsLicensed();
         if not Tools.AssertNotProduction(Argument) then
             exit;
         Request := Argument.GetRequestJson();
