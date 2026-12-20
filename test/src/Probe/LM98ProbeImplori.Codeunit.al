@@ -16,6 +16,7 @@ codeunit 96050 "LM98 Probe Impl ori" implements "Msg Interface ori", "Msg Contra
         Request: JsonObject;
         Result: JsonObject;
     begin
+        Argument.AssertIsLicensed();
         if not Tools.AssertNotProduction(Argument) then
             exit;
         Request := Argument.GetRequestJson();

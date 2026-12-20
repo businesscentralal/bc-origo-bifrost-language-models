@@ -203,6 +203,7 @@ codeunit 96026 "Test LangModel Chat Impl" implements "Msg Interface ori", "Msg C
         ModelCode: Text;
         MaxRounds: Integer;
     begin
+        Argument.AssertIsLicensed();
         if not Tools.AssertNotProduction(Argument) then
             exit;
 
