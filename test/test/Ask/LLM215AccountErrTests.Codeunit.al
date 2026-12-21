@@ -131,27 +131,27 @@ codeunit 96181 "LLM 215 Account Err Tests"
     [Test]
     procedure UnknownCodeAndUnsafeModel_UseSafeFallbacks()
     var
+        TempArgument: Record "Message Argument ori" temporary;
         Response: JsonObject;
-        Argument: Record "Message Argument ori" temporary;
         ProviderBase: Codeunit "LangModel Prov. Base ori";
         Failure: JsonObject;
     begin
         // Story #215 ruling 5 | Time: none | Risk: provider-chosen code or label echoed.
         Failure := ProviderBase.BuildPromptError(429, false, 'acct_secret_value', 'ProviderAccountCredit');
         Assert.IsFalse(Failure.Contains('providerErrorCode'), 'A code outside the allowlist is dropped.');
-        Argument.Init();
-        Argument.ID := CreateGuid();
-        Argument.Insert(true);
-        ProviderBase.RespondPromptError(Argument, Failure, 'OpenAI', 'bad model <script>' + MarkerTok);
-        Response.ReadFrom(Argument.GetResponseText());
+        TempArgument.Init();
+        TempArgument.ID := CreateGuid();
+        TempArgument.Insert(true);
+        ProviderBase.RespondPromptError(TempArgument, Failure, 'OpenAI', 'bad model <script>' + MarkerTok);
+        Response.ReadFrom(TempArgument.GetResponseText());
         Assert.IsTrue(Response.GetText('error').Contains('the configured model'), 'Unsafe model label replaced: ' + Response.GetText('error'));
         AssertNoRawText(Response);
-        Argument.Delete();
-        Argument.Init();
-        Argument.ID := CreateGuid();
-        Argument.Insert(true);
-        ProviderBase.RespondPromptError(Argument, Failure, 'OpenAI', 'gpt-4o');
-        Response.ReadFrom(Argument.GetResponseText());
+        TempArgument.Delete();
+        TempArgument.Init();
+        TempArgument.ID := CreateGuid();
+        TempArgument.Insert(true);
+        ProviderBase.RespondPromptError(TempArgument, Failure, 'OpenAI', 'gpt-4o');
+        Response.ReadFrom(TempArgument.GetResponseText());
         Assert.IsTrue(Response.GetText('error').Contains('gpt-4o'), 'A safe model literal is named.');
     end;
 
@@ -252,14 +252,14 @@ codeunit 96181 "LLM 215 Account Err Tests"
 
     local procedure Answer(Failure: JsonObject; ProviderName: Text; ModelName: Text) Response: JsonObject
     var
-        Argument: Record "Message Argument ori" temporary;
+        TempArgument: Record "Message Argument ori" temporary;
         ProviderBase: Codeunit "LangModel Prov. Base ori";
     begin
-        Argument.Init();
-        Argument.ID := CreateGuid();
-        Argument.Insert(true);
-        ProviderBase.RespondPromptError(Argument, Failure, ProviderName, ModelName);
-        Response.ReadFrom(Argument.GetResponseText());
+        TempArgument.Init();
+        TempArgument.ID := CreateGuid();
+        TempArgument.Insert(true);
+        ProviderBase.RespondPromptError(TempArgument, Failure, ProviderName, ModelName);
+        Response.ReadFrom(TempArgument.GetResponseText());
     end;
 
     local procedure AskPayload() PayloadText: Text
