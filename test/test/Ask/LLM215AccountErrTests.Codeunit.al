@@ -174,6 +174,69 @@ codeunit 96181 "LLM 215 Account Err Tests"
     end;
 
     [Test]
+    procedure AccessMessageOnNon400_ReturnsAccessDenied()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 ruling 2 | Time: none | Risk: the denial message is only read on 400.
+        Response := RunPrompt(404, '{"error":{"code":"model_not_found","message":"You do not have access to model gpt-4o Z9Q7-oinn215"}}');
+        AssertClass(Response, 'PermissionDenied', 'ProviderAccessDenied');
+        AssertNoRawText(Response);
+        Response := RunPrompt(429, '{"error":{"type":"invalid_request_error","message":"This model is not available to your account Z9Q7-oinn215"}}');
+        AssertClass(Response, 'PermissionDenied', 'ProviderAccessDenied');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure ProviderCaptionsWithParentheses_AreNamed()
+    var
+        TempArgument: Record "Message Argument ori" temporary;
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+        Response: JsonObject;
+        ProviderName: Text;
+        Provider: Enum "Bifrost LangModel Prov. ori";
+    begin
+        // Story #215 ruling 5 | Time: none | Risk: Gemini and xAI are answered as "language model provider".
+        foreach Provider in ParenthesisedProviders() do begin
+            ProviderName := Format(Provider);
+            TempArgument.DeleteAll();
+            TempArgument.Init();
+            TempArgument.ID := CreateGuid();
+            TempArgument.Insert(true);
+            ProviderBase.RespondPromptError(TempArgument, ProviderBase.BuildPromptError(429, false), ProviderName, 'test-model');
+            Response.ReadFrom(TempArgument.GetResponseText());
+            Assert.IsTrue(Response.GetText('error').Contains(ProviderName), 'Provider named: ' + Response.GetText('error'));
+        end;
+    end;
+
+    [Test]
+    procedure AccountClass_IsPersistedInBothLogs()
+    var
+        UsageLog: Record "LLM Usage Log ori";
+        UsageSetup: Record "LLM Usage Setup ori";
+        Usage: Codeunit "LLM Usage Recorder ori";
+        RowRef: RecordRef;
+    begin
+        // Story #215 AC4 | Time: none | Risk: the logs show an ordinary invalid request for a billing failure.
+        UsageSetup.EnsureDefault();
+        UsageSetup.Get();
+        UsageSetup."Record Usage" := true;
+        UsageSetup.Modify();
+        Commit();
+        Usage.BeginScope();
+        RunPrompt(400, AnthropicCreditBodyTok);
+        Usage.EndScope();
+        UsageLog.FindLast();
+        Assert.IsTrue(UsageLog."Error Reason".Contains('ProviderAccountCredit'), 'Usage row: ' + UsageLog."Error Reason");
+        Assert.IsFalse(UsageLog."Error Reason".Contains(MarkerTok), 'No provider text in the usage row.');
+        RowRef.Open(Database::"Request Log ori");
+        RowRef.Field(1).SetRange(UsageLog."Call Request Log Entry No.");
+        Assert.IsTrue(RowRef.FindFirst(), 'The call row exists.');
+        Assert.IsTrue(Format(RowRef.Field(11).Value).Contains('ProviderAccountCredit'), 'Request Log row: ' + Format(RowRef.Field(11).Value));
+        Assert.IsFalse(Format(RowRef.Field(11).Value).Contains(MarkerTok), 'No provider text in the Request Log row.');
+    end;
+
+    [Test]
     procedure ContractListsAccountErrors()
     var
         ProviderBase: Codeunit "LangModel Prov. Base ori";
@@ -187,6 +250,14 @@ codeunit 96181 "LLM 215 Account Err Tests"
         Assert.IsTrue(ErrorsText.Contains('ProviderRateLimited'), 'Rate class listed.');
         Assert.IsTrue(ErrorsText.Contains('ProviderAccessDenied'), 'Access class listed.');
         Assert.IsFalse(ErrorsText.ToLower().Contains('force'), 'No text tells callers to retry with force.');
+        Assert.IsFalse(ErrorsText.Contains('refused authentication'), 'The superseded 401/403 entry is gone.');
+        Assert.IsFalse(ErrorsText.Contains('408, 429'), 'No entry calls every 429 retryable.');
+    end;
+
+    local procedure ParenthesisedProviders() Providers: List of [Enum "Bifrost LangModel Prov. ori"]
+    begin
+        Providers.Add(Enum::"Bifrost LangModel Prov. ori"::Google);
+        Providers.Add(Enum::"Bifrost LangModel Prov. ori"::"xAI");
     end;
 
     local procedure AssertClass(Response: JsonObject; ExpectedCode: Text; ExpectedClass: Text)

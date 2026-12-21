@@ -223,6 +223,9 @@ codeunit 10035411 "LangModel API Client ori"
             ErrorType := Response.GetText('providerErrorCode');
         if Response.Contains('providerReason') then
             ErrorReason := Response.GetText('providerReason');
+        // #215: an account failure carries its class instead of a reason; the logs keep the class.
+        if Response.Contains('providerAccountClass') then
+            ErrorReason := Response.GetText('providerAccountClass');
         // #197 AC04: one Request Log row per provider round; this path keeps no bodies by design.
         if Success and (Status = 0) then
             CallNo := Usage.QueueCall('prompt', Url, 200, CurrentDateTime() - StartTime, '', '', '', '')

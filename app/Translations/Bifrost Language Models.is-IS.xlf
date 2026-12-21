@@ -1377,12 +1377,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Veitandi mállíkansins hafnaði auðkenningu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptAuthErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2221206041 - NamedType 84509180" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The provider returns HTTP 401 or 403. Provider error bodies are never returned or logged.</source>
-          <target>Veitandinn skilar HTTP 401 eða 403. Villutexti veitandans er aldrei birtur eða skráður.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Veitandinn skilar HTTP 401 eða 403. Villutexti veitandans er aldrei birtur eða skráður.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptAuthWhenTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 13842555" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to enable Allow HttpClient Requests for Bifrost Language Models in Extension Management, then retry.</source>
           <target>Biddu kerfisstjóra um að virkja Leyfa HttpClient-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun og reyndu síðan aftur.</target>
@@ -1424,12 +1418,6 @@
           <target>Bíddu og reyndu aftur. Ef villan kemur aftur skaltu athuga stöðu veitandans og takmarkanir á spjaldi Bifröst mállíkans.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Bíddu og reyndu aftur. Ef villan kemur aftur skaltu athuga stöðu veitandans og takmarkanir á spjaldi Bifröst mállíkans.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptRetryNextStepTxt</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 2221206041 - NamedType 3728145188" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The provider returns HTTP 408, 429 or 5xx, or the request times out or cannot reach the provider.</source>
-          <target>Veitandinn skilar HTTP 408, 429 eða 5xx, eða beiðnin rennur út á tíma eða nær ekki til veitandans.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Veitandinn skilar HTTP 408, 429 eða 5xx, eða beiðnin rennur út á tíma eða nær ekki til veitandans.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptRetryWhenTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 15258514" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check the Base URL, model and API key setup on the Bifrost Language Model card; use Bifrost App Secrets to set the API key, then try Test Connection.</source>

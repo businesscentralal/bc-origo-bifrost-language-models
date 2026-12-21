@@ -19,8 +19,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
         PromptSetupNextStepTxt: Label 'Check the Base URL, model and API key setup on the Bifrost Language Model card; use Bifrost App Secrets to set the API key, then try Test Connection.', Comment = 'is-IS=Athugaðu grunnslóð, líkan og uppsetningu API-lykils á spjaldi Bifröst mállíkans. Stilltu API-lykilinn í leyndarmálum forrita Bifröst og veldu síðan Prófa tengingu.';
         PromptRetryNextStepTxt: Label 'Wait and retry. If the failure persists, check the provider status and the limits on the Bifrost Language Model card.', Comment = 'is-IS=Bíddu og reyndu aftur. Ef villan kemur aftur skaltu athuga stöðu veitandans og takmarkanir á spjaldi Bifröst mállíkans.';
         PromptBlockedNextStepTxt: Label 'Ask an administrator to enable Allow HttpClient Requests for Bifrost Language Models in Extension Management, then retry.', Comment = 'is-IS=Biddu kerfisstjóra um að virkja Leyfa HttpClient-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun og reyndu síðan aftur.';
-        PromptAuthWhenTxt: Label 'The provider returns HTTP 401 or 403. Provider error bodies are never returned or logged.', Comment = 'is-IS=Veitandinn skilar HTTP 401 eða 403. Villutexti veitandans er aldrei birtur eða skráður.';
-        PromptRetryWhenTxt: Label 'The provider returns HTTP 408, 429 or 5xx, or the request times out or cannot reach the provider.', Comment = 'is-IS=Veitandinn skilar HTTP 408, 429 eða 5xx, eða beiðnin rennur út á tíma eða nær ekki til veitandans.';
+        PromptRetryWhenTxt: Label 'The provider returns HTTP 408 or 5xx, or the request times out or cannot reach the provider.', Locked = true;
         PromptBlockedWhenTxt: Label 'Allow HttpClient Requests is disabled for the app.', Comment = 'is-IS=Leyfa HttpClient-beiðnir er óvirkt fyrir forritið.';
         PromptProviderWhenTxt: Label 'The provider refuses the request or returns an invalid response, including an unsupported file.', Comment = 'is-IS=Veitandinn hafnar beiðninni eða skilar ógildu svari, þar á meðal vegna skráar sem er ekki studd.';
         HttpClientBlockedMsg: Label 'HttpClient calls are blocked in this environment. An administrator must allow AL HttpClient requests.', Comment = 'is-IS=HttpClient-köll eru lokuð í þessu umhverfi. Kerfisstjóri þarf að leyfa AL HttpClient-beiðnir.';
@@ -104,7 +103,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
         AccountCreditWhenTxt: Label 'The provider reports an exhausted credit balance, an exceeded quota or an inactive billing account (providerReason ProviderAccountCredit). The top-level code is PreconditionFailed.', Locked = true;
         AccountCreditNextStepTxt: Label 'Ask a Business Central administrator to check billing and credit for this provider account, then send the same request again.', Comment = 'is-IS=Biddu kerfisstjóra í Business Central að athuga greiðslur og inneign á reikningi veitandans og sendu síðan sömu beiðni aftur.';
         AccountRateErr: Label 'The %1 account is rate limited for %2. Wait a moment and try again. If it continues, a Business Central administrator should check the usage limits of this provider account.', Comment = '%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 er takmarkaður vegna álags fyrir %2. Bíddu augnablik og reyndu aftur. Haldi þetta áfram ætti kerfisstjóri í Business Central að athuga notkunarmörk á reikningi veitandans.';
-        AccountRateWhenTxt: Label 'The provider answers HTTP 429 without a billing signal (providerReason ProviderRateLimited). The top-level code is Retryable.', Locked = true;
+        AccountRateWhenTxt: Label 'The provider answers HTTP 429 without a billing or access signal (providerReason ProviderRateLimited). The top-level code is Retryable.', Locked = true;
         AccountRateNextStepTxt: Label 'Wait a moment and send the same request again. If it keeps failing, check the usage limits of the provider account.', Comment = 'is-IS=Bíddu augnablik og sendu sömu beiðni aftur. Ef það heldur áfram að mistakast skaltu athuga notkunarmörk á reikningi veitandans.';
         AccountAccessErr: Label 'The %1 account is not allowed to use %2. A Business Central administrator should check the credentials and the model access of this provider account, then try again.', Comment = '%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 hefur ekki aðgang að %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.';
         AccountAccessWhenTxt: Label 'The provider answers HTTP 401 or 403, or says the model is not available to the account (providerReason ProviderAccessDenied). The top-level code is PermissionDenied.', Locked = true;
@@ -250,7 +249,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
             exit(AccountClassAccessTok);
         if ProviderCode in ['rate_limit_exceeded', 'rate_limit_error', 'rate_limited', 'too_many_requests', 'resource_exhausted', 'requests_limit_exceeded'] then
             exit(AccountClassRateTok);
-        if HttpStatus in [400, 402, 429] then begin
+        if HttpStatus in [400 .. 499] then begin
             Message := LowerCase(ReadRawProviderMessage(ResponseText));
             if Message <> '' then begin
                 if Message.Contains('credit balance is too low') or Message.Contains('insufficient_quota') or Message.Contains('exceeded your current quota')
@@ -258,7 +257,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
                     or (Message.Contains('billing') and (Message.Contains('not active') or Message.Contains('inactive') or Message.Contains('hard limit') or Message.Contains('disabled')))
                 then
                     exit(AccountClassCreditTok);
-                if (HttpStatus = 400) and (Message.Contains('does not have access to') or Message.Contains('do not have access to') or Message.Contains('not available to your account') or Message.Contains('not allowed to use')) then
+                if Message.Contains('does not have access to') or Message.Contains('do not have access to') or Message.Contains('not available to your account') or Message.Contains('not allowed to use') then
                     exit(AccountClassAccessTok);
             end;
         end;
@@ -305,7 +304,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
             ModelText := StrSubstNo(NamedModelTxt, ModelName)
         else
             ModelText := ConfiguredModelTxt;
-        if not IsSafeModelLiteral(ProviderName) then
+        if not (IsProviderCaption(ProviderName) or IsSafeModelLiteral(ProviderName)) then
             ProviderName := ProviderFallbackTxt;
         case AccountClass of
             AccountClassCreditTok:
@@ -326,6 +325,17 @@ codeunit 10035410 "LangModel Prov. Base ori"
                 NextStep := AccountAccessNextStepTxt;
             end;
         end;
+    end;
+
+    /// <summary>True for the caption of a registered chat provider; these are app-controlled and may hold parentheses.</summary>
+    local procedure IsProviderCaption(Value: Text): Boolean
+    var
+        Ordinal: Integer;
+    begin
+        foreach Ordinal in Enum::"Bifrost LangModel Prov. ori".Ordinals() do
+            if Format(Enum::"Bifrost LangModel Prov. ori".FromInteger(Ordinal)) = Value then
+                exit(true);
+        exit(false);
     end;
 
     /// <summary>A model or provider label is shown only when it is a short plain literal; anything else becomes "the configured model".</summary>
@@ -466,7 +476,6 @@ codeunit 10035410 "LangModel Prov. Base ori"
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, PromptAuthErr, PromptAuthWhenTxt, PromptSetupNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::Retryable, PromptRetryErr, PromptRetryWhenTxt, PromptRetryNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, HttpClientBlockedMsg, PromptBlockedWhenTxt, PromptBlockedNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, PromptProviderErr, PromptProviderWhenTxt, PromptSetupNextStepTxt));
