@@ -132,8 +132,8 @@ codeunit 96181 "LLM 215 Account Err Tests"
     procedure UnknownCodeAndUnsafeModel_UseSafeFallbacks()
     var
         TempArgument: Record "Message Argument ori" temporary;
-        ProviderBase: Codeunit "LangModel Prov. Base ori";
         Response: JsonObject;
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
         Failure: JsonObject;
     begin
         // Story #215 ruling 5 | Time: none | Risk: provider-chosen code or label echoed.
