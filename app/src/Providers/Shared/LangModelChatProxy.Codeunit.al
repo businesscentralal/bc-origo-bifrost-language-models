@@ -584,11 +584,11 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     /// </summary>
     local procedure BuildChatFailureResponse(var ApiClient: Codeunit "LangModel API Client ori"; ErrorMessage: Text) ResponseJson: Text
     var
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
         ErrorObject: JsonObject;
         HttpStatus: Integer;
         ProviderReason: Text;
         ProviderErrorCode: Text;
-        ProviderBase: Codeunit "LangModel Prov. Base ori";
     begin
         ErrorObject.Add('error', ErrorMessage);
         if ApiClient.GetLastChatFailure(HttpStatus, ProviderReason, ProviderErrorCode) then begin
