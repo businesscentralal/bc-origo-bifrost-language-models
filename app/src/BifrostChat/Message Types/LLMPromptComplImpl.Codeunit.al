@@ -418,7 +418,7 @@ codeunit 10035396 "LLM Prompt Compl Impl ori" implements "Msg Interface ori", "M
         if not TryCompletePrompt(Provider, TempChatArg) then begin
             Usage.EndScope();
             ClearLastError();
-            ProviderBase.RespondPromptError(Argument, ResponseJson);
+            ProviderBase.RespondPromptError(Argument, ResponseJson, BifrostLanguageModel);
             exit;
         end;
         Usage.EndScope();
@@ -426,14 +426,14 @@ codeunit 10035396 "LLM Prompt Compl Impl ori" implements "Msg Interface ori", "M
         LangModelSecrets.MarkApiKeyUsed(BifrostLanguageModel.Code);
 
         if not ResponseJson.ReadFrom(ResponseText) then begin
-            ProviderBase.RespondPromptError(Argument, ResponseJson);
+            ProviderBase.RespondPromptError(Argument, ResponseJson, BifrostLanguageModel);
             exit;
         end;
 
         if HasProperty(ResponseJson, 'error') then begin
             if ProviderBase.RespondImageNotSupported(Argument, ResponseJson, GetPayloadFiles(PayloadJson), BifrostLanguageModel) then
                 exit;
-            ProviderBase.RespondPromptError(Argument, ResponseJson);
+            ProviderBase.RespondPromptError(Argument, ResponseJson, BifrostLanguageModel);
             exit;
         end;
 

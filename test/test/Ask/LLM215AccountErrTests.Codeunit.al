@@ -1,0 +1,278 @@
+namespace Origo.Bifrost.LanguageModels.Test;
+
+using Origo.Bifrost;
+using Origo.Bifrost.LanguageModels;
+using System.TestLibraries.Utilities;
+
+/// <summary>
+/// Story #215: provider account failures (credit, rate limit, access) are classified before redaction and answered with a
+/// clear coded error. providerReason carries the class; the top-level code is an existing enum value. HTTP mock only.
+/// </summary>
+codeunit 96181 "LLM 215 Account Err Tests"
+{
+    Subtype = Test;
+    TestPermissions = Disabled;
+
+    var
+        Assert: Codeunit "Library Assert";
+        MarkerTok: Label 'Z9Q7-oinn215', Locked = true;
+        AnthropicCreditBodyTok: Label '{"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Z9Q7-oinn215 sk-ant-secret https://x.example/acct_123"}}', Locked = true;
+
+    [Test]
+    procedure Anthropic400CreditMessage_ReturnsAccountCredit()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC1 | Time: none | Risk: a billing failure is shown as a generic request error.
+        Response := RunAskFailure(400, AnthropicCreditBodyTok);
+        AssertClass(Response, 'PreconditionFailed', 'ProviderAccountCredit');
+        Assert.IsTrue(Response.GetText('error').Contains('Anthropic'), 'The message names the provider.');
+        Assert.IsTrue(Response.GetText('error').Contains('billing'), 'The message says what to do.');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure OpenAI429CreditCode_ReturnsAccountCredit()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC2 | Time: none | Risk: out-of-credit 429 is reported as a retryable rate limit.
+        Response := RunPrompt(429, '{"error":{"message":"You exceeded your current quota Z9Q7-oinn215","type":"insufficient_quota","code":"credit_balance_exhausted"}}');
+        AssertClass(Response, 'PreconditionFailed', 'ProviderAccountCredit');
+        Assert.AreEqual('429 credit_balance_exhausted', Response.GetText('received'), 'Status and allowlisted code.');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure OpenAI429InsufficientQuota_ReturnsAccountCredit()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC2 | Time: none | Risk: insufficient_quota not recognised.
+        Response := RunPrompt(429, '{"error":{"message":"Z9Q7-oinn215","type":"insufficient_quota","code":"insufficient_quota"}}');
+        AssertClass(Response, 'PreconditionFailed', 'ProviderAccountCredit');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure OpenAI429WithoutBillingSignal_ReturnsRateLimited()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC2 | Time: none | Risk: a plain 429 is classed as credit.
+        Response := RunPrompt(429, '{"error":{"message":"Rate limit reached Z9Q7-oinn215","type":"requests","code":"rate_limit_exceeded"}}');
+        AssertClass(Response, 'Retryable', 'ProviderRateLimited');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure Status429EmptyBody_ReturnsRateLimited()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC2 | Time: none | Risk: empty or non-JSON 429 body (boundary).
+        Response := RunPrompt(429, 'plain text Z9Q7-oinn215');
+        AssertClass(Response, 'Retryable', 'ProviderRateLimited');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure Status401And403_ReturnAccessDenied()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC3 | Time: none | Risk: authentication failures stay generic.
+        Response := RunPrompt(401, '{"error":{"message":"Incorrect API key Z9Q7-oinn215","type":"invalid_request_error","code":"invalid_api_key"}}');
+        AssertClass(Response, 'PermissionDenied', 'ProviderAccessDenied');
+        AssertNoRawText(Response);
+        Response := RunPrompt(403, '{"error":{"code":403,"message":"Z9Q7-oinn215","status":"PERMISSION_DENIED"}}');
+        AssertClass(Response, 'PermissionDenied', 'ProviderAccessDenied');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure Status400ModelNotAvailable_ReturnsAccessDenied()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC3 | Time: none | Risk: model not available to the account looks like a request error.
+        Response := RunPrompt(400, '{"error":{"message":"The project does not have access to model gpt-9 Z9Q7-oinn215","type":"invalid_request_error"}}');
+        AssertClass(Response, 'PermissionDenied', 'ProviderAccessDenied');
+        AssertNoRawText(Response);
+    end;
+
+    [Test]
+    procedure BillingCodeWins_OverStatusAndMessage()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 ruling 2 | Time: none | Risk: signal order. 403 stays access; a billing code on a 400 is credit.
+        Response := RunPrompt(400, '{"error":{"message":"anything","code":"insufficient_quota"}}');
+        AssertClass(Response, 'PreconditionFailed', 'ProviderAccountCredit');
+        Response := RunPrompt(403, '{"error":{"message":"credit balance is too low","code":"insufficient_quota"}}');
+        AssertClass(Response, 'PermissionDenied', 'ProviderAccessDenied');
+    end;
+
+    [Test]
+    procedure OtherErrors_BehaveAsBefore()
+    var
+        Response: JsonObject;
+    begin
+        // Story #215 AC3 | Time: none | Risk: ordinary failures change.
+        Response := RunPrompt(400, '{"error":{"message":"invalid model Z9Q7-oinn215","type":"invalid_request_error"}}');
+        Assert.AreEqual('PreconditionFailed', Response.GetText('code'), 'Generic refusal keeps its code.');
+        Assert.IsFalse(Response.Contains('providerReason'), 'No class on an ordinary 400.');
+        Assert.IsTrue(Response.GetText('error').Contains('invalid model [redacted]'), 'Redacted reason kept: ' + Response.GetText('error'));
+        Response := RunPrompt(500, '{"error":{"message":"boom"}}');
+        Assert.AreEqual('Retryable', Response.GetText('code'), '5xx stays retryable.');
+        Assert.IsFalse(Response.Contains('providerReason'), 'No class on a 5xx.');
+    end;
+
+    [Test]
+    procedure UnknownCodeAndUnsafeModel_UseSafeFallbacks()
+    var
+        Response: JsonObject;
+        Argument: Record "Message Argument ori" temporary;
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+        Failure: JsonObject;
+    begin
+        // Story #215 ruling 5 | Time: none | Risk: provider-chosen code or label echoed.
+        Failure := ProviderBase.BuildPromptError(429, false, 'acct_secret_value', 'ProviderAccountCredit');
+        Assert.IsFalse(Failure.Contains('providerErrorCode'), 'A code outside the allowlist is dropped.');
+        Argument.Init();
+        Argument.ID := CreateGuid();
+        Argument.Insert(true);
+        ProviderBase.RespondPromptError(Argument, Failure, 'OpenAI', 'bad model <script>' + MarkerTok);
+        Response.ReadFrom(Argument.GetResponseText());
+        Assert.IsTrue(Response.GetText('error').Contains('the configured model'), 'Unsafe model label replaced: ' + Response.GetText('error'));
+        AssertNoRawText(Response);
+        Argument.Delete();
+        Argument.Init();
+        Argument.ID := CreateGuid();
+        Argument.Insert(true);
+        ProviderBase.RespondPromptError(Argument, Failure, 'OpenAI', 'gpt-4o');
+        Response.ReadFrom(Argument.GetResponseText());
+        Assert.IsTrue(Response.GetText('error').Contains('gpt-4o'), 'A safe model literal is named.');
+    end;
+
+    [Test]
+    procedure RequestLogReason_IsClassNotProviderText()
+    var
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+        CallLog: Codeunit "LLM Call Log ori";
+        ErrorCode: Text;
+        Reason: Text;
+    begin
+        // Story #215 AC4 | Time: none | Risk: the log keeps the raw billing message.
+        Reason := ProviderBase.ReadProviderFailure(400, AnthropicCreditBodyTok, ErrorCode);
+        Assert.AreEqual('ProviderAccountCredit', Reason, 'The class is stored.');
+        Assert.AreEqual('invalid_request_error', ErrorCode, 'The allowlisted generic provider type is kept.');
+        Assert.AreEqual('HTTP_400 invalid_request_error: ProviderAccountCredit', CallLog.ErrorDetail(400, ErrorCode, Reason), 'Log detail has class only.');
+        Reason := ProviderBase.ReadProviderFailure(429, '{"error":{"code":"insufficient_quota","message":"Z9Q7-oinn215"}}', ErrorCode);
+        Assert.AreEqual('insufficient_quota', ErrorCode, 'The allowlisted provider code is stored.');
+        Assert.IsFalse(CallLog.ErrorDetail(429, ErrorCode, Reason).Contains(MarkerTok), 'No raw text in the log detail.');
+    end;
+
+    [Test]
+    procedure ContractListsAccountErrors()
+    var
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+        Errors: JsonArray;
+        ErrorsText: Text;
+    begin
+        // Story #215 AC5 | Time: none | Risk: help does not list the new classes.
+        ProviderBase.AddPromptErrors(Errors);
+        Errors.WriteTo(ErrorsText);
+        Assert.IsTrue(ErrorsText.Contains('ProviderAccountCredit'), 'Credit class listed.');
+        Assert.IsTrue(ErrorsText.Contains('ProviderRateLimited'), 'Rate class listed.');
+        Assert.IsTrue(ErrorsText.Contains('ProviderAccessDenied'), 'Access class listed.');
+        Assert.IsFalse(ErrorsText.ToLower().Contains('force'), 'No text tells callers to retry with force.');
+    end;
+
+    local procedure AssertClass(Response: JsonObject; ExpectedCode: Text; ExpectedClass: Text)
+    var
+        ResponseText: Text;
+    begin
+        Response.WriteTo(ResponseText);
+        Assert.AreEqual(ExpectedCode, Response.GetText('code'), ResponseText);
+        Assert.AreEqual(ExpectedClass, Response.GetText('providerReason'), ResponseText);
+    end;
+
+    local procedure AssertNoRawText(Response: JsonObject)
+    var
+        ResponseText: Text;
+    begin
+        Response.WriteTo(ResponseText);
+        Assert.IsFalse(ResponseText.Contains(MarkerTok), 'Provider text stays private: ' + ResponseText);
+        Assert.IsFalse(ResponseText.Contains('sk-ant'), 'No key: ' + ResponseText);
+        Assert.IsFalse(ResponseText.Contains('acct_123'), 'No account id: ' + ResponseText);
+        Assert.IsFalse(ResponseText.Contains('https://'), 'No URL: ' + ResponseText);
+        Assert.IsFalse(ResponseText.Contains('credit balance is too low'), 'No provider wording: ' + ResponseText);
+    end;
+
+    local procedure RunPrompt(Status: Integer; Body: Text) Response: JsonObject
+    var
+        Client: Codeunit "LangModel API Client ori";
+        Mock: Codeunit "LLM 100 HTTP Mock";
+        EmptyKey: SecretText;
+        Request: JsonObject;
+        Failure: JsonObject;
+    begin
+        Request.Add('model', 'gpt-4o');
+        Mock.ConfigureStatus(Status, Body);
+        BindSubscription(Mock);
+        Failure := Client.SendPromptToEndpoint('https://example.invalid/prompt', 'Authorization', EmptyKey, 1000, Request);
+        UnbindSubscription(Mock);
+        Response := Answer(Failure, 'OpenAI', 'gpt-4o');
+    end;
+
+    local procedure RunAskFailure(Status: Integer; Body: Text) Response: JsonObject
+    var
+        TempArgument: Record "Bifrost Chat Argument ori" temporary;
+        AnthropicProxy: Codeunit "Anthropic LangModel Proxy ori";
+        Mock: Codeunit "LLM 100 HTTP Mock";
+        Failure: JsonObject;
+        ReplyText: Text;
+        KeyText: Text;
+        KeyValue: SecretText;
+    begin
+        KeyText := 'test-key';
+        KeyValue := KeyText;
+        TempArgument.Init();
+        TempArgument."Base URL" := 'https://mock.test.local';
+        TempArgument.Model := 'test-model';
+        TempArgument.SetApiKey(KeyValue);
+        Mock.ConfigureStatus(Status, Body);
+        BindSubscription(Mock);
+        ReplyText := AnthropicProxy.SendChatMessage(TempArgument, AskPayload());
+        UnbindSubscription(Mock);
+        Assert.IsTrue(Failure.ReadFrom(ReplyText), ReplyText);
+        Response := Answer(Failure, 'Anthropic', 'claude-test');
+    end;
+
+    local procedure Answer(Failure: JsonObject; ProviderName: Text; ModelName: Text) Response: JsonObject
+    var
+        Argument: Record "Message Argument ori" temporary;
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+    begin
+        Argument.Init();
+        Argument.ID := CreateGuid();
+        Argument.Insert(true);
+        ProviderBase.RespondPromptError(Argument, Failure, ProviderName, ModelName);
+        Response.ReadFrom(Argument.GetResponseText());
+    end;
+
+    local procedure AskPayload() PayloadText: Text
+    var
+        PayloadObject: JsonObject;
+        Messages: JsonArray;
+        Message: JsonObject;
+    begin
+        Message.Add('role', 'user');
+        Message.Add('content', 'QUESTION:\nSay hi.');
+        Messages.Add(Message);
+        PayloadObject.Add('messages', Messages);
+        PayloadObject.Add('model', 'test-model');
+        PayloadObject.WriteTo(PayloadText);
+    end;
+}

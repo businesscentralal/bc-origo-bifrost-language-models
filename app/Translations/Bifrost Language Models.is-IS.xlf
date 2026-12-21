@@ -1137,6 +1137,48 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Notaðu spjald Bifröst mállíkansins eða uppsetningarsíðu Bifröst mállíkana til að breyta slóðarreitunum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Field Restrict ori - NamedType EndpointFieldsHintTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 2847604724" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 account is not allowed to use %2. A Business Central administrator should check the credentials and the model access of this provider account, then try again.</source>
+          <target>Reikningurinn hjá %1 hefur ekki aðgang að %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 hefur ekki aðgang að %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountAccessErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 2680445396" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask a Business Central administrator to check the API key and the model access of this provider account on the Bifrost Language Model card, then send the same request again.</source>
+          <target>Biddu kerfisstjóra í Business Central að athuga API-lykilinn og aðgang reikningsins að líkaninu á spjaldi Bifröst mállíkans og sendu síðan sömu beiðni aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra í Business Central að athuga API-lykilinn og aðgang reikningsins að líkaninu á spjaldi Bifröst mállíkans og sendu síðan sömu beiðni aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountAccessNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 3922509531" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 account has no available credit for %2. A Business Central administrator should check billing for this provider account, then try again.</source>
+          <target>Reikningurinn hjá %1 á enga inneign fyrir %2. Kerfisstjóri í Business Central ætti að athuga greiðslur og inneign á reikningi veitandans og reyna síðan aftur.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 á enga inneign fyrir %2. Kerfisstjóri í Business Central ætti að athuga greiðslur og inneign á reikningi veitandans og reyna síðan aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountCreditErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 4137353115" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask a Business Central administrator to check billing and credit for this provider account, then send the same request again.</source>
+          <target>Biddu kerfisstjóra í Business Central að athuga greiðslur og inneign á reikningi veitandans og sendu síðan sömu beiðni aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra í Business Central að athuga greiðslur og inneign á reikningi veitandans og sendu síðan sömu beiðni aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountCreditNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 360741562" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 account is rate limited for %2. Wait a moment and try again. If it continues, a Business Central administrator should check the usage limits of this provider account.</source>
+          <target>Reikningurinn hjá %1 er takmarkaður vegna álags fyrir %2. Bíddu augnablik og reyndu aftur. Haldi þetta áfram ætti kerfisstjóri í Business Central að athuga notkunarmörk á reikningi veitandans.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 er takmarkaður vegna álags fyrir %2. Bíddu augnablik og reyndu aftur. Haldi þetta áfram ætti kerfisstjóri í Business Central að athuga notkunarmörk á reikningi veitandans.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountRateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 3113331466" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wait a moment and send the same request again. If it keeps failing, check the usage limits of the provider account.</source>
+          <target>Bíddu augnablik og sendu sömu beiðni aftur. Ef það heldur áfram að mistakast skaltu athuga notkunarmörk á reikningi veitandans.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bíddu augnablik og sendu sömu beiðni aftur. Ef það heldur áfram að mistakast skaltu athuga notkunarmörk á reikningi veitandans.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountRateNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 59173933" size-unit="char" translate="yes" xml:space="preserve">
+          <source>the configured model</source>
+          <target>stillta mállíkanið</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=stillta mállíkanið</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType ConfiguredModelTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 2987691047" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Copilot service could not complete the prompt.</source>
           <target>Copilot-þjónustan gat ekki afgreitt kvaðninguna.</target>
@@ -1269,6 +1311,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Mynd er meðfylgjandi og veitandinn hafnar henni vegna þess að líkanið getur ekki lesið myndir. Myndstuðningur er ekki skráður á spjaldi mállíkansins: Bifröst þekkir höfnunina í svari veitandans (HTTP 4xx sem segir að inntak með mynd, sjón eða fleiri miðlunarleiðum (multimodal) sé ekki stutt) og skilar þessari villu í stað villu veitandans.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType ImageNotSupportedWhenTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 2264172464" size-unit="char" translate="yes" xml:space="preserve">
+          <source>model %1</source>
+          <target>líkanið %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = model name, is-IS=líkanið %1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType NamedModelTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 219726121" size-unit="char" translate="yes" xml:space="preserve">
           <source>The file data is not valid Base64.</source>
           <target>Gögn skrárinnar eru ekki gilt Base64.</target>
@@ -1388,6 +1436,12 @@
           <target>Athugaðu grunnslóð, líkan og uppsetningu API-lykils á spjaldi Bifröst mállíkans. Stilltu API-lykilinn í leyndarmálum forrita Bifröst og veldu síðan Prófa tengingu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu grunnslóð, líkan og uppsetningu API-lykils á spjaldi Bifröst mállíkans. Stilltu API-lykilinn í leyndarmálum forrita Bifröst og veldu síðan Prófa tengingu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptSetupNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 1435269031" size-unit="char" translate="yes" xml:space="preserve">
+          <source>language model provider</source>
+          <target>mállíkansveitanda</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=mállíkansveitanda</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType ProviderFallbackTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 4294049501" size-unit="char" translate="yes" xml:space="preserve">
           <source>responses request</source>
@@ -3843,18 +3897,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchOrders ori - Action ori_BifrostChat - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PageExtension 3190730300 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1819353702">
-          <source>Chat about this quote in Business Central.</source>
-          <target>Spjalla um þetta tilboð í Business Central.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla um þetta tilboð í Business Central.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchQuotes ori - Action ori_BifrostChat - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="PageExtension 3190730300 - Action 639024038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1819353702">
-          <source>Chat via Bifrost</source>
-          <target>Spjalla með Bifröst</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
-          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchQuotes ori - Action ori_BifrostChat - Property Caption</note>
-        </trans-unit>
         <trans-unit id="PageExtension 2678878430 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
           <source>Chat about this order in Business Central.</source>
           <target>Spjalla um þessa pöntun í Business Central.</target>
@@ -3866,6 +3908,18 @@
           <target>Spjalla með Bifröst</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchOrdList ori - Action ori_BifrostChat - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3190730300 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1819353702">
+          <source>Chat about this quote in Business Central.</source>
+          <target>Spjalla um þetta tilboð í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla um þetta tilboð í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchQuotes ori - Action ori_BifrostChat - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3190730300 - Action 639024038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1819353702">
+          <source>Chat via Bifrost</source>
+          <target>Spjalla með Bifröst</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchQuotes ori - Action ori_BifrostChat - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 2728928721 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
           <source>Chat about this return order in Business Central.</source>

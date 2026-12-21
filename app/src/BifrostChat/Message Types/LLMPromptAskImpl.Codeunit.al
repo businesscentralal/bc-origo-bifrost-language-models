@@ -564,7 +564,7 @@ codeunit 10035432 "LLM Prompt Ask Impl ori" implements "Msg Interface ori", "Msg
         end;
         if not Completed then begin
             if not ProviderBase.RespondImageNotSupported(Argument, Runner.GetProviderFailure(), StagedFiles, BifrostLanguageModel) then
-                ProviderBase.RespondPromptError(Argument, Runner.GetProviderFailure());
+                ProviderBase.RespondPromptError(Argument, Runner.GetProviderFailure(), BifrostLanguageModel);
             AddRunStateToError(Argument, Runner, StopReasonText);
             exit;
         end;

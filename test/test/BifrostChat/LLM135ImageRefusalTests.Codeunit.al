@@ -117,7 +117,7 @@ codeunit 96077 "LLM 135 Image Refusal Tests"
         // Story #135, AC1 edge: 401 is never read as an image refusal, even with the same body
         CreateModel(Model, "Bifrost LangModel Prov. ori"::"Custom LLM", 'qwen3:8b');
         Response := RunComplete(Model.Code, PngTok, 'image/png', 401, MultimodalBodyTok, 1033);
-        Assert.AreEqual('PreconditionFailed', Response.GetText('code'), Describe(Response));
+        Assert.AreEqual('PermissionDenied', Response.GetText('code'), Describe(Response));
         Assert.AreNotEqual('roleCode', Response.GetText('parameter'), Describe(Response));
         Model.Delete(true);
     end;

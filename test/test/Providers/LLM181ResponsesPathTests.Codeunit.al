@@ -304,10 +304,17 @@ codeunit 96175 "LLM 181 Responses Path Tests"
         UnbindSubscription(Mock);
         Model.Delete(true);
         Assert.AreEqual('Error', Response.GetText('status'), Describe(Response));
-        if Status in [429, 503] then
+        if Status = 503 then
             Assert.AreEqual('Retryable', Response.GetText('code'), Describe(Response))
         else
-            Assert.AreEqual('PreconditionFailed', Response.GetText('code'), Describe(Response));
+            case Status of
+                401, 403:
+                    Assert.AreEqual('PermissionDenied', Response.GetText('code'), Describe(Response));
+                429:
+                    Assert.AreEqual('Retryable', Response.GetText('code'), Describe(Response));
+                else
+                    Assert.AreEqual('PreconditionFailed', Response.GetText('code'), Describe(Response));
+            end;
         Assert.AreEqual('providerError', Response.GetText('stopReason'), Describe(Response));
         Assert.AreEqual(1, Response.GetInteger('rounds'), Describe(Response));
         Assert.AreEqual(0, Response.GetInteger('toolCalls'), Describe(Response));
@@ -317,10 +324,10 @@ codeunit 96175 "LLM 181 Responses Path Tests"
             Assert.IsTrue(Response.GetText('received').Contains(Format(Status, 0, 9)), Describe(Response));
         if Status = 400 then
             Assert.AreEqual('400 invalid_request_error', Response.GetText('received'), 'Status plus sanitized provider code.');
-        if Status in [400, 429, 503] then
+        if Status in [400, 503] then
             Assert.IsTrue(Response.GetText('error').Contains('unsupported parameter input'), 'Allowlisted diagnostic reason.');
-        if Status in [401, 403] then
-            Assert.IsFalse(Response.GetText('error').Contains('unsupported parameter input'), 'Authentication bodies remain hidden.');
+        if Status in [401, 403, 429] then
+            Assert.IsFalse(Response.GetText('error').Contains('unsupported parameter input'), 'Account failure bodies remain hidden.');
         Assert.IsFalse(Describe(Response).Contains('X186SENSITIVE'), 'No sensitive sentinel.');
         Assert.IsFalse(Describe(Response).Contains('private.invalid'), 'No provider URL.');
     end;

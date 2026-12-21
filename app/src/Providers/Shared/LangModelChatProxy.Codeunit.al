@@ -588,14 +588,18 @@ codeunit 10035412 "LangModel Chat Proxy ori"
         HttpStatus: Integer;
         ProviderReason: Text;
         ProviderErrorCode: Text;
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
     begin
         ErrorObject.Add('error', ErrorMessage);
         if ApiClient.GetLastChatFailure(HttpStatus, ProviderReason, ProviderErrorCode) then begin
             ErrorObject.Add('chatProviderStatus', HttpStatus);
             if ProviderErrorCode <> '' then
                 ErrorObject.Add('providerErrorCode', ProviderErrorCode);
-            if ProviderReason <> '' then
-                ErrorObject.Add('chatProviderReason', ProviderReason);
+            if ProviderBase.IsAccountClass(ProviderReason) then
+                ErrorObject.Add('providerAccountClass', ProviderReason)
+            else
+                if ProviderReason <> '' then
+                    ErrorObject.Add('chatProviderReason', ProviderReason);
         end;
         ErrorObject.WriteTo(ResponseJson);
     end;
