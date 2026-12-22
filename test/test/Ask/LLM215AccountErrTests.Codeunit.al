@@ -259,19 +259,29 @@ codeunit 96181 "LLM 215 Account Err Tests"
     [Test]
     procedure ContractListsAccountErrors()
     var
-        ProviderBase: Codeunit "LangModel Prov. Base ori";
-        Errors: JsonArray;
+        ContractMgt: Codeunit "Msg Contract Mgt ori";
+        Contract: JsonObject;
         ErrorsText: Text;
+        Notes: Text;
     begin
-        // Story #215 AC5 | Time: none | Risk: help does not list the new classes.
-        ProviderBase.AddPromptErrors(Errors);
-        Errors.WriteTo(ErrorsText);
+        // Story #215 AC5 | Time: none | Risk: served Notes contradict the account-error contract.
+        Assert.IsTrue(ContractMgt.GetContract("Message Type ori"::"LLM.Prompt.Ask", Contract), 'Ask serves its contract.');
+        Contract.GetArray('errors').WriteTo(ErrorsText);
+        Notes := Contract.GetText('notes');
         Assert.IsTrue(ErrorsText.Contains('ProviderAccountCredit'), 'Credit class listed.');
         Assert.IsTrue(ErrorsText.Contains('ProviderRateLimited'), 'Rate class listed.');
         Assert.IsTrue(ErrorsText.Contains('ProviderAccessDenied'), 'Access class listed.');
         Assert.IsFalse(ErrorsText.ToLower().Contains('force'), 'No text tells callers to retry with force.');
         Assert.IsFalse(ErrorsText.Contains('refused authentication'), 'The superseded 401/403 entry is gone.');
         Assert.IsFalse(ErrorsText.Contains('408, 429'), 'No entry calls every 429 retryable.');
+        Assert.IsTrue(Notes.Contains('PreconditionFailed with ProviderAccountCredit'), 'Notes map billing to its code and reason.');
+        Assert.IsTrue(Notes.Contains('PermissionDenied with ProviderAccessDenied'), 'Notes map access to its code and reason.');
+        Assert.IsTrue(Notes.Contains('Retryable with ProviderRateLimited'), 'Notes map rate limiting to its code and reason.');
+        Assert.IsTrue(Notes.Contains('billing, credit or quota must be resolved by an administrator'), 'Notes explain the billing action.');
+        Assert.IsTrue(Notes.Contains('authentication failed (HTTP 401/403) or the model is not available to the account'), 'Notes cover authentication and model access.');
+        Assert.IsTrue(Notes.Contains('HTTP 429 without a billing or access signal'), 'Notes distinguish retryable 429 from account failures.');
+        Assert.IsFalse(Notes.Contains('PreconditionFailed (provider authentication failed'), 'Notes no longer promise the old auth mapping.');
+        Assert.IsFalse(Notes.Contains('408, 429'), 'Notes no longer call every 429 retryable.');
     end;
 
     local procedure ParenthesisedProviders() Providers: List of [Enum "Bifrost LangModel Prov. ori"]
