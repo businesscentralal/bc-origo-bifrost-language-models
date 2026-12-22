@@ -4403,8 +4403,8 @@
         </trans-unit>
         <trans-unit id="PermissionSet 3052691199 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost LLM usage admin</source>
-          <target>Stýra mállíkananotkun Bifrastar</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Stýra mállíkananotkun Bifrastar</note>
+          <target>Stýra mállíkananotkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Stýra mállíkananotkun</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST LLM Use ori - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3089904001 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
