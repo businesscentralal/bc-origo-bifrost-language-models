@@ -300,11 +300,11 @@ codeunit 10035410 "LangModel Prov. Base ori"
     var
         ModelText: Text;
     begin
-        if IsSafeModelLiteral(ModelName) then
+        if IsKnownModelLiteral(ModelName) then
             ModelText := StrSubstNo(NamedModelTxt, ModelName)
         else
             ModelText := ConfiguredModelTxt;
-        if not (IsProviderCaption(ProviderName) or IsSafeModelLiteral(ProviderName)) then
+        if not IsProviderCaption(ProviderName) then
             ProviderName := ProviderFallbackTxt;
         case AccountClass of
             AccountClassCreditTok:
@@ -338,20 +338,13 @@ codeunit 10035410 "LangModel Prov. Base ori"
         exit(false);
     end;
 
-    /// <summary>A model or provider label is shown only when it is a short plain literal; anything else becomes "the configured model".</summary>
-    local procedure IsSafeModelLiteral(Value: Text): Boolean
-    var
-        Index: Integer;
-        Character: Char;
+    /// <summary>A model is named only when it is one of these app-known public model ids; any other configured value becomes "the configured model".</summary>
+    local procedure IsKnownModelLiteral(Value: Text): Boolean
     begin
-        if (Value = '') or (StrLen(Value) > 64) then
-            exit(false);
-        for Index := 1 to StrLen(Value) do begin
-            Character := Value[Index];
-            if not (IsLatinLetter(Character) or IsDigit(Character) or (Character in ['.', '_', '-', ':', ' '])) then
-                exit(false);
-        end;
-        exit(true);
+        exit(Value in ['claude-sonnet-4-6', 'claude-opus-4-6', 'claude-haiku-4-5',
+                       'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-pro',
+                       'gpt-4o', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-5', 'gpt-5-mini',
+                       'grok-3', 'grok-4']);
     end;
 
     /// <summary>Answers a prompt failure; an account failure names the provider and model of the language model.</summary>

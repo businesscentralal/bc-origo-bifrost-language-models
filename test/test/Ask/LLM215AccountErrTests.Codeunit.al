@@ -16,6 +16,10 @@ codeunit 96181 "LLM 215 Account Err Tests"
     var
         Assert: Codeunit "Library Assert";
         MarkerTok: Label 'Z9Q7-oinn215', Locked = true;
+        BillingEnTok: Label 'billing', Locked = true;
+        BillingIsTok: Label 'greiðslur og inneign', Locked = true;
+        ConfiguredModelEnTok: Label 'the configured model', Locked = true;
+        ConfiguredModelIsTok: Label 'stillta mállíkanið', Locked = true;
         AnthropicCreditBodyTok: Label '{"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Z9Q7-oinn215 sk-ant-secret https://x.example/acct_123"}}', Locked = true;
 
     [Test]
@@ -27,7 +31,7 @@ codeunit 96181 "LLM 215 Account Err Tests"
         Response := RunAskFailure(400, AnthropicCreditBodyTok);
         AssertClass(Response, 'PreconditionFailed', 'ProviderAccountCredit');
         Assert.IsTrue(Response.GetText('error').Contains('Anthropic'), 'The message names the provider.');
-        Assert.IsTrue(Response.GetText('error').Contains('billing'), 'The message says what to do.');
+        Assert.IsTrue(Response.GetText('error').Contains(Localized(BillingEnTok, BillingIsTok)), 'The message says what to do: ' + Response.GetText('error'));
         AssertNoRawText(Response);
     end;
 
@@ -144,7 +148,7 @@ codeunit 96181 "LLM 215 Account Err Tests"
         TempArgument.Insert(true);
         ProviderBase.RespondPromptError(TempArgument, Failure, 'OpenAI', 'bad model <script>' + MarkerTok);
         Response.ReadFrom(TempArgument.GetResponseText());
-        Assert.IsTrue(Response.GetText('error').Contains('the configured model'), 'Unsafe model label replaced: ' + Response.GetText('error'));
+        Assert.IsTrue(Response.GetText('error').Contains(Localized(ConfiguredModelEnTok, ConfiguredModelIsTok)), 'Unsafe model label replaced: ' + Response.GetText('error'));
         AssertNoRawText(Response);
         TempArgument.Delete();
         TempArgument.Init();
@@ -153,6 +157,22 @@ codeunit 96181 "LLM 215 Account Err Tests"
         ProviderBase.RespondPromptError(TempArgument, Failure, 'OpenAI', 'gpt-4o');
         Response.ReadFrom(TempArgument.GetResponseText());
         Assert.IsTrue(Response.GetText('error').Contains('gpt-4o'), 'A safe model literal is named.');
+    end;
+
+    [Test]
+    procedure UnknownPlainModelNames_AreNotEchoed()
+    var
+        Response: JsonObject;
+        ModelName: Text;
+    begin
+        // Story #215 ruling 5 | Time: none | Risk: an account id or key typed into the Model field is reflected.
+        foreach ModelName in PlainUnknownModelNames() do begin
+            Response := Answer(BuildRateFailure(), 'OpenAI', ModelName);
+            Assert.IsFalse(Response.GetText('error').Contains(ModelName), 'Not echoed: ' + Response.GetText('error'));
+            Assert.IsTrue(Response.GetText('error').Contains(Localized(ConfiguredModelEnTok, ConfiguredModelIsTok)), 'Fallback used: ' + Response.GetText('error'));
+        end;
+        Response := Answer(BuildRateFailure(), 'acct_123', 'gpt-4o');
+        Assert.IsFalse(Response.GetText('error').Contains('acct_123'), 'An unregistered provider name is not echoed.');
     end;
 
     [Test]
@@ -258,6 +278,27 @@ codeunit 96181 "LLM 215 Account Err Tests"
     begin
         Providers.Add(Enum::"Bifrost LangModel Prov. ori"::Google);
         Providers.Add(Enum::"Bifrost LangModel Prov. ori"::"xAI");
+    end;
+
+    local procedure PlainUnknownModelNames() Names: List of [Text]
+    begin
+        Names.Add('acct_123');
+        Names.Add('sk-ant-secret');
+        Names.Add('my-deployment');
+    end;
+
+    local procedure BuildRateFailure(): JsonObject
+    var
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+    begin
+        exit(ProviderBase.BuildPromptError(429, false));
+    end;
+
+    local procedure Localized(English: Text; Icelandic: Text): Text
+    begin
+        if GlobalLanguage() = 1039 then
+            exit(Icelandic);
+        exit(English);
     end;
 
     local procedure AssertClass(Response: JsonObject; ExpectedCode: Text; ExpectedClass: Text)
