@@ -198,7 +198,7 @@ codeunit 96076 "LLM 134 Gemini Ask Tests"
         Result := RunAsk(InlineFile('', '', ''), false, '', '', 1033, 401, ProviderError(401, 'UNAUTHENTICATED', 'API key ' + MarkerTok + ' is invalid'));
         Response := Result.GetObject('response');
         Response.WriteTo(Body);
-        Assert.AreEqual('PreconditionFailed', Response.GetText('code'), Body);
+        Assert.AreEqual('PermissionDenied', Response.GetText('code'), Body);
         Assert.AreEqual('401', Response.GetText('received'), 'No provider code and no reason.');
         Assert.IsFalse(Body.Contains(MarkerTok), 'The marker is not returned.');
         Assert.IsFalse(Body.Contains('is invalid'), 'The authentication sentence is not returned.');

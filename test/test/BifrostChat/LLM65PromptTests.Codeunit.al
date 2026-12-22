@@ -20,14 +20,14 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC1_AC4_OpenAI_Auth401()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::OpenAI, 401, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::OpenAI, 401, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>OpenAI: Auth403 yields a safe coded response through the public dispatcher.</summary>
     [Test]
     procedure AC1_AC4_OpenAI_Auth403()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::OpenAI, 403, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::OpenAI, 403, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>OpenAI: Rate429 yields a safe coded response through the public dispatcher.</summary>
@@ -104,14 +104,14 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC1_AC4_Azure_Auth401()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::"Azure OpenAI", 401, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::"Azure OpenAI", 401, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Azure: Auth403 yields a safe coded response through the public dispatcher.</summary>
     [Test]
     procedure AC1_AC4_Azure_Auth403()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::"Azure OpenAI", 403, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::"Azure OpenAI", 403, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Azure: Rate429 yields a safe coded response through the public dispatcher.</summary>
@@ -188,14 +188,14 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC1_AC4_Custom_Auth401()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::"Custom LLM", 401, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::"Custom LLM", 401, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Custom: Auth403 yields a safe coded response through the public dispatcher.</summary>
     [Test]
     procedure AC1_AC4_Custom_Auth403()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::"Custom LLM", 403, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::"Custom LLM", 403, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Custom: Rate429 yields a safe coded response through the public dispatcher.</summary>
@@ -272,14 +272,14 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC1_AC4_Anthropic_Auth401()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::Anthropic, 401, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::Anthropic, 401, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Anthropic: Auth403 yields a safe coded response through the public dispatcher.</summary>
     [Test]
     procedure AC1_AC4_Anthropic_Auth403()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::Anthropic, 403, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::Anthropic, 403, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Anthropic: Rate429 yields a safe coded response through the public dispatcher.</summary>
@@ -356,14 +356,14 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC1_AC4_Gemini_Auth401()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::Google, 401, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::Google, 401, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Gemini: Auth403 yields a safe coded response through the public dispatcher.</summary>
     [Test]
     procedure AC1_AC4_Gemini_Auth403()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::Google, 403, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::Google, 403, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>Gemini: Rate429 yields a safe coded response through the public dispatcher.</summary>
@@ -440,14 +440,14 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC1_AC4_xAI_Auth401()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::xAI, 401, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::xAI, 401, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>xAI: Auth403 yields a safe coded response through the public dispatcher.</summary>
     [Test]
     procedure AC1_AC4_xAI_Auth403()
     begin
-        VerifyFailure("Bifrost LangModel Prov. ori"::xAI, 403, false, false, 'PreconditionFailed', false);
+        VerifyFailure("Bifrost LangModel Prov. ori"::xAI, 403, false, false, 'PermissionDenied', false);
     end;
 
     /// <summary>xAI: Rate429 yields a safe coded response through the public dispatcher.</summary>
@@ -1057,28 +1057,28 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC8_EnglishErrorLabels()
     begin
-        VerifyLocalizedProviderError(1033, 401, false, 'PreconditionFailed', 'refused authentication', 'API key');
+        VerifyLocalizedProviderError(1033, 401, false, 'PermissionDenied', 'is not allowed to use', 'API key');
     end;
 
     /// <summary>Icelandic auth errors and next steps use the published resources.</summary>
     [Test]
     procedure AC8_IcelandicErrorLabels()
     begin
-        VerifyLocalizedProviderError(1039, 401, false, 'PreconditionFailed', 'hafnaði auðkenningu', 'API-lykil');
+        VerifyLocalizedProviderError(1039, 401, false, 'PermissionDenied', 'hefur ekki aðgang', 'API-lykil');
     end;
 
     /// <summary>English retry errors and next steps use the published resources.</summary>
     [Test]
     procedure AC8_EnglishRetryLabels()
     begin
-        VerifyLocalizedProviderError(1033, 429, false, 'Retryable', 'temporarily unavailable', 'Wait and retry');
+        VerifyLocalizedProviderError(1033, 429, false, 'Retryable', 'rate limited', 'Wait a moment');
     end;
 
     /// <summary>Icelandic retry errors and next steps use the published resources.</summary>
     [Test]
     procedure AC8_IcelandicRetryLabels()
     begin
-        VerifyLocalizedProviderError(1039, 429, false, 'Retryable', 'tímabundið ekki tiltækur', 'Bíddu og reyndu aftur');
+        VerifyLocalizedProviderError(1039, 429, false, 'Retryable', 'takmarkaður vegna álags', 'Bíddu augnablik');
     end;
 
     /// <summary>English blocked errors and next steps use the published resources.</summary>
@@ -1247,7 +1247,7 @@ codeunit 96034 "LLM 65 Prompt Tests"
         BindSubscription(HttpMock);
         Response := Execute(Request(Model.Code, false, false));
         UnbindSubscription(HttpMock);
-        AssertCodedError(Response, 'PreconditionFailed');
+        AssertCodedError(Response, 'PermissionDenied');
         AssertSecretAbsent(Response);
         // #197: the provider-call row (metadata only: no body) and the usage record row (no URL, no method).
         Assert.AreEqual(CountBefore + 2, RequestLog.Count(), 'Only the provider-call row and the content-free usage record are logged.');

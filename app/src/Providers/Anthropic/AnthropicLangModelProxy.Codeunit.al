@@ -371,9 +371,7 @@ codeunit 10035417 "Anthropic LangModel Proxy ori"
     local procedure KeepSafeFailure(HttpStatus: Integer; ResponseText: Text)
     begin
         LastHttpStatus := HttpStatus;
-        LastProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
-        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then
-            LastProviderReason := ProviderBase.ReadProviderReason(ResponseText);
+        LastProviderReason := ProviderBase.ReadProviderFailure(HttpStatus, ResponseText, LastProviderErrorCode);
     end;
 
     local procedure SendMessagesWithUsage(BaseUrl: Text; ApiKey: SecretText; TimeoutMs: Integer; RequestBody: JsonObject; var Response: JsonObject): Boolean

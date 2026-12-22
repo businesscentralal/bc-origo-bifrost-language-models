@@ -18,12 +18,16 @@ codeunit 10035451 "LLM Call Log ori"
     var
         Setup: Record "Setup ori";
         Logger: Codeunit "Request Logger ori";
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
         Success: Boolean;
         ErrorText: Text;
     begin
         Success := (HttpStatus >= 200) and (HttpStatus < 300);
         if not Success then
             ErrorText := ErrorDetail(HttpStatus, ErrorType, ErrorReason);
+        // #215: no provider text for an account failure, not even in debug mode.
+        if ProviderBase.IsAccountClass(ErrorReason) then
+            ResponseText := '';
         if not Setup.GetRequestDebugMode() then begin
             RequestText := '';
             ResponseText := '';

@@ -182,13 +182,11 @@ codeunit 10035411 "LangModel API Client ori"
         LastChatFailureReason := '';
         LastChatFailureCode := '';
         // #197 AC03: the provider error type and reason of any failed round (not an authentication failure) go to the log row.
-        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then begin
-            LastLogErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
-            LastLogErrorReason := ProviderBase.ReadProviderReason(ResponseText);
-        end;
-        if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then begin
-            LastChatFailureReason := ProviderBase.ReadProviderReason(ResponseText);
-            LastChatFailureCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
+        // #215: an account failure (credit, rate limit, access) is stored as its class and an allowlisted code only.
+        if HttpStatus >= 400 then begin
+            LastChatFailureReason := ProviderBase.ReadProviderFailure(HttpStatus, ResponseText, LastChatFailureCode);
+            LastLogErrorCode := LastChatFailureCode;
+            LastLogErrorReason := LastChatFailureReason;
         end;
     end;
 
@@ -225,6 +223,9 @@ codeunit 10035411 "LangModel API Client ori"
             ErrorType := Response.GetText('providerErrorCode');
         if Response.Contains('providerReason') then
             ErrorReason := Response.GetText('providerReason');
+        // #215: an account failure carries its class instead of a reason; the logs keep the class.
+        if Response.Contains('providerAccountClass') then
+            ErrorReason := Response.GetText('providerAccountClass');
         // #197 AC04: one Request Log row per provider round; this path keeps no bodies by design.
         if Success and (Status = 0) then
             CallNo := Usage.QueueCall('prompt', Url, 200, CurrentDateTime() - StartTime, '', '', '', '')
@@ -308,9 +309,7 @@ codeunit 10035411 "LangModel API Client ori"
         else begin
             // Read only long enough to keep a sanitised error code. The body itself is discarded.
             HttpResponse.Content.ReadAs(FailureText);
-            ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(FailureText);
-            if (HttpResponse.HttpStatusCode() >= 400) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
-                LastProviderReason := ProviderBase.ReadProviderReason(FailureText);
+            LastProviderReason := ProviderBase.ReadProviderFailure(HttpResponse.HttpStatusCode(), FailureText, ProviderErrorCode);
             ResponseText := '';
         end;
     end;
@@ -321,9 +320,7 @@ codeunit 10035411 "LangModel API Client ori"
         ProviderBase: Codeunit "LangModel Prov. Base ori";
     begin
         if (HttpStatus < 200) or (HttpStatus > 299) then begin
-            ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(ResponseText);
-            if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then
-                LastProviderReason := ProviderBase.ReadProviderReason(ResponseText);
+            LastProviderReason := ProviderBase.ReadProviderFailure(HttpStatus, ResponseText, ProviderErrorCode);
             ResponseText := '';
         end;
     end;
@@ -515,9 +512,7 @@ codeunit 10035411 "LangModel API Client ori"
             HttpResponse.Content.ReadAs(ResponseText)
         else begin
             HttpResponse.Content.ReadAs(FailureText);
-            ProviderErrorCode := ProviderBase.SanitizeProviderErrorCode(FailureText);
-            if (HttpResponse.HttpStatusCode() >= 400) and not (HttpResponse.HttpStatusCode() in [401, 403]) then
-                LastProviderReason := ProviderBase.ReadProviderReason(FailureText);
+            LastProviderReason := ProviderBase.ReadProviderFailure(HttpResponse.HttpStatusCode(), FailureText, ProviderErrorCode);
             ResponseText := '';
         end;
     end;
