@@ -790,9 +790,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method DoTestConnection - NamedType NoBaseUrlErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4240728454 - NamedType 3178682067" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Chat via Bifrost is disabled. Assign a Language Model with a provider in your Bifrost User Setup to enable chat.</source>
-          <target>Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst til að virkja spjall.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst til að virkja spjall.</note>
+          <source>Chat via Bifrost is disabled. Assign a Language Model with a provider in your Bifrost User Setup or on your Bifrost Group to enable chat.</source>
+          <target>Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum til að virkja spjall.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum til að virkja spjall.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Bifrost LangModel None ori - NamedType DisabledMsg</note>
         </trans-unit>
         <trans-unit id="Codeunit 4240728454 - NamedType 3883761671" size-unit="char" translate="yes" xml:space="preserve">
@@ -988,10 +988,22 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ReadyTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 3812260238" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Status uses your assigned model, then the default model. Chat also needs a user model assignment and chat permissions. Copilot prompts need an interactive client session.</source>
-          <target>Staðan notar úthlutað líkan þitt, annars sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Staðan notar úthlutað líkan þitt, annars sjálfgefna líkanið. Spjall þarf einnig líkan á notanda og spjallheimildir. Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</note>
+          <source>Status uses your model: your own, then your group's, then the default group's, then the default model.</source>
+          <target>Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Staðan notar líkanið þitt: eigið líkan, síðan líkan hópsins þíns, síðan líkan sjálfgefna hópsins og loks sjálfgefna líkanið.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 4142015040" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Chat needs a user, group or default group model (the global Default model is not used for chat) and chat permissions.</source>
+          <target>Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjall þarf líkan á notanda, hópi eða sjálfgefnum hóp (sjálfgefna líkanið er ekki notað í spjalli) og spjallheimildir.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeChatTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1344738886 - Method 3482399934 - NamedType 1866131356" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copilot prompts need an interactive client session.</source>
+          <target>Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel App Status ori - Method OnGetAppStatus - NamedType ScopeCopilotTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2369826372 - Method 3174596470 - NamedType 3128834846" size-unit="char" translate="yes" xml:space="preserve">
           <source>Thinking...</source>
@@ -1090,9 +1102,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Chat Provider ori - Method AddChatLabels - NamedType ServiceKeyExistsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2369826372 - Method 3174596470 - NamedType 4212443408" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Chat via Bifrost is disabled. Assign a Language Model with a provider in your Bifrost User Setup to enable chat.</source>
-          <target>Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst til að virkja spjall.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst til að virkja spjall.</note>
+          <source>Chat via Bifrost is disabled. Assign a Language Model with a provider in your Bifrost User Setup or on your Bifrost Group to enable chat.</source>
+          <target>Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum til að virkja spjall.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum til að virkja spjall.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Chat Provider ori - Method AddChatLabels - NamedType ChatDisabledLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2369826372 - Method 3174596470 - NamedType 2386369997" size-unit="char" translate="yes" xml:space="preserve">
@@ -1108,9 +1120,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Chat Provider ori - Method AddChatLabels - NamedType ApiKeyInstructionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2369826372 - Method 3154970495 - NamedType 1992335285" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bifrost Chat is not enabled for this user. Set a Language Model Code on your Bifrost User Setup.</source>
-          <target>Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst.</note>
+          <source>Bifrost Chat is not enabled for this user. Set a Language Model Code on your Bifrost User Setup or on your Bifrost Group.</source>
+          <target>Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bifröst spjall er ekki virkt fyrir þennan notanda. Stilltu kóða mállíkans í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Chat Provider ori - Method ChatNotEnabledResponse - NamedType ChatNotEnabledErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 493127527 - NamedType 512775446" size-unit="char" translate="yes" xml:space="preserve">
@@ -1124,6 +1136,48 @@
           <target>Notaðu spjald Bifröst mállíkansins eða uppsetningarsíðu Bifröst mállíkana til að breyta slóðarreitunum.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Notaðu spjald Bifröst mállíkansins eða uppsetningarsíðu Bifröst mállíkana til að breyta slóðarreitunum.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Field Restrict ori - NamedType EndpointFieldsHintTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 2847604724" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 account is not allowed to use %2. A Business Central administrator should check the credentials and the model access of this provider account, then try again.</source>
+          <target>Reikningurinn hjá %1 má ekki nota %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 má ekki nota %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountAccessErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 2680445396" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask a Business Central administrator to check the API key and the model access of this provider account on the Bifrost Language Model card, then send the same request again.</source>
+          <target>Biddu kerfisstjóra í Business Central að athuga API-lykilinn og aðgang reikningsins að líkaninu á spjaldi Bifröst mállíkans og sendu síðan sömu beiðni aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra í Business Central að athuga API-lykilinn og aðgang reikningsins að líkaninu á spjaldi Bifröst mállíkans og sendu síðan sömu beiðni aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountAccessNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 3922509531" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 account has no available credit for %2. A Business Central administrator should check billing for this provider account, then try again.</source>
+          <target>Reikningurinn hjá %1 á enga inneign fyrir %2. Kerfisstjóri í Business Central ætti að athuga greiðslur og inneign á reikningi veitandans og reyna síðan aftur.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 á enga inneign fyrir %2. Kerfisstjóri í Business Central ætti að athuga greiðslur og inneign á reikningi veitandans og reyna síðan aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountCreditErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 4137353115" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Ask a Business Central administrator to check billing and credit for this provider account, then send the same request again.</source>
+          <target>Biddu kerfisstjóra í Business Central að athuga greiðslur og inneign á reikningi veitandans og sendu síðan sömu beiðni aftur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Biddu kerfisstjóra í Business Central að athuga greiðslur og inneign á reikningi veitandans og sendu síðan sömu beiðni aftur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountCreditNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 360741562" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The %1 account is rate limited for %2. Wait a moment and try again. If it continues, a Business Central administrator should check the usage limits of this provider account.</source>
+          <target>Reikningurinn hjá %1 er takmarkaður vegna álags fyrir %2. Bíddu augnablik og reyndu aftur. Haldi þetta áfram ætti kerfisstjóri í Business Central að athuga notkunarmörk á reikningi veitandans.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 er takmarkaður vegna álags fyrir %2. Bíddu augnablik og reyndu aftur. Haldi þetta áfram ætti kerfisstjóri í Business Central að athuga notkunarmörk á reikningi veitandans.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountRateErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 3113331466" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wait a moment and send the same request again. If it keeps failing, check the usage limits of the provider account.</source>
+          <target>Bíddu augnablik og sendu sömu beiðni aftur. Ef það heldur áfram að mistakast skaltu athuga notkunarmörk á reikningi veitandans.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Bíddu augnablik og sendu sömu beiðni aftur. Ef það heldur áfram að mistakast skaltu athuga notkunarmörk á reikningi veitandans.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountRateNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 59173933" size-unit="char" translate="yes" xml:space="preserve">
+          <source>the configured model</source>
+          <target>stillta mállíkanið</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=stillta mállíkanið</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType ConfiguredModelTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 2987691047" size-unit="char" translate="yes" xml:space="preserve">
           <source>The Copilot service could not complete the prompt.</source>
@@ -1257,6 +1311,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Mynd er meðfylgjandi og veitandinn hafnar henni vegna þess að líkanið getur ekki lesið myndir. Myndstuðningur er ekki skráður á spjaldi mállíkansins: Bifröst þekkir höfnunina í svari veitandans (HTTP 4xx sem segir að inntak með mynd, sjón eða fleiri miðlunarleiðum (multimodal) sé ekki stutt) og skilar þessari villu í stað villu veitandans.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType ImageNotSupportedWhenTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 2264172464" size-unit="char" translate="yes" xml:space="preserve">
+          <source>model %1</source>
+          <target>líkanið %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = model name, is-IS=líkanið %1</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType NamedModelTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 219726121" size-unit="char" translate="yes" xml:space="preserve">
           <source>The file data is not valid Base64.</source>
           <target>Gögn skrárinnar eru ekki gilt Base64.</target>
@@ -1317,12 +1377,6 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Veitandi mállíkansins hafnaði auðkenningu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptAuthErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2221206041 - NamedType 84509180" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The provider returns HTTP 401 or 403. Provider error bodies are never returned or logged.</source>
-          <target>Veitandinn skilar HTTP 401 eða 403. Villutexti veitandans er aldrei birtur eða skráður.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Veitandinn skilar HTTP 401 eða 403. Villutexti veitandans er aldrei birtur eða skráður.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptAuthWhenTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 13842555" size-unit="char" translate="yes" xml:space="preserve">
           <source>Ask an administrator to enable Allow HttpClient Requests for Bifrost Language Models in Extension Management, then retry.</source>
           <target>Biddu kerfisstjóra um að virkja Leyfa HttpClient-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun og reyndu síðan aftur.</target>
@@ -1365,17 +1419,17 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Bíddu og reyndu aftur. Ef villan kemur aftur skaltu athuga stöðu veitandans og takmarkanir á spjaldi Bifröst mállíkans.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptRetryNextStepTxt</note>
         </trans-unit>
-        <trans-unit id="Codeunit 2221206041 - NamedType 3728145188" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The provider returns HTTP 408, 429 or 5xx, or the request times out or cannot reach the provider.</source>
-          <target>Veitandinn skilar HTTP 408, 429 eða 5xx, eða beiðnin rennur út á tíma eða nær ekki til veitandans.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Veitandinn skilar HTTP 408, 429 eða 5xx, eða beiðnin rennur út á tíma eða nær ekki til veitandans.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptRetryWhenTxt</note>
-        </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 15258514" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check the Base URL, model and API key setup on the Bifrost Language Model card; use Bifrost App Secrets to set the API key, then try Test Connection.</source>
           <target>Athugaðu grunnslóð, líkan og uppsetningu API-lykils á spjaldi Bifröst mállíkans. Stilltu API-lykilinn í leyndarmálum forrita Bifröst og veldu síðan Prófa tengingu.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu grunnslóð, líkan og uppsetningu API-lykils á spjaldi Bifröst mállíkans. Stilltu API-lykilinn í leyndarmálum forrita Bifröst og veldu síðan Prófa tengingu.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType PromptSetupNextStepTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2221206041 - NamedType 1435269031" size-unit="char" translate="yes" xml:space="preserve">
+          <source>language model provider</source>
+          <target>mállíkansveitanda</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=mállíkansveitanda</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType ProviderFallbackTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 4294049501" size-unit="char" translate="yes" xml:space="preserve">
           <source>responses request</source>
@@ -1803,6 +1857,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Sendu spurninguna sem á að svara í question.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType QuestionNextStepTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1468868992 - NamedType 3080574522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller's own language model is used, then the model of the caller's group, then the model of the default group, and last the default model.</source>
+          <target>Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType RoleCodeParamTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 840745974" size-unit="char" translate="yes" xml:space="preserve">
           <source>the code of a Bifrost Language Model</source>
           <target>kóði Bifröst mállíkans</target>
@@ -1816,9 +1876,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType RoleNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 3589112302" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Leave roleCode out to use your own or the default language model, or use a code from the Bifrost Language Models list.</source>
-          <target>Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
+          <source>Leave roleCode out to use your own language model, then your group's, then the default group's and last the default model, or use a code from the Bifrost Language Models list.</source>
+          <target>Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Ask Impl ori - NamedType RoleNotFoundNextStepTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 693364461" size-unit="char" translate="yes" xml:space="preserve">
@@ -1941,6 +2001,12 @@
           <note from="Developer" annotates="general" priority="2">is-IS=JSON-strengur sem er ekki tómur</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType PromptExpectedTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 250906932 - NamedType 3080574522" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional code of a Bifrost Language Model (at most 20 characters). When omitted, the caller's own language model is used, then the model of the caller's group, then the model of the default group, and last the default model.</source>
+          <target>Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Valfrjáls kóði Bifröst mállíkans (mest 20 stafir). Ef honum er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleCodeParamTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 250906932 - NamedType 840745974" size-unit="char" translate="yes" xml:space="preserve">
           <source>the code of a Bifrost Language Model</source>
           <target>kóði Bifröst mállíkans</target>
@@ -1954,9 +2020,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleNotFoundErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 250906932 - NamedType 3589112302" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Leave roleCode out to use your own or the default language model, or use a code from the Bifrost Language Models list.</source>
-          <target>Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið eða sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
+          <source>Leave roleCode out to use your own language model, then your group's, then the default group's and last the default model, or use a code from the Bifrost Language Models list.</source>
+          <target>Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slepptu roleCode til að nota þitt eigið mállíkan, síðan mállíkan hópsins þíns, síðan sjálfgefna hópsins og loks sjálfgefna mállíkanið, eða notaðu kóða af listanum yfir Bifröst mállíkön.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleNotFoundNextStepTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 250906932 - NamedType 693364461" size-unit="char" translate="yes" xml:space="preserve">
@@ -1964,6 +2030,12 @@
           <target>roleCode er sent en ekkert mállíkan hefur þann kóða.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=roleCode er sent en ekkert mállíkan hefur þann kóða.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleNotFoundWhenTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 250906932 - NamedType 230578638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>If roleCode is omitted, the caller's own language model is used, then the model of the caller's group, then the model of the default group, and last the default model.</source>
+          <target>Ef roleCode er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ef roleCode er sleppt er notað eigið mállíkan kallandans, síðan mállíkan hóps kallandans, síðan mállíkan sjálfgefna hópsins og loks sjálfgefna mállíkanið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Prompt Compl Impl ori - NamedType RoleOrderNoteTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 250906932 - Method 4077369804 - NamedType 3569966352" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sends one prompt to a language model and returns its text answer, with no tools, record context or conversation.</source>
@@ -3118,9 +3190,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Setup Wizard ori - Control CopilotStatus - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2383761693 - Control 3956772664 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Choose the default model for requests without a model. Chat users also need a per-user model.</source>
-          <target>Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjallnotendur þurfa einnig eigið mállíkan.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjallnotendur þurfa einnig eigið mállíkan.</note>
+          <source>Choose the default model for requests without a model. Chat uses the model of the user, the group or the default group, not this one.</source>
+          <target>Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjall notar líkan notanda, hóps eða sjálfgefins hóps, ekki þetta.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu sjálfgefið mállíkan fyrir beiðnir án mállíkans. Spjall notar líkan notanda, hóps eða sjálfgefins hóps, ekki þetta.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Setup Wizard ori - Control DefaultModel - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2383761693 - Control 3956772664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -3406,9 +3478,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Wizard Users ori - Control HasLanguageModelsChat - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2054151010 - Control 4021916506 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Shows the language model assigned to this user in this company.</source>
-          <target>Sýnir mállíkanið sem notandanum er úthlutað í þessu fyrirtæki.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Sýnir mállíkanið sem notandanum er úthlutað í þessu fyrirtæki.</note>
+          <source>Shows the language model this user chats with in this company: the user's own, the group's or the default group's.</source>
+          <target>Sýnir mállíkanið sem notandinn spjallar við í þessu fyrirtæki: eigið líkan hans, líkan hópsins eða líkan sjálfgefna hópsins.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sýnir mállíkanið sem notandinn spjallar við í þessu fyrirtæki: eigið líkan hans, líkan hópsins eða líkan sjálfgefna hópsins.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Wizard Users ori - Control UserModel - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2054151010 - Control 4021916506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -3416,6 +3488,18 @@
           <target>Mállíkan</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Mállíkan</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Wizard Users ori - Control UserModel - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2054151010 - Control 2251221525 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shows whether the language model comes from the user, the user's group or the default group. An inherited model is not saved on the user.</source>
+          <target>Sýnir hvort mállíkanið kemur frá notandanum, hópi notandans eða sjálfgefna hópnum. Erfð líkan er ekki vistað á notandanum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sýnir hvort mállíkanið kemur frá notandanum, hópi notandans eða sjálfgefna hópnum. Erfð líkan er ekki vistað á notandanum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Wizard Users ori - Control UserModelSource - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2054151010 - Control 2251221525 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Language model source</source>
+          <target>Uppruni mállíkans</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppruni mállíkans</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Wizard Users ori - Control UserModelSource - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2054151010 - Control 3549826426 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select the enabled users to update in this company.</source>
@@ -3801,6 +3885,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchOrders ori - Action ori_BifrostChat - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 2678878430 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
+          <source>Chat about this order in Business Central.</source>
+          <target>Spjalla um þessa pöntun í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla um þessa pöntun í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchOrdList ori - Action ori_BifrostChat - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2678878430 - Action 639024038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3195034673">
+          <source>Chat via Bifrost</source>
+          <target>Spjalla með Bifröst</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchOrdList ori - Action ori_BifrostChat - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3190730300 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1819353702">
           <source>Chat about this quote in Business Central.</source>
           <target>Spjalla um þetta tilboð í Business Central.</target>
@@ -3812,6 +3908,18 @@
           <target>Spjalla með Bifröst</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchQuotes ori - Action ori_BifrostChat - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2728928721 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
+          <source>Chat about this return order in Business Central.</source>
+          <target>Spjalla um þessa vöruskilapöntun í Business Central.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla um þessa vöruskilapöntun í Business Central.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchRetOrdL ori - Action ori_BifrostChat - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 2728928721 - Action 639024038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3113493751">
+          <source>Chat via Bifrost</source>
+          <target>Spjalla með Bifröst</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat PurchRetOrdL ori - Action ori_BifrostChat - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 742313540 - Action 639024038 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 849761688">
           <source>Chat about this return order in Business Central.</source>
@@ -3897,6 +4005,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Spjalla með Bifröst</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Chat VendorList ori - Action ori_BifrostChat - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 335609251 - Control 1905762929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1033323020">
+          <source>Specifies the language model that users in this group chat with in Bifrost Chat. A user's own Language Model Code wins. A code on the default group gives chat to every user without their own code or group code.</source>
+          <target>Tilgreinir mállíkanið sem notendur í þessum hópi spjalla við í Bifröst spjalli. Eigin kóði notandans gildir fremur. Kóði á sjálfgefna hópnum gefur öllum notendum án eigin kóða eða hópkóða aðgang að spjalli.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir mállíkanið sem notendur í þessum hópi spjalla við í Bifröst spjalli. Eigin kóði notandans gildir fremur. Kóði á sjálfgefna hópnum gefur öllum notendum án eigin kóða eða hópkóða aðgang að spjalli.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Group Card LangMdl ori - Control Bifrost Language Model Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 335609251 - Control 1905762929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1033323020">
+          <source>Language Model Code</source>
+          <target>Kóði mállíkans</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Kóði mállíkans</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Group Card LangMdl ori - Control Bifrost Language Model Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1988908148 - Action 4150131648 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
           <source>Open the setup page of Bifrost Language Models, with the models, the MCP tool server and the provider API keys.</source>
           <target>Opna uppsetningarsíðu Bifröst mállíkana, með líkönunum, MCP-verkfæraþjóni og API-lyklum veitenda.</target>
@@ -3922,9 +4042,9 @@
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension Setup LangModel ori - Action LangModelSetup - Property Caption</note>
         </trans-unit>
         <trans-unit id="PageExtension 1187635734 - Control 1905762929 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 709338957">
-          <source>Specifies the language model this user chats with in Bifrost Chat. If empty, Bifrost Chat is not available for this user.</source>
-          <target>Tilgreinir mállíkanið sem þessi notandi spjallar við í Bifröst spjalli. Ef reiturinn er auður er Bifröst spjall ekki tiltækt fyrir þennan notanda.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir mállíkanið sem þessi notandi spjallar við í Bifröst spjalli. Ef reiturinn er auður er Bifröst spjall ekki tiltækt fyrir þennan notanda.</note>
+          <source>Specifies the language model this user chats with in Bifrost Chat. If empty, the language model of the user's group or the default group is used. If none has one, Bifrost Chat is not available for this user.</source>
+          <target>Tilgreinir mállíkanið sem þessi notandi spjallar við í Bifröst spjalli. Ef reiturinn er auður gildir mállíkan hóps notandans eða sjálfgefna hópsins. Ef ekkert þeirra hefur líkan er Bifröst spjall ekki tiltækt fyrir þennan notanda.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir mállíkanið sem þessi notandi spjallar við í Bifröst spjalli. Ef reiturinn er auður gildir mállíkan hóps notandans eða sjálfgefna hópsins. Ef ekkert þeirra hefur líkan er Bifröst spjall ekki tiltækt fyrir þennan notanda.</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension User Setup Editor LangMdl ori - Control Bifrost Language Model Code - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 1187635734 - Control 1905762929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 709338957">
@@ -3932,6 +4052,36 @@
           <target>Kóði mállíkans</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Kóði mállíkans</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension User Setup Editor LangMdl ori - Control Bifrost Language Model Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1187635734 - Control 2191934023 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 709338957">
+          <source>Shows the language model this user chats with: the user's own code, otherwise the code on the user's group, otherwise the code on the default group.</source>
+          <target>Sýnir mállíkanið sem notandinn spjallar við: eigin kóða notandans, annars kóða á hópi notandans, annars kóða á sjálfgefna hópnum.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sýnir mállíkanið sem notandinn spjallar við: eigin kóða notandans, annars kóða á hópi notandans, annars kóða á sjálfgefna hópnum.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension User Setup Editor LangMdl ori - Control EffectiveLanguageModelCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1187635734 - Control 2191934023 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 709338957">
+          <source>Effective Language Model Code</source>
+          <target>Gildandi kóði mállíkans</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Gildandi kóði mállíkans</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension User Setup Editor LangMdl ori - Control EffectiveLanguageModelCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1187635734 - Control 2795623783 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 709338957">
+          <source>Shows where the effective language model code comes from: User, Group or Default.</source>
+          <target>Sýnir hvaðan gildandi kóði mállíkans kemur: Notandi, Hópur eða Sjálfgefið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sýnir hvaðan gildandi kóði mállíkans kemur: Notandi, Hópur eða Sjálfgefið.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension User Setup Editor LangMdl ori - Control EffectiveLanguageModelSource - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1187635734 - Control 2795623783 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 709338957">
+          <source>Language Model Code Source</source>
+          <target>Uppruni kóða mállíkans</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppruni kóða mállíkans</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension User Setup Editor LangMdl ori - Control EffectiveLanguageModelSource - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 450157353 - Field 1905762929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 913237752">
+          <source>Bifrost Language Model Code</source>
+          <target>Kóði Bifröst mállíkans</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Kóði Bifröst mállíkans</note>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension Bifrost Group LangModel ori - Field Bifrost Language Model Code - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 792338931 - Field 1905762929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3475955158">
           <source>Bifrost Language Model Code</source>
@@ -4179,6 +4329,30 @@
           <note from="Developer" annotates="general" priority="2">is-IS=xAI (Grok)</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Bifrost LangModel Prov. ori - EnumValue xAI - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 3534486145 - EnumValue 1383905037 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default</source>
+          <target>Sjálfgefið</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Sjálfgefið</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum LangModel Code Source ori - EnumValue Default - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3534486145 - EnumValue 739346273 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Group</source>
+          <target>Hópur</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Hópur</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum LangModel Code Source ori - EnumValue Group - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3534486145 - EnumValue 3371220206 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>None</source>
+          <target>Ekkert</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ekkert</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum LangModel Code Source ori - EnumValue None - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3534486145 - EnumValue 1814464443 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>User</source>
+          <target>Notandi</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notandi</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum LangModel Code Source ori - EnumValue User - Property Caption</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 3502416962 - EnumValue 4229105511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058546390">
           <source>Bifrost Copilot</source>
           <target>Bifröst Copilot</target>
@@ -4227,10 +4401,10 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Bifröst mállíkön - Lesaðgangur</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST LLM Rd ori - Property Caption</note>
         </trans-unit>
-        <trans-unit id="PermissionSet 3052691199 - Property 2879900210" maxwidth="31" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="PermissionSet 3052691199 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bifrost LLM usage admin</source>
-          <target>Stýra mállíkananotkun Bifrastar</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Stýra mállíkananotkun Bifrastar</note>
+          <target>Stýra mállíkananotkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Stýra mállíkananotkun</note>
           <note from="Xliff Generator" annotates="general" priority="3">PermissionSet BIFROST LLM Use ori - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3089904001 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">

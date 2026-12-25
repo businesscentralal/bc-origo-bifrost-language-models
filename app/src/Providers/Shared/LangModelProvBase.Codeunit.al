@@ -19,8 +19,7 @@ codeunit 10035410 "LangModel Prov. Base ori"
         PromptSetupNextStepTxt: Label 'Check the Base URL, model and API key setup on the Bifrost Language Model card; use Bifrost App Secrets to set the API key, then try Test Connection.', Comment = 'is-IS=Athugaðu grunnslóð, líkan og uppsetningu API-lykils á spjaldi Bifröst mállíkans. Stilltu API-lykilinn í leyndarmálum forrita Bifröst og veldu síðan Prófa tengingu.';
         PromptRetryNextStepTxt: Label 'Wait and retry. If the failure persists, check the provider status and the limits on the Bifrost Language Model card.', Comment = 'is-IS=Bíddu og reyndu aftur. Ef villan kemur aftur skaltu athuga stöðu veitandans og takmarkanir á spjaldi Bifröst mállíkans.';
         PromptBlockedNextStepTxt: Label 'Ask an administrator to enable Allow HttpClient Requests for Bifrost Language Models in Extension Management, then retry.', Comment = 'is-IS=Biddu kerfisstjóra um að virkja Leyfa HttpClient-beiðnir fyrir Bifröst mállíkön í viðbótastjórnun og reyndu síðan aftur.';
-        PromptAuthWhenTxt: Label 'The provider returns HTTP 401 or 403. Provider error bodies are never returned or logged.', Comment = 'is-IS=Veitandinn skilar HTTP 401 eða 403. Villutexti veitandans er aldrei birtur eða skráður.';
-        PromptRetryWhenTxt: Label 'The provider returns HTTP 408, 429 or 5xx, or the request times out or cannot reach the provider.', Comment = 'is-IS=Veitandinn skilar HTTP 408, 429 eða 5xx, eða beiðnin rennur út á tíma eða nær ekki til veitandans.';
+        PromptRetryWhenTxt: Label 'The provider returns HTTP 408 or 5xx, or the request times out or cannot reach the provider.', Locked = true;
         PromptBlockedWhenTxt: Label 'Allow HttpClient Requests is disabled for the app.', Comment = 'is-IS=Leyfa HttpClient-beiðnir er óvirkt fyrir forritið.';
         PromptProviderWhenTxt: Label 'The provider refuses the request or returns an invalid response, including an unsupported file.', Comment = 'is-IS=Veitandinn hafnar beiðninni eða skilar ógildu svari, þar á meðal vegna skráar sem er ekki studd.';
         HttpClientBlockedMsg: Label 'HttpClient calls are blocked in this environment. An administrator must allow AL HttpClient requests.', Comment = 'is-IS=HttpClient-köll eru lokuð í þessu umhverfi. Kerfisstjóri þarf að leyfa AL HttpClient-beiðnir.';
@@ -92,6 +91,23 @@ codeunit 10035410 "LangModel Prov. Base ori"
         ImageNotSupportedExpectedTxt: Label 'a language model that accepts images', Comment = 'is-IS=mállíkan sem tekur við myndum';
         ImageNotSupportedNextStepTxt: Label 'Send roleCode with a language model that accepts images, for example %1, or send the content as text or PDF instead of an image.', Comment = '%1 = language model codes or a provider description, is-IS=Sendu roleCode með mállíkani sem tekur við myndum, til dæmis %1, eða sendu efnið sem texta eða PDF í stað myndar.';
         ImageNotSupportedAnyModelTxt: Label 'a language model with a vision model from OpenAI, Azure OpenAI, Anthropic, Google or xAI', Comment = 'is-IS=mállíkan með sjónlíkani frá OpenAI, Azure OpenAI, Anthropic, Google eða xAI';
+        AccountClassCreditTok: Label 'ProviderAccountCredit', Locked = true;
+        AccountClassRateTok: Label 'ProviderRateLimited', Locked = true;
+        AccountClassAccessTok: Label 'ProviderAccessDenied', Locked = true;
+        AccountClassKeyTok: Label 'providerAccountClass', Locked = true;
+        ProviderReasonKeyTok: Label 'providerReason', Locked = true;
+        ProviderFallbackTxt: Label 'language model provider', Comment = 'is-IS=mállíkansveitanda';
+        ConfiguredModelTxt: Label 'the configured model', Comment = 'is-IS=stillta mállíkanið';
+        NamedModelTxt: Label 'model %1', Comment = '%1 = model name, is-IS=líkanið %1';
+        AccountCreditErr: Label 'The %1 account has no available credit for %2. A Business Central administrator should check billing for this provider account, then try again.', Comment = '%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 á enga inneign fyrir %2. Kerfisstjóri í Business Central ætti að athuga greiðslur og inneign á reikningi veitandans og reyna síðan aftur.';
+        AccountCreditWhenTxt: Label 'The provider reports an exhausted credit balance, an exceeded quota or an inactive billing account (providerReason ProviderAccountCredit). The top-level code is PreconditionFailed.', Locked = true;
+        AccountCreditNextStepTxt: Label 'Ask a Business Central administrator to check billing and credit for this provider account, then send the same request again.', Comment = 'is-IS=Biddu kerfisstjóra í Business Central að athuga greiðslur og inneign á reikningi veitandans og sendu síðan sömu beiðni aftur.';
+        AccountRateErr: Label 'The %1 account is rate limited for %2. Wait a moment and try again. If it continues, a Business Central administrator should check the usage limits of this provider account.', Comment = '%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 er takmarkaður vegna álags fyrir %2. Bíddu augnablik og reyndu aftur. Haldi þetta áfram ætti kerfisstjóri í Business Central að athuga notkunarmörk á reikningi veitandans.';
+        AccountRateWhenTxt: Label 'The provider answers HTTP 429 without a billing or access signal (providerReason ProviderRateLimited). The top-level code is Retryable.', Locked = true;
+        AccountRateNextStepTxt: Label 'Wait a moment and send the same request again. If it keeps failing, check the usage limits of the provider account.', Comment = 'is-IS=Bíddu augnablik og sendu sömu beiðni aftur. Ef það heldur áfram að mistakast skaltu athuga notkunarmörk á reikningi veitandans.';
+        AccountAccessErr: Label 'The %1 account is not allowed to use %2. A Business Central administrator should check the credentials and the model access of this provider account, then try again.', Comment = '%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 má ekki nota %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.';
+        AccountAccessWhenTxt: Label 'The provider answers HTTP 401 or 403, or says the model is not available to the account (providerReason ProviderAccessDenied). The top-level code is PermissionDenied.', Locked = true;
+        AccountAccessNextStepTxt: Label 'Ask a Business Central administrator to check the API key and the model access of this provider account on the Bifrost Language Model card, then send the same request again.', Comment = 'is-IS=Biddu kerfisstjóra í Business Central að athuga API-lykilinn og aðgang reikningsins að líkaninu á spjaldi Bifröst mállíkans og sendu síðan sömu beiðni aftur.';
         RoleCodeListSeparatorTok: Label ', ', Locked = true;
         RoleCodeParamTok: Label 'roleCode', Locked = true;
 
@@ -148,21 +164,31 @@ codeunit 10035410 "LangModel Prov. Base ori"
                 Response.Remove('error');
     end;
 
-    /// <summary>Preserves only allowlisted diagnostic words from a non-authentication provider failure reason.</summary>
+    /// <summary>Preserves only allowlisted diagnostic words from a non-authentication provider failure reason. An account failure (credit, rate limit, access) keeps only its class and an allowlisted provider code (#215).</summary>
     procedure BuildPromptError(HttpStatus: Integer; HttpBlocked: Boolean; ProviderErrorCode: Text; ProviderReason: Text) Response: JsonObject
     var
         ErrorCode: Enum "Bifrost Error Code ori";
         MessageText: Text;
         NextStep: Text;
         SafeCode: Text;
+        AccountClass: Text;
     begin
         GetPromptFailure(HttpStatus, HttpBlocked, ErrorCode, MessageText, NextStep);
         Response.Add('error', MessageText);
         Response.Add('providerStatus', HttpStatus);
         Response.Add('httpBlocked', HttpBlocked);
+        if not HttpBlocked then
+            AccountClass := ResolveAccountClass(HttpStatus, ProviderReason);
         SafeCode := AcceptProviderCodeToken(ProviderErrorCode);
+        if AccountClass <> '' then
+            if not IsAllowedProviderCode(SafeCode) then
+                SafeCode := '';
         if SafeCode <> '' then
             Response.Add('providerErrorCode', SafeCode);
+        if AccountClass <> '' then begin
+            Response.Add(AccountClassKeyTok, AccountClass);
+            exit;
+        end;
         if (HttpStatus >= 400) and not (HttpStatus in [401, 403]) then begin
             ProviderReason := RedactProviderReason(ProviderReason);
             if ProviderReason <> '' then
@@ -170,9 +196,174 @@ codeunit 10035410 "LangModel Prov. Base ori"
         end;
     end;
 
-    /// <summary>Returns a coded, localized prompt failure without reflecting provider-controlled text.</summary>
-    procedure RespondPromptError(var Argument: Record "Message Argument ori"; Response: JsonObject)
+    /// <summary>
+    /// Reads a failed provider answer: returns the redacted reason, or the account class (ProviderAccountCredit, ProviderRateLimited,
+    /// ProviderAccessDenied) as a fixed token when the failure is an account failure. Classification order (Architect ruling 21.12.2026):
+    /// 401/403 is access; the provider's own code decides next; for a generic or missing code narrow message patterns decide;
+    /// any remaining 429 is a rate limit. ErrorCode returns the sanitised provider code, cleared for a class unless it is allowlisted.
+    /// </summary>
+    [NonDebuggable]
+    procedure ReadProviderFailure(HttpStatus: Integer; ResponseText: Text; var ErrorCode: Text): Text
     var
+        AccountClass: Text;
+    begin
+        ErrorCode := SanitizeProviderErrorCode(ResponseText);
+        if HttpStatus < 400 then
+            exit('');
+        AccountClass := ClassifyAccountFailure(HttpStatus, ErrorCode, ResponseText);
+        if AccountClass <> '' then begin
+            if not IsAllowedProviderCode(ErrorCode) then
+                ErrorCode := '';
+            exit(AccountClass);
+        end;
+        exit(ReadProviderReason(ResponseText));
+    end;
+
+    /// <summary>True when the reason is one of the fixed account class tokens, never provider text.</summary>
+    procedure IsAccountClass(Reason: Text): Boolean
+    begin
+        exit(Reason in [AccountClassCreditTok, AccountClassRateTok, AccountClassAccessTok]);
+    end;
+
+    local procedure ResolveAccountClass(HttpStatus: Integer; Reason: Text): Text
+    begin
+        if IsAccountClass(Reason) then
+            exit(Reason);
+        if HttpStatus in [401, 403] then
+            exit(AccountClassAccessTok);
+        if HttpStatus = 429 then
+            exit(AccountClassRateTok);
+        exit('');
+    end;
+
+    [NonDebuggable]
+    local procedure ClassifyAccountFailure(HttpStatus: Integer; ProviderCode: Text; ResponseText: Text): Text
+    var
+        Message: Text;
+    begin
+        if HttpStatus in [401, 403] then
+            exit(AccountClassAccessTok);
+        if ProviderCode in ['credit_balance_exhausted', 'insufficient_quota', 'billing_not_active', 'billing_hard_limit_reached', 'insufficient_credit', 'insufficient_funds', 'payment_required'] then
+            exit(AccountClassCreditTok);
+        if ProviderCode in ['permission_error', 'permission_denied', 'insufficient_permissions', 'invalid_api_key', 'authentication_error', 'access_denied', 'model_not_available', 'unsupported_country_region_territory'] then
+            exit(AccountClassAccessTok);
+        if ProviderCode in ['rate_limit_exceeded', 'rate_limit_error', 'rate_limited', 'too_many_requests', 'resource_exhausted', 'requests_limit_exceeded'] then
+            exit(AccountClassRateTok);
+        if HttpStatus in [400 .. 499] then begin
+            Message := LowerCase(ReadRawProviderMessage(ResponseText));
+            if Message <> '' then begin
+                if Message.Contains('credit balance is too low') or Message.Contains('insufficient_quota') or Message.Contains('exceeded your current quota')
+                    or Message.Contains('purchase credits') or Message.Contains('insufficient credit')
+                    or (Message.Contains('billing') and (Message.Contains('not active') or Message.Contains('inactive') or Message.Contains('hard limit') or Message.Contains('disabled')))
+                then
+                    exit(AccountClassCreditTok);
+                if Message.Contains('does not have access to') or Message.Contains('do not have access to') or Message.Contains('not available to your account') or Message.Contains('not allowed to use') then
+                    exit(AccountClassAccessTok);
+            end;
+        end;
+        if HttpStatus = 402 then
+            exit(AccountClassCreditTok);
+        if HttpStatus = 429 then
+            exit(AccountClassRateTok);
+        exit('');
+    end;
+
+    local procedure IsAllowedProviderCode(Code: Text): Boolean
+    begin
+        exit(Code in ['credit_balance_exhausted', 'insufficient_quota', 'billing_not_active', 'billing_hard_limit_reached', 'insufficient_credit', 'insufficient_funds', 'payment_required',
+                      'permission_error', 'permission_denied', 'insufficient_permissions', 'invalid_api_key', 'authentication_error', 'access_denied', 'model_not_available', 'unsupported_country_region_territory',
+                      'rate_limit_exceeded', 'rate_limit_error', 'rate_limited', 'too_many_requests', 'resource_exhausted', 'requests_limit_exceeded', 'invalid_request_error']);
+    end;
+
+    [NonDebuggable]
+    local procedure ReadRawProviderMessage(ResponseText: Text): Text
+    var
+        Root: JsonObject;
+        ErrorToken: JsonToken;
+        MessageToken: JsonToken;
+    begin
+        if (ResponseText = '') or (StrLen(ResponseText) > 65536) then
+            exit('');
+        if not Root.ReadFrom(ResponseText) then
+            exit('');
+        if Root.Get('error', ErrorToken) then
+            if ErrorToken.IsObject() then begin
+                if ErrorToken.AsObject().Get('message', MessageToken) then
+                    exit(JsonValueText(MessageToken));
+            end else
+                exit(JsonValueText(ErrorToken));
+        if Root.Get('message', MessageToken) then
+            exit(JsonValueText(MessageToken));
+    end;
+
+    local procedure BuildAccountFailure(AccountClass: Text; ProviderName: Text; ModelName: Text; var ErrorCode: Enum "Bifrost Error Code ori"; var MessageText: Text; var NextStep: Text)
+    var
+        ModelText: Text;
+    begin
+        if IsKnownModelLiteral(ModelName) then
+            ModelText := StrSubstNo(NamedModelTxt, ModelName)
+        else
+            ModelText := ConfiguredModelTxt;
+        if not IsProviderCaption(ProviderName) then
+            ProviderName := ProviderFallbackTxt;
+        case AccountClass of
+            AccountClassCreditTok:
+                begin
+                    ErrorCode := "Bifrost Error Code ori"::PreconditionFailed;
+                    MessageText := StrSubstNo(AccountCreditErr, ProviderName, ModelText);
+                    NextStep := AccountCreditNextStepTxt;
+                end;
+            AccountClassRateTok:
+                begin
+                    ErrorCode := "Bifrost Error Code ori"::Retryable;
+                    MessageText := StrSubstNo(AccountRateErr, ProviderName, ModelText);
+                    NextStep := AccountRateNextStepTxt;
+                end;
+            else begin
+                ErrorCode := "Bifrost Error Code ori"::PermissionDenied;
+                MessageText := StrSubstNo(AccountAccessErr, ProviderName, ModelText);
+                NextStep := AccountAccessNextStepTxt;
+            end;
+        end;
+    end;
+
+    /// <summary>True for the caption of a registered chat provider; these are app-controlled and may hold parentheses.</summary>
+    local procedure IsProviderCaption(Value: Text): Boolean
+    var
+        Ordinal: Integer;
+    begin
+        foreach Ordinal in Enum::"Bifrost LangModel Prov. ori".Ordinals() do
+            if Format(Enum::"Bifrost LangModel Prov. ori".FromInteger(Ordinal)) = Value then
+                exit(true);
+        exit(false);
+    end;
+
+    /// <summary>A model is named only when it is one of these app-known public model ids; any other configured value becomes "the configured model".</summary>
+    local procedure IsKnownModelLiteral(Value: Text): Boolean
+    begin
+        exit(Value in ['claude-sonnet-4-6', 'claude-opus-4-6', 'claude-haiku-4-5',
+                       'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-pro',
+                       'gpt-4o', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-5', 'gpt-5-mini',
+                       'grok-3', 'grok-4']);
+    end;
+
+    /// <summary>Answers a prompt failure; an account failure names the provider and model of the language model.</summary>
+    procedure RespondPromptError(var Argument: Record "Message Argument ori"; Response: JsonObject; BifrostLanguageModel: Record "Bifrost Language Model ori")
+    begin
+        RespondPromptError(Argument, Response, Format(BifrostLanguageModel."Chat Provider"), BifrostLanguageModel.Model);
+    end;
+
+    procedure RespondPromptError(var Argument: Record "Message Argument ori"; Response: JsonObject)
+    begin
+        RespondPromptError(Argument, Response, '', '');
+    end;
+
+    /// <summary>Returns a coded, localized prompt failure without reflecting provider-controlled text.</summary>
+    procedure RespondPromptError(var Argument: Record "Message Argument ori"; Response: JsonObject; ProviderName: Text; ModelName: Text)
+    var
+        AccountClass: Text;
+        ClassToken: JsonToken;
+        ResponseJson: JsonObject;
         ErrorCode: Enum "Bifrost Error Code ori";
         MessageText: Text;
         NextStep: Text;
@@ -223,6 +414,25 @@ codeunit 10035410 "LangModel Prov. Base ori"
             ProviderErrorCode := '';
         end;
         GetPromptFailure(HttpStatus, HttpBlocked, ErrorCode, MessageText, NextStep);
+        if Response.Get(AccountClassKeyTok, ClassToken) then
+            AccountClass := JsonValueText(ClassToken);
+        if not IsAccountClass(AccountClass) then
+            AccountClass := '';
+        if (AccountClass = '') and not HttpBlocked then
+            AccountClass := ResolveAccountClass(HttpStatus, '');
+        if AccountClass <> '' then begin
+            BuildAccountFailure(AccountClass, ProviderName, ModelName, ErrorCode, MessageText, NextStep);
+            Argument.RespondWithError(ErrorCode, MessageText, ProviderParameterTok, DelChr(Format(HttpStatus, 0, 9) + ' ' + ProviderErrorCode, '>', ' '), PromptAnswerExpectedTxt, NextStep);
+            // providerReason carries the class (Architect ruling 21.12.2026); the top-level code stays an existing enum value.
+            if ResponseJson.ReadFrom(Argument.GetResponseText()) then begin
+                if ResponseJson.Contains(ProviderReasonKeyTok) then
+                    ResponseJson.Replace(ProviderReasonKeyTok, AccountClass)
+                else
+                    ResponseJson.Add(ProviderReasonKeyTok, AccountClass);
+                Argument.SetResponseJson(ResponseJson);
+            end;
+            exit;
+        end;
         FromUpload := Response.Get('providerStage', StageToken) and (JsonValueText(StageToken) = UploadStageTok);
         FromResponses := Response.Get('providerStage', StageToken) and (JsonValueText(StageToken) = ResponsesStageTok);
         if (HttpStatus >= 100) and (HttpStatus <= 599) then begin
@@ -259,10 +469,12 @@ codeunit 10035410 "LangModel Prov. Base ori"
     var
         ContractMgt: Codeunit "Msg Contract Mgt ori";
     begin
-        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, PromptAuthErr, PromptAuthWhenTxt, PromptSetupNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::Retryable, PromptRetryErr, PromptRetryWhenTxt, PromptRetryNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, HttpClientBlockedMsg, PromptBlockedWhenTxt, PromptBlockedNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, PromptProviderErr, PromptProviderWhenTxt, PromptSetupNextStepTxt));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PreconditionFailed, StrSubstNo(AccountCreditErr, '<provider>', '<model>'), AccountCreditWhenTxt, AccountCreditNextStepTxt));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::Retryable, StrSubstNo(AccountRateErr, '<provider>', '<model>'), AccountRateWhenTxt, AccountRateNextStepTxt));
+        Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::PermissionDenied, StrSubstNo(AccountAccessErr, '<provider>', '<model>'), AccountAccessWhenTxt, AccountAccessNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameter, UnsupportedImageErr, UnsupportedImageWhenTxt, UnsupportedImageNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameter, UnsupportedAttachmentErr, UnsupportedAttachmentWhenTxt, UnsupportedAttachmentNextStepTxt));
         Errors.Add(ContractMgt.ErrorEntry("Bifrost Error Code ori"::InvalidParameter, OversizeFileErr, OversizeFileWhenTxt, OversizeFileNextStepTxt));

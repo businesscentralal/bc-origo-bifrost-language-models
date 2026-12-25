@@ -213,6 +213,7 @@ codeunit 96024 "Test LangModel Set Impl" implements "Msg Interface ori", "Msg Co
         Results: JsonArray;
         ModelObject: JsonObject;
     begin
+        Argument.AssertIsLicensed();
         if not Tools.AssertNotProduction(Argument) then
             exit;
 

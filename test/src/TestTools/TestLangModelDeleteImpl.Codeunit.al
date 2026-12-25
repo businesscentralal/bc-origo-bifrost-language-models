@@ -181,6 +181,7 @@ codeunit 96025 "Test LangModel Delete Impl" implements "Msg Interface ori", "Msg
         NotFound: JsonArray;
         ModelCode: Text;
     begin
+        Argument.AssertIsLicensed();
         if not Tools.AssertNotProduction(Argument) then
             exit;
 

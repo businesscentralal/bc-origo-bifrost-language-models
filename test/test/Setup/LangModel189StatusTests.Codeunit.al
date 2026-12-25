@@ -71,9 +71,38 @@ codeunit 96089 "LangModel 189 Status Tests"
         AssertStep(Result, 2, 'HTTP', true);
         Assert.AreEqual('Help.MessageTypes.Get', TextOf(Result, 'nextMessageType'), 'Ready action must read metadata.');
         Assert.IsTrue(Result.Get('notes', Token), 'Detail contains notes.');
-        Assert.AreEqual(1, Token.AsArray().Count(), 'One scope note.');
+        Assert.AreEqual(3, Token.AsArray().Count(), 'Three scope notes: status order, chat, Copilot.');
         Assert.IsTrue(Result.Get('setupSteps', Token), 'Detail contains steps.');
         Assert.AreEqual(3, Token.AsArray().Count(), 'Three setup steps.');
+    end;
+
+    /// <summary>Each scope note fits the 250-character note limit, so the served text is complete in both languages.</summary>
+    [Test]
+    procedure ScopeNotesAreServedCompleteInBothLanguages()
+    begin
+        Initialize();
+        CreateModel(Enum::"Bifrost LangModel Prov. ori"::"Status Mock", '', true);
+        AssertScopeNotesComplete(Execute('Bifrost Language Models', 1033), 'Copilot prompts need an interactive client session.');
+        AssertScopeNotesComplete(Execute('Bifrost Language Models', 1039), 'Copilot-fyrirmæli þurfa gagnvirka biðlaralotu.');
+    end;
+
+    local procedure AssertScopeNotesComplete(Result: JsonObject; ExpectedLastNote: Text)
+    var
+        Notes: JsonArray;
+        NoteToken: JsonToken;
+        NoteText: Text;
+        Index: Integer;
+    begin
+        Assert.IsTrue(Result.Get('notes', NoteToken), 'Detail contains notes.');
+        Notes := NoteToken.AsArray();
+        Assert.AreEqual(3, Notes.Count(), 'Three scope notes.');
+        for Index := 0 to Notes.Count() - 1 do begin
+            Notes.Get(Index, NoteToken);
+            NoteText := NoteToken.AsValue().AsText();
+            Assert.IsTrue(StrLen(NoteText) <= 250, 'A scope note stays within 250 characters.');
+            Assert.AreNotEqual('', NoteText, 'A scope note is not empty.');
+        end;
+        Assert.AreEqual(ExpectedLastNote, NoteText, 'The last scope note is served complete.');
     end;
 
     /// <summary>A model without an assignment or a default does not configure the caller.</summary>

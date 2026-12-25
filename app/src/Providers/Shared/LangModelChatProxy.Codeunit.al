@@ -584,6 +584,7 @@ codeunit 10035412 "LangModel Chat Proxy ori"
     /// </summary>
     local procedure BuildChatFailureResponse(var ApiClient: Codeunit "LangModel API Client ori"; ErrorMessage: Text) ResponseJson: Text
     var
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
         ErrorObject: JsonObject;
         HttpStatus: Integer;
         ProviderReason: Text;
@@ -594,8 +595,11 @@ codeunit 10035412 "LangModel Chat Proxy ori"
             ErrorObject.Add('chatProviderStatus', HttpStatus);
             if ProviderErrorCode <> '' then
                 ErrorObject.Add('providerErrorCode', ProviderErrorCode);
-            if ProviderReason <> '' then
-                ErrorObject.Add('chatProviderReason', ProviderReason);
+            if ProviderBase.IsAccountClass(ProviderReason) then
+                ErrorObject.Add('providerAccountClass', ProviderReason)
+            else
+                if ProviderReason <> '' then
+                    ErrorObject.Add('chatProviderReason', ProviderReason);
         end;
         ErrorObject.WriteTo(ResponseJson);
     end;
