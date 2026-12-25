@@ -1064,7 +1064,7 @@ codeunit 96034 "LLM 65 Prompt Tests"
     [Test]
     procedure AC8_IcelandicErrorLabels()
     begin
-        VerifyLocalizedProviderError(1039, 401, false, 'PermissionDenied', 'hefur ekki aðgang', 'API-lykil');
+        VerifyLocalizedProviderError(1039, 401, false, 'PermissionDenied', 'má ekki nota', 'API-lykil');
     end;
 
     /// <summary>English retry errors and next steps use the published resources.</summary>

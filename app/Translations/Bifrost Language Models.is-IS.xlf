@@ -1139,8 +1139,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 2847604724" size-unit="char" translate="yes" xml:space="preserve">
           <source>The %1 account is not allowed to use %2. A Business Central administrator should check the credentials and the model access of this provider account, then try again.</source>
-          <target>Reikningurinn hjá %1 hefur ekki aðgang að %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 hefur ekki aðgang að %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</note>
+          <target>Reikningurinn hjá %1 má ekki nota %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = provider, %2 = model, is-IS=Reikningurinn hjá %1 má ekki nota %2. Kerfisstjóri í Business Central ætti að athuga auðkenni og aðgang þessa reiknings að líkaninu og reyna síðan aftur.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LangModel Prov. Base ori - NamedType AccountAccessErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2221206041 - NamedType 2680445396" size-unit="char" translate="yes" xml:space="preserve">
