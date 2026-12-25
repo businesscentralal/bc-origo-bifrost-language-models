@@ -56,6 +56,26 @@ codeunit 96016 "LangModel Registration Tests"
     end;
 
     /// <summary>
+    /// Verifies that the registry entry says the app needs Allow HttpClient Requests, in an English session.
+    /// </summary>
+    [Test]
+    procedure AppRegistry_HttpRequired_1033()
+    begin
+        // Story #213, AC01/AC02 | Time: independent of Today/WorkDate | Risk: none
+        VerifyHttpRequired(1033);
+    end;
+
+    /// <summary>
+    /// Verifies that the registry entry says the app needs Allow HttpClient Requests, in an Icelandic session.
+    /// </summary>
+    [Test]
+    procedure AppRegistry_HttpRequired_1039()
+    begin
+        // Story #213, AC01/AC02 | Time: independent of Today/WorkDate | Risk: none
+        VerifyHttpRequired(1039);
+    end;
+
+    /// <summary>
     /// A restricted licence administrator can open Bifrost Setup while Language Models is installed.
     /// Without InherentPermissions X on LangModel Registration ori, OnRegisterApps aborts the page.
     /// </summary>
@@ -89,5 +109,26 @@ codeunit 96016 "LangModel Registration Tests"
         Assert.IsFalse(SetupPage.Editable(), 'A licence administrator is not a Bifrost administrator.');
         SetupPage.Close();
         LowerPermissions.StopLoggingNAVPermissions();
+    end;
+
+    local procedure VerifyHttpRequired(LanguageId: Integer)
+    var
+        TempRegisteredApp: Record "Registered App ori" temporary;
+        AppRegistry: Codeunit "App Registry ori";
+        LangModelSecrets: Codeunit "LangModel Secrets ori";
+        PreviousLanguageId: Integer;
+    begin
+        // [GIVEN] A session in the given language
+        Initialize();
+        PreviousLanguageId := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+
+        // [WHEN] The registry is built
+        AppRegistry.GetApps(TempRegisteredApp);
+        GlobalLanguage(PreviousLanguageId);
+
+        // [THEN] Language Models is registered as an app that needs outbound HTTP
+        Assert.IsTrue(TempRegisteredApp.Get(LangModelSecrets.GetAppId()), 'Bifrost Language Models must register itself in the Bifrost app registry.');
+        Assert.IsTrue(TempRegisteredApp."Http Required", 'Bifrost Language Models calls external providers, so it must register Http Required = true.');
     end;
 }

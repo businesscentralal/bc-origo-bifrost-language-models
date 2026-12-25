@@ -23,6 +23,7 @@ codeunit 10035423 "LangModel Registration ori"
         AppInfo: ModuleInfo;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
-        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), Page::"LangModel Setup ori");
+        // HttpRequired = true: HttpClient in src/Providers/Shared/LangModelAPIClient.Codeunit.al (every external provider call).
+        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), Page::"LangModel Setup ori", true);
     end;
 }
