@@ -284,6 +284,44 @@ codeunit 96181 "LLM 215 Account Err Tests"
         Assert.IsFalse(Notes.Contains('408, 429'), 'Notes no longer call every 429 retryable.');
     end;
 
+    [Test]
+    procedure AccessDeniedIcelandic_NamedModel_WholeSentence()
+    begin
+        // Story #219 AC1 | Time: none | Risk: the model name follows a verb that takes the wrong case.
+        VerifyAccessSentence(1039, 'gpt-4o', 'Reikningurinn hjá OpenAI má ekki nota líkanið gpt-4o.');
+    end;
+
+    [Test]
+    procedure AccessDeniedIcelandic_BlankModel_WholeSentence()
+    begin
+        // Story #219 AC1 | Time: none | Risk: the configured-model text is shown in the wrong case.
+        VerifyAccessSentence(1039, '', 'Reikningurinn hjá OpenAI má ekki nota stillta mállíkanið.');
+    end;
+
+    [Test]
+    procedure AccessDeniedEnglish_SentencesUnchanged()
+    begin
+        // Story #219 AC2 | Time: none | Risk: the Icelandic correction changes the English text.
+        VerifyAccessSentence(1033, 'gpt-4o', 'The OpenAI account is not allowed to use model gpt-4o.');
+        VerifyAccessSentence(1033, '', 'The OpenAI account is not allowed to use the configured model.');
+    end;
+
+    local procedure VerifyAccessSentence(LanguageId: Integer; ModelName: Text; ExpectedSentence: Text)
+    var
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
+        Response: JsonObject;
+        ErrorText: Text;
+        OriginalLanguage: Integer;
+    begin
+        OriginalLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        Response := Answer(ProviderBase.BuildPromptError(401, false), 'OpenAI', ModelName);
+        GlobalLanguage(OriginalLanguage);
+        AssertClass(Response, 'PermissionDenied', 'ProviderAccessDenied');
+        ErrorText := Response.GetText('error');
+        Assert.AreEqual(ExpectedSentence, ErrorText.Substring(1, ErrorText.IndexOf('. ')), 'The whole first sentence.');
+    end;
+
     local procedure ParenthesisedProviders() Providers: List of [Enum "Bifrost LangModel Prov. ori"]
     begin
         Providers.Add(Enum::"Bifrost LangModel Prov. ori"::Google);
