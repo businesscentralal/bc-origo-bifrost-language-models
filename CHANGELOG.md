@@ -2,7 +2,14 @@
 
 All notable changes to Bifrost Language Models are documented here.
 
-## [Unreleased]
+## [28.0.8.0] - Unreleased
+
+### Changed (2026-12-15) - Language Models setup in the Bifröst Setup menu (#204)
+
+- Page extension **10035448** `LangModel Bifrost ori` promotes the existing `LangModelSetup` action under **Setup**. It opens the same setup page, with the same captions and permissions, in English and Icelandic; no existing actions or objects are renamed or removed. No new objects.
+- Raise the Bifrost Foundation dependency to **28.0.26.0**, which supplies `Category_Setup` (core#1878). BC application, platform and runtime stay unchanged. Until that version is released, the build uses the latest Foundation build from `main`.
+- AppSourceCop uses released **28.0.7.0** as its compatibility baseline.
+- Extend navigation tests in existing codeunit **96088** with bilingual Full, Read and restricted-permission scenarios; no new test objects.
 
 - #219: The Icelandic text of the **ProviderAccessDenied** error reads "Reikningurinn hjá %1 má ekki nota %2." The model text after "aðgang að" was in the wrong case. The English text and the error codes are unchanged. Three tests in codeunit **96181** `LLM 215 Account Err Tests`; no new object IDs.
 - #215: Provider account failures are classified before redaction. A credit/billing failure (Anthropic 400 "credit balance is too low", `credit_balance_exhausted`, `insufficient_quota`, billing inactive) answers `PreconditionFailed` with `providerReason` **ProviderAccountCredit**; a 429 without a billing signal answers `Retryable` / **ProviderRateLimited**; 401/403 or a model not available to the account answers `PermissionDenied` / **ProviderAccessDenied** (was `PreconditionFailed` for 401/403). The message names the provider and the model (a model only when it is one of the known public model ids, otherwise "the configured model") and says what an administrator should do; no provider text, key, account id or URL reaches the response, the request log or the usage log (not even in debug mode); the log stores the class and an allowlisted provider code. Contract help lists the three entries (English only). is-IS XLF regenerated. New test codeunit 96181. No new product objects.

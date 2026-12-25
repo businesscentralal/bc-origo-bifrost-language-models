@@ -2,5 +2,7 @@
   "mandatoryAffixes": ["ori"],
   "publisher": "Origo",
   "mandatorySuffix": "ori",
-  "supportedCountries": ["IS", "GB", "DK", "NO", "SE", "FI", "DE", "FR", "NL", "AT", "CH", "IE", "PT", "ES"]
+  "supportedCountries": ["IS", "GB", "DK", "NO", "SE", "FI", "DE", "FR", "NL", "AT", "CH", "IE", "PT", "ES"],
+  "name": "Bifrost Language Models",
+  "version": "28.0.7.0"
 }
