@@ -236,7 +236,7 @@ Objects use the `ori` affix convention; the enumextension is `LangModel Chat Pro
 | 10035394 | `Copilot Req Log Masker ori` | Masker for Copilot request log entries; logging happens only in debug mode. |
 | 10035395 | `Copilot Default Skill ori` | The default skill text of the Copilot language model. |
 | 10035396 | `LLM Prompt Compl Impl ori` | `LLM.Prompt.Complete`: one-shot completion, coded errors, contract chapters. |
-| 10035408 | `LangModel Field Restrict ori` | Restricts generic data writes to endpoint fields and supplies the dedicated-page hint. |
+| 10035408 | `LangModel Field Restrict ori` | Restricts generic data writes to endpoint fields and supplies the dedicated-page hint. Execute is inherent (#222): Foundation raises the guard events for every caller. |
 | 10035409 | `LLM Req Log Masker ori` | Strips API keys from logged LLM requests and redacts bodies outside debug mode. |
 | 10035410 | `LangModel Prov. Base ori` | Shared helpers: config resolution, service-key permission check, token-usage parsing, multi-modal messages and safe prompt error mapping. |
 | 10035411 | `LangModel API Client ori` | HTTP client with a caller-supplied auth header and safe one-shot transport for all six external providers. |
