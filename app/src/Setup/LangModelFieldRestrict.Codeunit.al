@@ -12,10 +12,16 @@ using Origo.Bifrost;
 /// Reading the fields stays allowed, and the language model card, list, setup page and the
 /// install code (which fill these fields directly) are unaffected - they do not go through
 /// Data.Records.Set.
+///
+/// Foundation raises these events in the session of the calling user, for the fields of every table. Execute is
+/// inherent (#222), so a user without this app's permission sets can still write other tables, and the restriction
+/// applies to that user too. It grants no access to data.
 /// </summary>
 codeunit 10035408 "LangModel Field Restrict ori"
 {
     Access = Internal;
+    InherentPermissions = X;
+    InherentEntitlements = X;
 
     var
         EndpointFieldsHintTxt: Label 'Use the Bifrost Language Model card or the Bifrost Language Models setup page to change the endpoint fields.', Comment = 'is-IS=Notaðu spjald Bifröst mállíkansins eða uppsetningarsíðu Bifröst mállíkana til að breyta slóðarreitunum.';

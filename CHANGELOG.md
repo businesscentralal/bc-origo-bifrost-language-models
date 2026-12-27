@@ -4,6 +4,11 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Fixed (2026-12-27) - Field guard runs for users without this app's permission sets (#222)
+
+- Codeunit **10035408** `LangModel Field Restrict ori` has `InherentPermissions = X` and `InherentEntitlements = X`. Foundation raises the field guard events in the session of the calling user. A user without an execute right on this codeunit got "Sorry, the current permissions prevented the action" from `Data.Records.Set` on every table. No permission set changes, and the same three endpoint fields are refused as before.
+- Tests: codeunit **96182** `LangModel 222 Guard Rights`, permission sets **96182** `LM222 Writer ori` and **96183** `LM222 No Guard ori`. One test fails when a codeunit of this app with an automatic subscriber on `Message Argument ori` lacks the two properties.
+
 ### Changed (2026-12-15) - Language Models setup in the Bifröst Setup menu (#204)
 
 - Page extension **10035448** `LangModel Bifrost ori` promotes the existing `LangModelSetup` action under **Setup**. It opens the same setup page, with the same captions and permissions, in English and Icelandic; no existing actions or objects are renamed or removed. No new objects.
