@@ -10,8 +10,8 @@ All notable changes to Bifrost Language Models are documented here.
 - Tests: codeunit **96182** `LangModel 222 Guard Rights`, permission sets **96182** `LM222 Writer ori` and **96183** `LM222 No Guard ori`. One test fails when a codeunit of this app with an automatic subscriber on `Message Argument ori` lacks the two properties.
 ### Fixed (2026-12-27) - Web Client chat names a provider account failure (#221)
 
-- When the provider refuses a chat request because the account has no credit, is rate limited or has no access, the chat shows the same text as `LLM.Prompt.*` (#215), with the provider and the model of the language model, in the user's language. The provider's text, link and status number are no longer shown. Other failures are unchanged.
-- New test codeunit **96183** `LangModel 221 Chat Acct`. No new app objects, labels or permissions.
+- When the provider refuses a chat request because the account has no credit, is rate limited or has no access, the chat shows the same text as `LLM.Prompt.*` (#215), with the provider and the model of the language model, in the user's Bifröst language: the Language Code of the user, the assigned group, the default group, then Bifröst Setup. When none is set, the text is in the session language. The provider's text, link and status number are no longer shown. Other failures are unchanged.
+- New test codeunit **96183** `LangModel 221 Chat Acct`. No new app objects or labels, and no permission set changes.
 
 ### Changed (2026-12-15) - Language Models setup in the Bifröst Setup menu (#204)
 

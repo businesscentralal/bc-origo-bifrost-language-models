@@ -2,6 +2,7 @@ namespace Origo.Bifrost.LanguageModels.Test;
 
 using Origo.Bifrost;
 using Origo.Bifrost.LanguageModels;
+using System.Globalization;
 using System.TestLibraries.Security.AccessControl;
 using System.TestLibraries.Utilities;
 
@@ -104,6 +105,55 @@ codeunit 96183 "LangModel 221 Chat Acct"
     end;
 
     [Test]
+    procedure UserLanguage_DiffersFromSession_FirstCall()
+    begin
+        // Story #221 AC3 | Time: none | Risk: the account text follows the session, not the user's Bifrost language.
+        VerifyUserLanguage('');
+    end;
+
+    [Test]
+    procedure UserLanguage_DiffersFromSession_AfterToolResult()
+    begin
+        // Story #221 AC3 | Time: none | Risk: only the first round of a turn uses the user's Bifrost language.
+        VerifyUserLanguage(CompletionsToolTok);
+    end;
+
+    [Test]
+    procedure GroupAndSetupLanguage_UsedWhenUserHasNone()
+    var
+        GroupCode: Code[20];
+    begin
+        // Story #221 AC3 | Time: none | Risk: a language set on the group, the default group or Bifrost Setup is ignored.
+        GroupCode := CreateGroup(1039);
+        SetUserPreference(0, GroupCode);
+        VerifyChatLanguage(1033, 1039, '', 'assigned group');
+
+        SetGroupLanguage(GroupCode, 0);
+        SetDefaultGroupLanguage(1039);
+        VerifyChatLanguage(1033, 1039, '', 'default group');
+
+        SetDefaultGroupLanguage(0);
+        SetSetupLanguage(1039);
+        VerifyChatLanguage(1033, 1039, '', 'Bifrost Setup');
+
+        SetUserPreference(1033, GroupCode);
+        VerifyChatLanguage(1039, 1033, '', 'the user before Bifrost Setup');
+    end;
+
+    [Test]
+    procedure NoBifrostLanguage_KeepsSessionLanguage()
+    var
+        LanguageId: Integer;
+    begin
+        // Story #221 AC3 | Time: none | Risk: a user without a Bifrost language loses the session language (boundary: nothing set).
+        SetUserPreference(0, CreateGroup(0));
+        SetDefaultGroupLanguage(0);
+        SetSetupLanguage(0);
+        foreach LanguageId in Languages() do
+            VerifyChatLanguage(LanguageId, LanguageId, '', 'nothing set');
+    end;
+
+    [Test]
     procedure RestrictedChatUser_GetsAccountText()
     var
         LanguageModel: Record "Bifrost Language Model ori";
@@ -115,7 +165,8 @@ codeunit 96183 "LangModel 221 Chat Acct"
         AnswerText: Text;
         PreviousLanguage: Integer;
     begin
-        // Story #221 AC1 | Time: none | Risk: the replacement needs rights a chat user does not have.
+        // Story #221 AC1, AC3 | Time: none | Risk: the replacement or its language needs rights a chat user does not have.
+        SetUserPreference(1039, '');
         PreviousLanguage := GlobalLanguage();
         GlobalLanguage(1033);
         CreateLanguageModel(LanguageModel, Enum::"Bifrost LangModel Prov. ori"::OpenAI, 'gpt-4o');
@@ -133,7 +184,115 @@ codeunit 96183 "LangModel 221 Chat Acct"
         LanguageModel.Delete(true);
         GlobalLanguage(PreviousLanguage);
         Assert.IsTrue(Answer.ReadFrom(AnswerText), AnswerText);
-        Assert.IsTrue(Answer.GetText('error').StartsWith('The OpenAI account has no available credit for model gpt-4o.'), AnswerText);
+        Assert.IsTrue(Answer.GetText('error').Contains('gpt-4o'), AnswerText);
+        Assert.AreEqual(PromptError(Enum::"Bifrost LangModel Prov. ori"::OpenAI, 'gpt-4o', 429, CreditBodyTok, 1039), Answer.GetText('error'), 'The restricted user gets the text in the Bifrost language.');
+    end;
+
+    local procedure VerifyUserLanguage(ToolBody: Text)
+    begin
+        SetUserPreference(1039, '');
+        VerifyChatLanguage(1033, 1039, ToolBody, 'user');
+        SetUserPreference(1033, '');
+        VerifyChatLanguage(1039, 1033, ToolBody, 'user');
+    end;
+
+    /// <summary>Runs the three classes in one session language and expects the text of another; the session language stays.</summary>
+    local procedure VerifyChatLanguage(SessionLanguageId: Integer; ExpectedLanguageId: Integer; ToolBody: Text; Level: Text)
+    begin
+        VerifyChatLanguage(SessionLanguageId, ExpectedLanguageId, 429, CreditBodyTok, ToolBody, Level);
+        VerifyChatLanguage(SessionLanguageId, ExpectedLanguageId, 429, RateBodyTok, ToolBody, Level);
+        VerifyChatLanguage(SessionLanguageId, ExpectedLanguageId, 401, AccessBodyTok, ToolBody, Level);
+    end;
+
+    local procedure VerifyChatLanguage(SessionLanguageId: Integer; ExpectedLanguageId: Integer; Status: Integer; Body: Text; ToolBody: Text; Level: Text)
+    var
+        ErrorText: Text;
+        LanguageAfter: Integer;
+        PreviousLanguage: Integer;
+    begin
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(SessionLanguageId);
+        ErrorText := ChatError(Enum::"Bifrost LangModel Prov. ori"::OpenAI, 'gpt-4o', Status, Body, ToolBody);
+        LanguageAfter := GlobalLanguage();
+        GlobalLanguage(PreviousLanguage);
+        Assert.AreEqual(SessionLanguageId, LanguageAfter, Level + ': the session language is restored.');
+        Assert.AreEqual(PromptError(Enum::"Bifrost LangModel Prov. ori"::OpenAI, 'gpt-4o', Status, Body, ExpectedLanguageId), ErrorText, StrSubstNo('%1: session %2, expected language %3.', Level, SessionLanguageId, ExpectedLanguageId));
+        // A fixed word per language, so that two equal but untranslated texts cannot pass.
+        Assert.AreEqual(ExpectedLanguageId = 1033, ErrorText.StartsWith('The OpenAI account'), Level + ': ' + ErrorText);
+    end;
+
+    local procedure SetUserPreference(LanguageId: Integer; GroupCode: Code[20])
+    var
+        UserSetup: Record "User Setup ori";
+    begin
+        if not UserSetup.Get(UserSecurityId()) then begin
+            UserSetup.Init();
+            UserSetup."User Security ID" := UserSecurityId();
+            UserSetup.Insert(true);
+        end;
+        UserSetup."Language Code" := LanguageCode(LanguageId);
+        UserSetup."Group Code" := GroupCode;
+        UserSetup.Modify(true);
+    end;
+
+    local procedure CreateGroup(LanguageId: Integer): Code[20]
+    var
+        BifrostGroup: Record "Bifrost Group ori";
+    begin
+        BifrostGroup.Init();
+        BifrostGroup.Code := CopyStr('G221-' + DelChr(Format(CreateGuid(), 0, 4), '=', '-'), 1, MaxStrLen(BifrostGroup.Code));
+        BifrostGroup."Language Code" := LanguageCode(LanguageId);
+        BifrostGroup.Insert(true);
+        exit(BifrostGroup.Code);
+    end;
+
+    local procedure SetGroupLanguage(GroupCode: Code[20]; LanguageId: Integer)
+    var
+        BifrostGroup: Record "Bifrost Group ori";
+    begin
+        BifrostGroup.Get(GroupCode);
+        BifrostGroup."Language Code" := LanguageCode(LanguageId);
+        BifrostGroup.Modify(true);
+    end;
+
+    local procedure SetDefaultGroupLanguage(LanguageId: Integer)
+    var
+        BifrostGroup: Record "Bifrost Group ori";
+        GroupCode: Code[20];
+    begin
+        BifrostGroup.SetRange(Default, true);
+        if BifrostGroup.FindFirst() then
+            GroupCode := BifrostGroup.Code
+        else begin
+            GroupCode := CreateGroup(0);
+            BifrostGroup.Get(GroupCode);
+            BifrostGroup.Default := true;
+            BifrostGroup.Modify(true);
+        end;
+        SetGroupLanguage(GroupCode, LanguageId);
+    end;
+
+    local procedure SetSetupLanguage(LanguageId: Integer)
+    var
+        BifrostSetup: Record "Setup ori";
+        SetupRef: RecordRef;
+    begin
+        BifrostSetup.GetRecordOnce();
+        SetupRef.Open(Database::"Setup ori");
+        SetupRef.FindFirst();
+        SetupRef.Field(14).Value := LanguageCode(LanguageId); // "Default Language Code", internal to Foundation
+        SetupRef.Modify(true);
+    end;
+
+    local procedure LanguageCode(LanguageId: Integer): Code[10]
+    var
+        Language: Record Language;
+    begin
+        if LanguageId = 0 then
+            exit('');
+        Language.SetRange("Windows Language ID", LanguageId);
+        Language.FindFirst();
+        exit(Language.Code);
     end;
 
     local procedure VerifyAllClasses(Provider: Enum "Bifrost LangModel Prov. ori"; ModelName: Text; CreditBody: Text; ToolBody: Text)
