@@ -237,6 +237,7 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
         TempArgument: Record "Bifrost Chat Argument ori" temporary;
         LangModelSecrets: Codeunit "LangModel Secrets ori";
         Usage: Codeunit "LLM Usage Recorder ori";
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
         Provider: Interface "Bifrost LangModel Provider ori";
     begin
         if not ResolveChatLanguageModel(BifrostLanguageModel) then
@@ -249,7 +250,7 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
         // After the provider call: the stamp is a write, and Bootstrap runs message types through Codeunit.Run.
         Usage.EndScope();
         LangModelSecrets.MarkApiKeyUsed(BifrostLanguageModel.Code);
-        exit(TempArgument.GetResultText());
+        exit(ProviderBase.ApplyAccountFailureText(TempArgument.GetResultText(), BifrostLanguageModel));
     end;
 
     /// <summary>
@@ -262,6 +263,7 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
         TempArgument: Record "Bifrost Chat Argument ori" temporary;
         LangModelSecrets: Codeunit "LangModel Secrets ori";
         Usage: Codeunit "LLM Usage Recorder ori";
+        ProviderBase: Codeunit "LangModel Prov. Base ori";
         Provider: Interface "Bifrost LangModel Provider ori";
     begin
         if not ResolveChatLanguageModel(BifrostLanguageModel) then
@@ -274,7 +276,7 @@ codeunit 10035382 "LangModel Chat Provider ori" implements "Chat Provider ori"
         ExecuteProvider(Provider, TempArgument, TempArgument."Procedure Type"::ContinueWithToolResults);
         Usage.EndScope();
         LangModelSecrets.MarkApiKeyUsed(BifrostLanguageModel.Code);
-        exit(TempArgument.GetResultText());
+        exit(ProviderBase.ApplyAccountFailureText(TempArgument.GetResultText(), BifrostLanguageModel));
     end;
 
     /// <summary>

@@ -4,6 +4,11 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Fixed (2026-12-27) - Web Client chat names a provider account failure (#221)
+
+- When the provider refuses a chat request because the account has no credit, is rate limited or has no access, the chat shows the same text as `LLM.Prompt.*` (#215), with the provider and the model of the language model, in the user's language. The provider's text, link and status number are no longer shown. Other failures are unchanged.
+- New test codeunit **96183** `LangModel 221 Chat Acct`. No new app objects, labels or permissions.
+
 ### Changed (2026-12-15) - Language Models setup in the Bifröst Setup menu (#204)
 
 - Page extension **10035448** `LangModel Bifrost ori` promotes the existing `LangModelSetup` action under **Setup**. It opens the same setup page, with the same captions and permissions, in English and Icelandic; no existing actions or objects are renamed or removed. No new objects.
