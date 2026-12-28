@@ -4,6 +4,13 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Fixed (2026-12-28) - Chat Path and Models Path are optional for Azure OpenAI (#225)
+
+- The **Bifrost Language Model** card no longer marks **Chat Path** and **Models Path** as mandatory for Azure OpenAI. With both empty, chat and prompts call the chat completions endpoint of the deployment in **Model**, as before. **Base URL** and **Model** stay mandatory for OpenAI, Azure OpenAI and Custom LLM.
+- The tooltips of **Chat Path**, **Models Path** and **Model** are corrected in English and Icelandic: what an empty field means, that **Models Path** is only used for the lookup in **Model**, and that **Model** is the deployment name for Azure OpenAI.
+- For Azure OpenAI with an empty **Models Path**, the lookup in **Model** says that no list is available and that the deployment name is typed in. Stored values, addresses and the other providers are unchanged.
+- New test codeunit **96184** `LangModel 225 Marks Tests`. No new app objects, and no permission set changes.
+
 ### Fixed (2026-12-27) - Field guard runs for users without this app's permission sets (#222)
 
 - Codeunit **10035408** `LangModel Field Restrict ori` has `InherentPermissions = X` and `InherentEntitlements = X`. Foundation raises the field guard events in the session of the calling user. A user without an execute right on this codeunit got "Sorry, the current permissions prevented the action" from `Data.Records.Set` on every table. No permission set changes, and the same three endpoint fields are refused as before.
