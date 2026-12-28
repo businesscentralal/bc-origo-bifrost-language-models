@@ -327,6 +327,43 @@ codeunit 10035410 "LangModel Prov. Base ori"
         end;
     end;
 
+    /// <summary>
+    /// #221: the chat shows the error text as it is. For an account failure (credit, rate limit, access) it is replaced by
+    /// the text LLM.Prompt.* answers with, naming the provider and model of the language model. Any other answer is returned unchanged.
+    /// The text is in the user's Bifrost language; without one it is in the session language, which is always restored.
+    /// </summary>
+    internal procedure ApplyAccountFailureText(ChatResult: Text; BifrostLanguageModel: Record "Bifrost Language Model ori"): Text
+    var
+        Resolver: Codeunit "LangModel Resolver ori";
+        ResultObject: JsonObject;
+        ClassToken: JsonToken;
+        ErrorCode: Enum "Bifrost Error Code ori";
+        AccountClass: Text;
+        MessageText: Text;
+        NextStep: Text;
+        SessionLanguageId: Integer;
+        UserLanguageId: Integer;
+    begin
+        if not ResultObject.ReadFrom(ChatResult) then
+            exit(ChatResult);
+        if not (ResultObject.Contains('error') and ResultObject.Get(AccountClassKeyTok, ClassToken)) then
+            exit(ChatResult);
+        AccountClass := JsonValueText(ClassToken);
+        if not IsAccountClass(AccountClass) then
+            exit(ChatResult);
+        SessionLanguageId := GlobalLanguage();
+        // Without a user interface this runs inside a message, and Foundation has already set the language of the request.
+        if GuiAllowed() then
+            UserLanguageId := Resolver.ResolveLanguageId();
+        if UserLanguageId <> 0 then
+            GlobalLanguage(UserLanguageId);
+        BuildAccountFailure(AccountClass, Format(BifrostLanguageModel."Chat Provider"), BifrostLanguageModel.Model, ErrorCode, MessageText, NextStep);
+        GlobalLanguage(SessionLanguageId);
+        ResultObject.Replace('error', MessageText);
+        ResultObject.WriteTo(ChatResult);
+        exit(ChatResult);
+    end;
+
     /// <summary>True for the caption of a registered chat provider; these are app-controlled and may hold parentheses.</summary>
     local procedure IsProviderCaption(Value: Text): Boolean
     var
