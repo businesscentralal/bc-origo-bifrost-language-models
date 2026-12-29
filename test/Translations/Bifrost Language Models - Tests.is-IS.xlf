@@ -107,8 +107,8 @@
         </trans-unit>
         <trans-unit id="EnumExtension 4050223175 - EnumValue 3529413369 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1670964381">
           <source>Mock other provider</source>
-          <target>Önnur prófunarveita</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Önnur prófunarveita</note>
+          <target>Annar prófunarveitandi</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Annar prófunarveitandi</note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension Mock Chat Provider Type - EnumValue MockOtherProvider - Property Caption</note>
         </trans-unit>
       </group>

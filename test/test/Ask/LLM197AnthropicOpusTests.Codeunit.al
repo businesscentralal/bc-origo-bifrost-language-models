@@ -166,7 +166,7 @@ codeunit 96177 "LLM 197 Anthropic Opus Tests"
         Assert.IsTrue(UsageLogPage."Request Log Entry No.".Visible(), 'Usage record entry control is on the page (1039).');
         Assert.IsTrue(UsageLogPage."Call Request Log Entry No.".Visible(), 'Provider call entry control is on the page (1039).');
         Assert.AreEqual('Færslunr. notkunarskrár', UsageLogPage."Request Log Entry No.".Caption(), 'Page caption of the own-row field (1039).');
-        Assert.AreEqual('Færslunr. veitukalls', UsageLogPage."Call Request Log Entry No.".Caption(), 'Page caption of the call reference (1039).');
+        Assert.AreEqual('Færslunr. kalls til veitanda', UsageLogPage."Call Request Log Entry No.".Caption(), 'Page caption of the call reference (1039).');
         UsageLogPage.Close();
         GlobalLanguage(SavedLanguage);
     end;
