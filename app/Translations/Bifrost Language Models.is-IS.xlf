@@ -4077,6 +4077,42 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Uppsetning Bifröst mállíkana</note>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension LangModel Bifrost ori - Action LangModelSetup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1988908148 - Action 1496230017 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>Choose whether language model calls are recorded, and after how many days they can be compressed into daily totals.</source>
+          <target>Veldu hvort köll í mállíkön eru skráð og eftir hve marga daga má þjappa þeim í dagsamtöl.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veldu hvort köll í mállíkön eru skráð og eftir hve marga daga má þjappa þeim í dagsamtöl.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension LangModel Bifrost ori - Action LLMUsageSetup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1988908148 - Action 1496230017 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>LLM Usage Setup</source>
+          <target>Uppsetning mállíkananotkunar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppsetning mállíkananotkunar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension LangModel Bifrost ori - Action LLMUsageSetup - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1988908148 - Action 19705395 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>View the daily totals of compressed language model calls, by model and currency.</source>
+          <target>Skoða dagsamtöl þjappaðra kalla í mállíkön, eftir mállíkani og gjaldmiðli.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skoða dagsamtöl þjappaðra kalla í mállíkön, eftir mállíkani og gjaldmiðli.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension LangModel Bifrost ori - Action LLMUsageDaily - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1988908148 - Action 19705395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>LLM Daily Usage</source>
+          <target>Dagleg mállíkananotkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Dagleg mállíkananotkun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension LangModel Bifrost ori - Action LLMUsageDaily - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1988908148 - Action 1370591120 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>View the recorded language model calls, with user, model, tokens and estimated cost.</source>
+          <target>Skoða skráð köll í mállíkön, með notanda, mállíkani, táknum og áætluðum kostnaði.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Skoða skráð köll í mállíkön, með notanda, mállíkani, táknum og áætluðum kostnaði.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension LangModel Bifrost ori - Action LLMUsageLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1988908148 - Action 1370591120 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>LLM Usage Log</source>
+          <target>Notkunarskrá mállíkana</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notkunarskrá mállíkana</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension LangModel Bifrost ori - Action LLMUsageLog - Property Caption</note>
+        </trans-unit>
         <trans-unit id="PageExtension 2188717972 - Action 4150131648 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1243421685">
           <source>Open the setup page of Bifrost Language Models, with the models, the MCP tool server and the provider API keys.</source>
           <target>Opna uppsetningarsíðu Bifröst mállíkana, með líkönunum, MCP-verkfæraþjóni og API-lyklum veitenda.</target>

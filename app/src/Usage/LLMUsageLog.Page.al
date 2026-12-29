@@ -9,7 +9,7 @@ page 10035440 "LLM Usage Log ori"
     SourceTable = "LLM Usage Log ori";
     Caption = 'LLM Usage Log', Comment = 'is-IS=Notkunarskrá mállíkana';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Extensible = false;
     Editable = false;
     InsertAllowed = false;
