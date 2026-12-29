@@ -296,6 +296,35 @@ codeunit 10035410 "LangModel Prov. Base ori"
             exit(JsonValueText(MessageToken));
     end;
 
+    /// <summary>True when a BuildPromptError response is a credit or billing failure of the provider account (#215).</summary>
+    procedure IsAccountCreditFailure(Response: JsonObject): Boolean
+    begin
+        if not Response.Contains(AccountClassKeyTok) then
+            exit(false);
+        exit(Response.GetText(AccountClassKeyTok) = AccountClassCreditTok);
+    end;
+
+    /// <summary>The text LLM.Prompt.* answers with when the account of this provider has no credit, without a model name.</summary>
+    procedure GetAccountCreditText(ProviderName: Text) MessageText: Text
+    var
+        ErrorCode: Enum "Bifrost Error Code ori";
+        NextStep: Text;
+    begin
+        BuildAccountFailure(AccountClassCreditTok, ProviderName, '', ErrorCode, MessageText, NextStep);
+    end;
+
+    /// <summary>What to do when Allow HttpClient Requests is off for this app.</summary>
+    procedure GetHttpBlockedNextStep(): Text
+    begin
+        exit(PromptBlockedNextStepTxt);
+    end;
+
+    /// <summary>What to check on the language model card when the provider refuses a request for no more specific reason.</summary>
+    procedure GetPromptSetupNextStep(): Text
+    begin
+        exit(PromptSetupNextStepTxt);
+    end;
+
     local procedure BuildAccountFailure(AccountClass: Text; ProviderName: Text; ModelName: Text; var ErrorCode: Enum "Bifrost Error Code ori"; var MessageText: Text; var NextStep: Text)
     var
         ModelText: Text;

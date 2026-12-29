@@ -97,7 +97,7 @@ addressed by a secret code per language model, and is passed as `SecretText` all
 | 1 | Extension Management | Enable **Allow HttpClient Requests** for Bifrost Language Models. Every external provider needs it; the **Bifrost Setup** page shows a notification with **Start setup wizard** when it is off for any installed Bifröst app. |
 | 2 | **Bifröst Setup** → *Apps* → **Bifröst mállíkön** | Open `LangModel Setup ori` (page 10035421), the single place this module is configured. It reports the number of language models, the default one, the MCP tool count and how many models still need an API key. |
 | 3 | `Bifrost LangModel List ori` / `Bifrost LangModel Card ori` | Create one row per language model and fill in the provider and endpoint fields. |
-| 4 | `Bifrost LangModel Card ori` actions | **Set / Clear Shared API Key** (needs `BIFROST ChatSvc ori`) and **Set / Clear Personal API Key**. Both use Foundation's masked dialog. **Test Connection** shows the provider's answer. |
+| 4 | `Bifrost LangModel Card ori` actions | **Set / Clear Shared API Key** (needs `BIFROST ChatSvc ori`) and **Set / Clear Personal API Key**. Both use Foundation's masked dialog. **Test Connection** contacts the provider and says whether it answered; for Azure OpenAI it sends one short message to the address a chat uses and says what to check when that fails. |
 | 5 | Bifröst User Setup | Assign a language model to each user in **Language Model Code**. |
 
 `Bifrost Language Model ori` (table 10035335) fields:

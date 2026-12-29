@@ -4,6 +4,14 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Fixed (2026-12-29) - Test Connection contacts Azure OpenAI (#226)
+
+- **Test Connection** for Azure OpenAI sends one short message to the address a chat uses: the deployment in **Model**, the stored **Chat Path**, or the Responses API. It passed before when only a key and a **Base URL** were filled in, also when they were wrong.
+- When the test fails, the text gives the HTTP status and says what to check: the API key (401, 403), **Base URL**, **Model** and **Chat Path** (404), the limits or the credit (429), or **Base URL**, the network and **Timeout Seconds** when the provider does not answer. The key and the provider's own text are not shown; for other statuses a redacted reason is. English and Icelandic.
+- An empty **Model** is refused before a request is sent, unless **Chat Path** already names the deployment. The texts for a missing key and a missing **Base URL** are unchanged and still send no request.
+- The test uses a few tokens at the provider. They are not shown in the usage log, as for the other providers.
+- New test codeunit **96185** `LangModel 226 Azure Test`. No new app objects, and no permission set changes.
+
 ### Fixed (2026-12-28) - Chat Path and Models Path are optional for Azure OpenAI (#225)
 
 - The **Bifrost Language Model** card no longer marks **Chat Path** and **Models Path** as mandatory for Azure OpenAI. With both empty, chat and prompts call the chat completions endpoint of the deployment in **Model**, as before. **Base URL** and **Model** stay mandatory for OpenAI, Azure OpenAI and Custom LLM.

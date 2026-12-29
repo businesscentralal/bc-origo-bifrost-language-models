@@ -97,6 +97,7 @@ Each provider answers `GetDefaultContextTokens` (32,000 Custom LLM, 128,000 Open
 
 - Issue #189: codeunit **10035449** `LangModel App Status ori`; test codeunit **96089** `LangModel 189 Status Tests`, mock codeunit **96090** and enumextension **96091** `LangModel 189 Status Mock`.
 
+- Issue #226: test codeunit **96185** `LangModel 226 Azure Test`. No new product objects.
 - Issue #225: test codeunit **96184** `LangModel 225 Marks Tests`. No new product objects.
 - Issue #222: test codeunit **96182** `LangModel 222 Guard Rights`, test permission sets **96182** `LM222 Writer ori` and **96183** `LM222 No Guard ori`. No new product objects. A codeunit with automatic subscribers on Foundation's `Message Argument ori` needs `InherentPermissions = X` and `InherentEntitlements = X`, because the events run in the session of the calling user.
 
