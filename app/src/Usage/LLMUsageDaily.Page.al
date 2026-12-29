@@ -9,7 +9,7 @@ page 10035441 "LLM Usage Daily ori"
     SourceTable = "LLM Usage Daily ori";
     Caption = 'LLM Daily Usage', Comment = 'is-IS=Dagleg mállíkananotkun';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Extensible = false;
     Editable = false;
     InsertAllowed = false;

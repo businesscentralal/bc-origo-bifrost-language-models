@@ -4,6 +4,13 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Changed (2026-12-29) - The usage pages open from the Bifröst page and are out of search (#230)
+
+- **LLM Usage Log** (10035440), **LLM Daily Usage** (10035441) and **LLM Usage Setup** (10035442) are no longer found in search. No page of this app is searchable now.
+- They open from the **Bifröst** page: **LLM Usage Setup** under **Setup**, **LLM Usage Log** and **LLM Daily Usage** under **Apps**. The links on the language model card and in the usage log are unchanged.
+- An action is shown only to users who can use its page. **Bifrost LLM usage read** gives the log and the daily usage; **Bifrost LLM usage admin** and **Bifrost Language Models** give all three. No permission set changes.
+- Page extension **10035448** `LangModel Bifrost ori` has the three new actions, in English and Icelandic. New test codeunit **96186** `LangModel 230 Usage Nav Tests`. No new app objects.
+
 ### Fixed (2026-12-29) - Test Connection contacts Azure OpenAI (#226)
 
 - **Test Connection** for Azure OpenAI sends one short message to the address a chat uses: the deployment in **Model**, the stored **Chat Path**, or the Responses API. It passed before when only a key and a **Base URL** were filled in, also when they were wrong.

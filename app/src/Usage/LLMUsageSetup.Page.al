@@ -7,7 +7,7 @@ page 10035442 "LLM Usage Setup ori"
     SourceTable = "LLM Usage Setup ori";
     Caption = 'LLM Usage Setup', Comment = 'is-IS=Uppsetning mállíkananotkunar';
     ApplicationArea = All;
-    UsageCategory = Administration;
+    UsageCategory = None;
     Extensible = false;
     InsertAllowed = false;
     DeleteAllowed = false;
