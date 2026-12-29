@@ -14,8 +14,8 @@ codeunit 10035440 "LLM Usage Recorder ori"
         TempContext: Record "LLM Usage Log ori" temporary;
         TempPending: Record "LLM Usage Log ori" temporary;
         PendingStatuses: Dictionary of [BigInteger, Integer];
-        UsageRecordLbl: Label 'Usage record for provider call (entry %1)', Comment = '%1 = Request Log entry number of the provider call, is-IS=Notkunarskrá fyrir veitukall (færsla %1)';
-        UsageRecordNoCallLbl: Label 'Usage record for provider call', Comment = 'is-IS=Notkunarskrá fyrir veitukall';
+        UsageRecordLbl: Label 'Usage record for provider call (entry %1)', Comment = '%1 = Request Log entry number of the provider call, is-IS=Notkunarskrá fyrir kall til veitanda (færsla %1)';
+        UsageRecordNoCallLbl: Label 'Usage record for provider call', Comment = 'is-IS=Notkunarskrá fyrir kall til veitanda';
         ScopeDepth: Integer;
         SequenceNo: BigInteger;
         PendingCalls: JsonArray;

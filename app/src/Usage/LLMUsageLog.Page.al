@@ -120,7 +120,7 @@ page 10035440 "LLM Usage Log ori"
                 {
                     ApplicationArea = All;
                     Caption = 'Usage Record Entry No.', Comment = 'is-IS=Færslunr. notkunarskrár';
-                    ToolTip = 'Specifies the Request Log entry of this usage record itself, not of the provider call. See Provider Call Entry No. for the call.', Comment = 'is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.';
+                    ToolTip = 'Specifies the Request Log entry of this usage record itself, not of the provider call. See Provider Call Entry No. for the call.', Comment = 'is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir kallið til veitanda. Sjá Færslunr. kalls til veitanda fyrir kallið.';
                 }
             }
         }
