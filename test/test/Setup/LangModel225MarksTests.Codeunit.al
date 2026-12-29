@@ -73,23 +73,29 @@ codeunit 96184 "LangModel 225 Marks Tests"
 
     [Test]
     [HandlerFunctions('MessageHandler')]
-    procedure TestConnection_AzureEmptyPaths_PassesWithoutRequest()
+    procedure TestConnection_AzureEmptyPaths_PassesWithOneRequest()
     var
         Model: Record "Bifrost Language Model ori";
+        Mock: Codeunit "LLM 100 HTTP Mock";
         Card: TestPage "Bifrost LangModel Card ori";
         LanguageId: Integer;
         OriginalLanguage: Integer;
     begin
-        // [SCENARIO AC1] Test Connection passes for Azure OpenAI with Base URL, Model and key. An outbound request would fail the test.
+        // [SCENARIO AC1] Test Connection passes for Azure OpenAI with Base URL, Model and key, after one request to the deployment (#226).
         CreateModel(Model, Model."Chat Provider"::"Azure OpenAI", '', '');
         OriginalLanguage := GlobalLanguage();
         foreach LanguageId in TestLanguages() do begin
             GlobalLanguage(LanguageId);
             ShownMessage := '';
+            Mock.Configure(ReplyTok);
+            BindSubscription(Mock);
             Card.OpenEdit();
             Card.GoToRecord(Model);
             Card.TestConnection.Invoke();
             Card.Close();
+            UnbindSubscription(Mock);
+            Assert.AreEqual(1, Mock.GetCallCount(), 'One request.');
+            Assert.AreEqual(DefaultChatUrlTok, Mock.GetUrl(1), 'Address of the deployment.');
             Assert.AreEqual(ByLanguage(LanguageId, 'Connection test passed.', 'Tengipróf tókst.'), ShownMessage, 'Test Connection result.');
         end;
         GlobalLanguage(OriginalLanguage);

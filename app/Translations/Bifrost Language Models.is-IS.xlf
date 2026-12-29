@@ -789,6 +789,48 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Engin grunnslóð stillt fyrir þetta mállíkan. Stilltu Azure OpenAI-endapunktsslóðina.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method DoTestConnection - NamedType NoBaseUrlErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3284292384 - Method 529142117 - NamedType 2435527213" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No model configured for this language model. Enter the name of the deployment in Model.</source>
+          <target>Ekkert líkan stillt fyrir þetta mállíkan. Sláðu inn heiti uppsetningarinnar í reitinn Líkan.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Ekkert líkan stillt fyrir þetta mállíkan. Sláðu inn heiti uppsetningarinnar í reitinn Líkan.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method DoTestConnection - NamedType NoModelErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3284292384 - Method 2001434263 - NamedType 2444345320" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The provider answered with HTTP status %1. %2</source>
+          <target>Veitandinn svaraði með HTTP-stöðu %1. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = HTTP status code, %2 = what to check, is-IS=Veitandinn svaraði með HTTP-stöðu %1. %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method GetTestFailureText - NamedType StatusTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3284292384 - Method 2001434263 - NamedType 1479621340" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The provider answered with HTTP status %1. Provider reason: %2. %3</source>
+          <target>Veitandinn svaraði með HTTP-stöðu %1. Ástæða veitanda: %2. %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 = HTTP status code, %2 = redacted provider reason, %3 = what to check, is-IS=Veitandinn svaraði með HTTP-stöðu %1. Ástæða veitanda: %2. %3</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method GetTestFailureText - NamedType StatusReasonTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3284292384 - Method 2001434263 - NamedType 3340778376" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the API key and that it belongs to the Azure OpenAI resource in Base URL.</source>
+          <target>Athugaðu API-lykilinn og hvort hann tilheyri Azure OpenAI-tilfanginu í reitnum Grunnslóð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu API-lykilinn og hvort hann tilheyri Azure OpenAI-tilfanginu í reitnum Grunnslóð.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method GetTestFailureText - NamedType AccessTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3284292384 - Method 2001434263 - NamedType 3886226461" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check Base URL, the name of the deployment in Model, and Chat Path.</source>
+          <target>Athugaðu reitinn Grunnslóð, heiti uppsetningarinnar í reitnum Líkan og reitinn Spjallslóð.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Athugaðu reitinn Grunnslóð, heiti uppsetningarinnar í reitnum Líkan og reitinn Spjallslóð.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method GetTestFailureText - NamedType NotFoundTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3284292384 - Method 2001434263 - NamedType 3913979049" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The rate limit or quota is reached. Wait and try again, or check the limits of the deployment.</source>
+          <target>Hraðatakmörkun eða kvóta er náð. Bíddu og reyndu aftur, eða athugaðu takmarkanir uppsetningarinnar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Hraðatakmörkun eða kvóta er náð. Bíddu og reyndu aftur, eða athugaðu takmarkanir uppsetningarinnar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method GetTestFailureText - NamedType RateLimitTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3284292384 - Method 2001434263 - NamedType 449505999" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The provider did not answer. Check Base URL, the network and Timeout Seconds.</source>
+          <target>Veitandinn svaraði ekki. Athugaðu reitinn Grunnslóð, netið og reitinn Tímamörk (sekúndur).</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Veitandinn svaraði ekki. Athugaðu reitinn Grunnslóð, netið og reitinn Tímamörk (sekúndur).</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Azure OAI LangModel Prov. ori - Method GetTestFailureText - NamedType NoAnswerTxt</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4240728454 - NamedType 3178682067" size-unit="char" translate="yes" xml:space="preserve">
           <source>Chat via Bifrost is disabled. Assign a Language Model with a provider in your Bifrost User Setup or on your Bifrost Group to enable chat.</source>
           <target>Spjall með Bifröst er óvirkt. Úthlutaðu mállíkani með veitanda í Uppsetningu notanda Bifröst eða á Bifröst hópnum þínum til að virkja spjall.</target>

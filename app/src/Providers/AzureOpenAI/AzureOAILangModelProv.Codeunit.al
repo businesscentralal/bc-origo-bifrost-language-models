@@ -134,18 +134,14 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
     [NonDebuggable]
     local procedure DoCompletePrompt(var Argument: Record "Bifrost Chat Argument ori" temporary): Text
     var
-        LangModelChatProxy: Codeunit "LangModel Chat Proxy ori";
         ApiClient: Codeunit "LangModel API Client ori";
         FileHandling: Codeunit "LangModel File Handling ori";
-        RequestBody: JsonObject;
         PayloadObject: JsonObject;
         Messages: JsonArray;
-        Input: JsonArray;
         SystemMsg: JsonObject;
         Response: JsonObject;
         ResponseObj: JsonObject;
         SystemPrompt: Text;
-        ChatUrl: Text;
         ResultText: Text;
     begin
         if not PayloadObject.ReadFrom(Argument.GetPayload()) then
@@ -162,6 +158,30 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
         end;
         AppendPayloadMessages(PayloadObject, Messages);
 
+        Response := PostPrompt(Argument, PayloadObject, Messages);
+        if Response.Contains('error') then begin
+            Response.WriteTo(ResultText);
+            exit(ResultText);
+        end;
+
+        ResponseObj.Add('reply', ApiClient.ExtractText(Response));
+        ResponseObj.WriteTo(ResultText);
+        exit(ResultText);
+    end;
+
+    /// <summary>
+    /// Sends one prompt to the address a chat uses: the Responses API when the stored path or Base URL ends in /responses,
+    /// otherwise chat completions. Shared by CompletePrompt and TestConnection, so the test calls what a prompt calls.
+    /// </summary>
+    [NonDebuggable]
+    local procedure PostPrompt(var Argument: Record "Bifrost Chat Argument ori" temporary; PayloadObject: JsonObject; Messages: JsonArray): JsonObject
+    var
+        LangModelChatProxy: Codeunit "LangModel Chat Proxy ori";
+        ApiClient: Codeunit "LangModel API Client ori";
+        RequestBody: JsonObject;
+        Input: JsonArray;
+        ChatUrl: Text;
+    begin
         RequestBody.Add('model', ProviderBase.GetModel(Argument, ''));
         SetAzureChatPath(Argument);
         if LangModelChatProxy.UsesResponsesApi(Argument) then begin
@@ -175,16 +195,8 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
             RequestBody.Add('messages', Messages);
             ChatUrl := ProviderBase.JoinEndpointUrl(ProviderBase.GetBaseUrl(Argument, ''), Argument."Chat Path");
         end;
-        Response := ApiClient.SendPromptToEndpoint(ChatUrl, AuthHeaderNameTok, Argument.GetApiKey(),
-            ProviderBase.GetTimeoutMs(Argument, 120000), RequestBody);
-        if Response.Contains('error') then begin
-            Response.WriteTo(ResultText);
-            exit(ResultText);
-        end;
-
-        ResponseObj.Add('reply', ApiClient.ExtractText(Response));
-        ResponseObj.WriteTo(ResultText);
-        exit(ResultText);
+        exit(ApiClient.SendPromptToEndpoint(ChatUrl, AuthHeaderNameTok, Argument.GetApiKey(),
+            ProviderBase.GetTimeoutMs(Argument, 120000), RequestBody));
     end;
 
     local procedure AppendPayloadMessages(PayloadObject: JsonObject; var Messages: JsonArray)
@@ -218,10 +230,21 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
         exit(LangModelChatProxy.ContinueWithToolResults(Argument, Argument.GetConversationState(), Argument.GetToolResults(), AuthHeaderNameTok));
     end;
 
+    /// <summary>
+    /// Sends the smallest prompt to the address a chat uses (#226): one fixed user message, once. Passed means a 2xx answer with a
+    /// JSON object and no error; the reply is not read. It is deliberately outside the usage scope in Execute, so no usage row is saved.
+    /// </summary>
+    [NonDebuggable]
     local procedure DoTestConnection(var Argument: Record "Bifrost Chat Argument ori" temporary): Boolean
     var
         NoKeyErr: Label 'No API key configured. Enter a personal or shared API key.', Comment = 'is-IS=Enginn API-lykill stilltur. Sláðu inn persónulegan eða sameiginlegan API-lykil.';
         NoBaseUrlErr: Label 'No Base URL configured for this language model. Set the Azure OpenAI endpoint URL.', Comment = 'is-IS=Engin grunnslóð stillt fyrir þetta mállíkan. Stilltu Azure OpenAI-endapunktsslóðina.';
+        NoModelErr: Label 'No model configured for this language model. Enter the name of the deployment in Model.', Comment = 'is-IS=Ekkert líkan stillt fyrir þetta mállíkan. Sláðu inn heiti uppsetningarinnar í reitinn Líkan.';
+        TestMessageTok: Label 'Hello', Locked = true;
+        PayloadObject: JsonObject;
+        UserMessage: JsonObject;
+        Response: JsonObject;
+        Messages: JsonArray;
     begin
         if not Argument.HasApiKey() then begin
             Argument.SetErrorMessage(NoKeyErr);
@@ -231,7 +254,63 @@ codeunit 10035414 "Azure OAI LangModel Prov. ori" implements "Bifrost LangModel 
             Argument.SetErrorMessage(NoBaseUrlErr);
             exit(false);
         end;
-        exit(true);
+        if (ProviderBase.GetModel(Argument, '') = '') and RequestNeedsModel(Argument) then begin
+            Argument.SetErrorMessage(NoModelErr);
+            exit(false);
+        end;
+
+        UserMessage.Add('role', 'user');
+        UserMessage.Add('content', TestMessageTok);
+        Messages.Add(UserMessage);
+        Response := PostPrompt(Argument, PayloadObject, Messages);
+        if not Response.Contains('error') then
+            exit(true);
+        Argument.SetErrorMessage(GetTestFailureText(Response));
+        exit(false);
+    end;
+
+    /// <summary>A full chat completions path without %1 already names the deployment; every other address needs Model.</summary>
+    local procedure RequestNeedsModel(var Argument: Record "Bifrost Chat Argument ori" temporary): Boolean
+    var
+        LangModelChatProxy: Codeunit "LangModel Chat Proxy ori";
+    begin
+        if (Argument."Chat Path" = '') or Argument."Chat Path".Contains('%1') then
+            exit(true);
+        exit(LangModelChatProxy.UsesResponsesApi(Argument));
+    end;
+
+    /// <summary>
+    /// Says what to check after a failed test. Response is the classified and redacted answer of SendPromptToEndpoint, so it holds
+    /// no key and no provider text for credit, rate limit and access failures (#215).
+    /// </summary>
+    local procedure GetTestFailureText(Response: JsonObject): Text
+    var
+        StatusTxt: Label 'The provider answered with HTTP status %1. %2', Comment = '%1 = HTTP status code, %2 = what to check, is-IS=Veitandinn svaraði með HTTP-stöðu %1. %2';
+        StatusReasonTxt: Label 'The provider answered with HTTP status %1. Provider reason: %2. %3', Comment = '%1 = HTTP status code, %2 = redacted provider reason, %3 = what to check, is-IS=Veitandinn svaraði með HTTP-stöðu %1. Ástæða veitanda: %2. %3';
+        AccessTxt: Label 'Check the API key and that it belongs to the Azure OpenAI resource in Base URL.', Comment = 'is-IS=Athugaðu API-lykilinn og hvort hann tilheyri Azure OpenAI-tilfanginu í reitnum Grunnslóð.';
+        NotFoundTxt: Label 'Check Base URL, the name of the deployment in Model, and Chat Path.', Comment = 'is-IS=Athugaðu reitinn Grunnslóð, heiti uppsetningarinnar í reitnum Líkan og reitinn Spjallslóð.';
+        RateLimitTxt: Label 'The rate limit or quota is reached. Wait and try again, or check the limits of the deployment.', Comment = 'is-IS=Hraðatakmörkun eða kvóta er náð. Bíddu og reyndu aftur, eða athugaðu takmarkanir uppsetningarinnar.';
+        NoAnswerTxt: Label 'The provider did not answer. Check Base URL, the network and Timeout Seconds.', Comment = 'is-IS=Veitandinn svaraði ekki. Athugaðu reitinn Grunnslóð, netið og reitinn Tímamörk (sekúndur).';
+        HttpStatus: Integer;
+    begin
+        if Response.GetBoolean('httpBlocked') then
+            exit(ProviderBase.GetHttpBlockedNextStep());
+        HttpStatus := Response.GetInteger('providerStatus');
+        if HttpStatus = 0 then
+            exit(NoAnswerTxt);
+        if ProviderBase.IsAccountCreditFailure(Response) then
+            exit(StrSubstNo(StatusTxt, HttpStatus, ProviderBase.GetAccountCreditText(ProviderNameTok)));
+        case HttpStatus of
+            401, 403:
+                exit(StrSubstNo(StatusTxt, HttpStatus, AccessTxt));
+            404:
+                exit(StrSubstNo(StatusTxt, HttpStatus, NotFoundTxt));
+            429:
+                exit(StrSubstNo(StatusTxt, HttpStatus, RateLimitTxt));
+        end;
+        if Response.Contains('providerReason') then
+            exit(StrSubstNo(StatusReasonTxt, HttpStatus, Response.GetText('providerReason'), ProviderBase.GetPromptSetupNextStep()));
+        exit(StrSubstNo(StatusTxt, HttpStatus, ProviderBase.GetPromptSetupNextStep()));
     end;
 
     local procedure DoGetTokenUsage(var Argument: Record "Bifrost Chat Argument ori" temporary)
