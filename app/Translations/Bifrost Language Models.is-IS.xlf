@@ -509,14 +509,14 @@
         </trans-unit>
         <trans-unit id="Table 503294060 - Field 4161755016 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Request Log entry of the provider call that this usage record describes.</source>
-          <target>Tilgreinir færslu beiðniskrár fyrir veitukallið sem þessi notkunarskrá lýsir.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir veitukallið sem þessi notkunarskrá lýsir.</note>
+          <target>Tilgreinir færslu beiðniskrár fyrir kallið til veitanda sem þessi notkunarskrá lýsir.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir kallið til veitanda sem þessi notkunarskrá lýsir.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Call Request Log Entry No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 503294060 - Field 4161755016 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Provider Call Entry No.</source>
-          <target>Færslunr. veitukalls</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Færslunr. veitukalls</note>
+          <target>Færslunr. kalls til veitanda</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Færslunr. kalls til veitanda</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Call Request Log Entry No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 503294060 - Field 18345306 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -563,8 +563,8 @@
         </trans-unit>
         <trans-unit id="Table 503294060 - Field 1339798720 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the provider error type and message of a failed call. Provider error text only; never prompt or response content.</source>
-          <target>Tilgreinir villutegund og skilaboð veitu fyrir misheppnað kall. Aðeins villutexti veitu; aldrei efni kvaðningar eða svars.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir villutegund og skilaboð veitu fyrir misheppnað kall. Aðeins villutexti veitu; aldrei efni kvaðningar eða svars.</note>
+          <target>Tilgreinir villutegund og skilaboð veitanda fyrir misheppnað kall. Aðeins villutexti veitanda; aldrei efni kvaðningar eða svars.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir villutegund og skilaboð veitanda fyrir misheppnað kall. Aðeins villutexti veitanda; aldrei efni kvaðningar eða svars.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Log ori - Field Error Reason - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 503294060 - Field 1339798720 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -689,8 +689,8 @@
         </trans-unit>
         <trans-unit id="Table 3643768765 - Field 855962788 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether every language model call writes a usage row, a metadata-only Request Log row and telemetry. Off by default; the provider-call Request Log rows are written either way.</source>
-          <target>Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur veitukalla eru skráðar hvort sem er.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur veitukalla eru skráðar hvort sem er.</note>
+          <target>Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur kalla til veitanda eru skráðar hvort sem er.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur kalla til veitanda eru skráðar hvort sem er.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Usage Setup ori - Field Record Usage - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3643768765 - Field 855962788 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -2243,14 +2243,14 @@
         </trans-unit>
         <trans-unit id="Codeunit 1708101346 - NamedType 648811894" size-unit="char" translate="yes" xml:space="preserve">
           <source>Usage record for provider call (entry %1)</source>
-          <target>Notkunarskrá fyrir veitukall (færsla %1)</target>
-          <note from="Developer" annotates="general" priority="2">%1 = Request Log entry number of the provider call, is-IS=Notkunarskrá fyrir veitukall (færsla %1)</note>
+          <target>Notkunarskrá fyrir kall til veitanda (færsla %1)</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Request Log entry number of the provider call, is-IS=Notkunarskrá fyrir kall til veitanda (færsla %1)</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Usage Recorder ori - NamedType UsageRecordLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1708101346 - NamedType 1887629243" size-unit="char" translate="yes" xml:space="preserve">
           <source>Usage record for provider call</source>
-          <target>Notkunarskrá fyrir veitukall</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Notkunarskrá fyrir veitukall</note>
+          <target>Notkunarskrá fyrir kall til veitanda</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notkunarskrá fyrir kall til veitanda</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Usage Recorder ori - NamedType UsageRecordNoCallLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1571639434 - NamedType 1415688405" size-unit="char" translate="yes" xml:space="preserve">
@@ -3755,8 +3755,8 @@
         </trans-unit>
         <trans-unit id="Page 503294060 - Control 2274578874 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Request Log entry of this usage record itself, not of the provider call. See Provider Call Entry No. for the call.</source>
-          <target>Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir veitukallið. Sjá Færslunr. veitukalls fyrir kallið.</note>
+          <target>Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir kallið til veitanda. Sjá Færslunr. kalls til veitanda fyrir kallið.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir færslu beiðniskrár fyrir þessa notkunarskrá sjálfa, ekki fyrir kallið til veitanda. Sjá Færslunr. kalls til veitanda fyrir kallið.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LLM Usage Log ori - Control Request Log Entry No. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 503294060 - Control 2274578874 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">

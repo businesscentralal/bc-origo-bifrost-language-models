@@ -79,8 +79,8 @@ Athugið: Í `app.json` Foundation vísa persónuverndarstefna og notkunarskilm�
 
 Takið þær í prófunarumhverfi með sýnigögnum: fyrirtækið birtist sem CRONUS, notendur sem Example User, engin auðkenni leigjanda og engin raunveruleg persónu- eða fyrirtækjagögn.
 
-1. **Listi yfir mállíkön** - listinn yfir Bifröst mállíkön með nokkrum veitum.
-2. **Spjald mállíkans** - veita, endapunktur, líkan, mörk og hæfniefni, ásamt aðgerðum fyrir sameiginlegan og persónulegan API-lykil.
+1. **Listi yfir mállíkön** - listinn yfir Bifröst mállíkön með nokkrum veitendum.
+2. **Spjald mállíkans** - veitandi, endapunktur, líkan, mörk og hæfniefni, ásamt aðgerðum fyrir sameiginlegan og persónulegan API-lykil.
 3. **Uppsetningarsíða** - uppsetningarsíða Bifröst mállíkana sem sýnir fjölda líkana, sjálfgefið líkan og hve mörg vantar enn API-lykil.
 4. **Spjall á viðskiptamannaspjaldi** - Upplýsingaglugginn Bifröst spjall svarar spurningu um viðskiptamanninn sem er opinn.
 5. **Spjall á lista yfir sölupantanir** - glugginn á listasíðu.

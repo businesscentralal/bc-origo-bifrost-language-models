@@ -31,7 +31,7 @@ table 10035442 "LLM Usage Setup ori"
         {
             Caption = 'Record LLM Usage', Comment = 'is-IS=Skrá notkun mállíkana';
             InitValue = false;
-            ToolTip = 'Specifies whether every language model call writes a usage row, a metadata-only Request Log row and telemetry. Off by default; the provider-call Request Log rows are written either way.', Comment = 'is-IS=Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur veitukalla eru skráðar hvort sem er.';
+            ToolTip = 'Specifies whether every language model call writes a usage row, a metadata-only Request Log row and telemetry. Off by default; the provider-call Request Log rows are written either way.', Comment = 'is-IS=Tilgreinir hvort hvert mállíkanskall skrái notkunarfærslu, beiðniskrárfærslu án innihalds og fjarmælingu. Sjálfgefið er slökkt; beiðniskrárfærslur kalla til veitanda eru skráðar hvort sem er.';
         }
     }
     keys { key(PK; "Primary Key") { Clustered = true; } }

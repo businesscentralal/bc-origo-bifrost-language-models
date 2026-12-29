@@ -10,7 +10,7 @@ enumextension 96020 "Mock Chat Provider Type" extends "Chat Provider Type ori"
 {
     value(96020; MockOtherProvider)
     {
-        Caption = 'Mock other provider', Comment = 'is-IS=Önnur prófunarveita';
+        Caption = 'Mock other provider', Comment = 'is-IS=Annar prófunarveitandi';
         Implementation = "Chat Provider ori" = "Mock Chat Provider";
     }
 }

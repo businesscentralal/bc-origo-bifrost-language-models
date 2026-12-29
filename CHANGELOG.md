@@ -4,6 +4,11 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Fixed (2026-12-29) - One Icelandic word for an AI provider (#229)
+
+- The Icelandic texts say "veitandi" for a provider everywhere. Corrected: the tooltips of **Error Reason**, **Provider Call Entry No.** and **Usage Record Entry No.** on `LLM Usage Log ori`, the caption of **Provider Call Entry No.** (now "Færslunr. kalls til veitanda"), the usage tooltip on the setup table, and the two Request Log descriptions of a usage record. Request Log rows that are already written keep the old text. The Icelandic AppSource listing and one test app caption are corrected too.
+- Text only. The English texts are unchanged, and there are no new objects. The expected caption in codeunit **96177** `LLM 197 Anthropic Opus Tests` follows the new text.
+
 ### Fixed (2026-12-29) - Test Connection contacts Azure OpenAI (#226)
 
 - **Test Connection** for Azure OpenAI sends one short message to the address a chat uses: the deployment in **Model**, the stored **Chat Path**, or the Responses API. It passed before when only a key and a **Base URL** were filled in, also when they were wrong.
