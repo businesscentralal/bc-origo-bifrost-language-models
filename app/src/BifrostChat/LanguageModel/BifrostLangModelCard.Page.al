@@ -92,21 +92,19 @@ page 10035343 "Bifrost LangModel Card ori"
                 field("Chat Path"; Rec."Chat Path")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Chat endpoint path. Empty means /v1/chat/completions. For Foundry models on the Responses API, enter a path ending in /responses, with its api-version query.', Comment = 'is-IS=Slóð spjallendapunkts. Autt þýðir /v1/chat/completions. Fyrir Foundry-líkön á Responses API: slóð sem endar á /responses ásamt api-version fyrirspurn.';
+                    ToolTip = 'Specifies the path of the chat endpoint. Leave it empty to use the standard endpoint of the provider; for Azure OpenAI, that is the chat completions endpoint of the deployment in Model. For a model on the Responses API, enter a path that ends in /responses, with its api-version query if it needs one.', Comment = 'is-IS=Tilgreinir slóð spjallendapunktsins. Skildu reitinn eftir auðan til að nota staðlaðan endapunkt veitandans; fyrir Azure OpenAI er það chat completions-endapunktur uppsetningarinnar í reitnum Líkan. Fyrir líkan á Responses API skaltu slá inn slóð sem endar á /responses, ásamt api-version fyrirspurn ef líkanið þarf hana.';
                     Enabled = ChatPathVisible;
-                    ShowMandatory = ChatPathVisible;
                 }
                 field("Models Path"; Rec."Models Path")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the models endpoint path. Leave empty for /v1/models.', Comment = 'is-IS=Tilgreinir líkanaslóð. Skildu eftir autt fyrir /v1/models.';
+                    ToolTip = 'Specifies the path that lists the models. It is only used for the lookup in Model. When it is empty for Azure OpenAI, the lookup has no list and you type the deployment name.', Comment = 'is-IS=Tilgreinir slóðina sem telur upp líkönin. Hún er aðeins notuð fyrir uppflettinguna í reitnum Líkan. Þegar hún er auð fyrir Azure OpenAI hefur uppflettingin engan lista og þú slærð inn heiti uppsetningarinnar.';
                     Enabled = ModelsPathVisible;
-                    ShowMandatory = ModelsPathVisible;
                 }
                 field(Model; Rec.Model)
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the AI model to use. Leave empty for the provider default.', Comment = 'is-IS=Tilgreinir gervigreindarlíkanið sem á að nota. Skildu eftir autt fyrir sjálfgefið líkan veitanda.';
+                    ToolTip = 'Specifies the model to use. For Azure OpenAI, enter the name of the deployment. Leave it empty only if the provider has a default model: Anthropic, xAI or Google Gemini.', Comment = 'is-IS=Tilgreinir líkanið sem á að nota. Fyrir Azure OpenAI skaltu slá inn heiti uppsetningarinnar. Skildu reitinn aðeins eftir auðan ef veitandinn er með sjálfgefið líkan: Anthropic, xAI eða Google Gemini.';
                     Enabled = HasExternalEndpoint;
                     ShowMandatory = ModelRequired;
 
@@ -117,10 +115,15 @@ page 10035343 "Bifrost LangModel Card ori"
                         TestCtx: Codeunit "Bifrost LangModel Test Ctx ori";
                         Provider: Interface "Bifrost LangModel Provider ori";
                         NoLookupMsg: Label 'This provider does not support model lookup. Type the model name manually.', Comment = 'is-IS=Þessi veitandi styður ekki uppflettingu á líkönum. Sláðu inn heiti líkansins handvirkt.';
+                        NoModelsPathMsg: Label 'No list of models is available because Models Path is empty. Type the name of the deployment in Model.', Comment = 'is-IS=Enginn listi yfir líkön er tiltækur því að reiturinn Líkanaslóð er auður. Sláðu inn heiti uppsetningarinnar í reitinn Líkan.';
                     begin
                         Provider := Rec."Chat Provider";
                         if not GetProviderBool(Provider, TempArgument, TempArgument."Procedure Type"::SupportsModelSelection) then begin
                             Message(NoLookupMsg);
+                            exit(false);
+                        end;
+                        if (Rec."Chat Provider" = Rec."Chat Provider"::"Azure OpenAI") and (Rec."Models Path" = '') then begin
+                            Message(NoModelsPathMsg);
                             exit(false);
                         end;
                         TestCtx.SetLanguageModel(Rec.Code);

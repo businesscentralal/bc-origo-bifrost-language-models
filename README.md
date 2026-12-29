@@ -110,7 +110,9 @@ addressed by a secret code per language model, and is passed as `SecretText` all
 | `Default` | Used by `LLM.Prompt.Complete` when neither a role code nor a user language model is given. Not used by Bifrost Chat. |
 | `Chat Provider` | Selects the `Bifrost LangModel Provider ori` implementation. |
 | `Base URL`, `Chat Path`, `Models Path` | Endpoint of the external provider. Generic `Data.Records.Set` cannot write them (the API key is sent there); only the card and the setup page can. |
-| `Model` | The provider's model identifier. |
+| `Chat Path` | Optional, open for Azure OpenAI only. Empty calls `<Base URL>/openai/deployments/<Model>/chat/completions` with the built-in `api-version`. A path that ends in `/responses` uses the Responses API. |
+| `Models Path` | Optional, open for Azure OpenAI only. Only used for the lookup in `Model`. When it is empty, the lookup says that no list is available and the deployment name is typed in. |
+| `Model` | The provider's model identifier; for Azure OpenAI, the name of the deployment. Mandatory for OpenAI, Azure OpenAI and Custom LLM, like `Base URL`. Anthropic, xAI and Google Gemini have defaults. |
 | `Timeout Seconds`, `Max Tokens` | Request limits. |
 | `Context Tokens` | The model's context size in tokens; sets the history budget of a chat request. 0 uses the provider default. |
 
