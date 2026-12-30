@@ -529,8 +529,11 @@ codeunit 96187 "LLM 218 Budget Tests"
     var
         TempArgument: Record "Bifrost Chat Argument ori" temporary;
         LowerPermissions: Codeunit "Library - Lower Permissions";
+        MainRecord: RecordRef;
         EventType: Enum "Bifrost Event Type ori";
         Setup: Interface "Bifrost Event Setup ori";
+        BudgetEvent: Interface "Bifrost Event ori";
+        Values: JsonObject;
         Settings: JsonObject;
     begin
         Initialize();
@@ -546,6 +549,8 @@ codeunit 96187 "LLM 218 Budget Tests"
         // The caller has no read right on the usage log or the language models.
         SaveArgument(TempArgument, 20);
         UnbindSubscription(Listener);
+        BudgetEvent := EventType::"Budget Reached";
+        Assert.IsFalse(BudgetEvent.GetSample('', MainRecord, Values), 'No sample without read right on the usage log.');
         Setup.GetSettings(LineTok, Settings);
         Settings.Replace('limit', 99);
         AssertNoWriteRight();
