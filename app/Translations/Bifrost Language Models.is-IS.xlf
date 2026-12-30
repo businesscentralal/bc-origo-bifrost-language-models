@@ -383,8 +383,8 @@
         </trans-unit>
         <trans-unit id="Table 318246406 - Method 2290471785 - NamedType 3701867872" size-unit="char" translate="yes" xml:space="preserve">
           <source>A token limit must be a whole number.</source>
-          <target>Tókamörk verða að vera heil tala.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tókamörk verða að vera heil tala.</note>
+          <target>Táknamörk verða að vera heil tala.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Táknamörk verða að vera heil tala.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Method CheckWholeTokens - NamedType WholeErr</note>
         </trans-unit>
         <trans-unit id="Table 318246406 - Field 3414388415 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
@@ -407,8 +407,8 @@
         </trans-unit>
         <trans-unit id="Table 318246406 - Field 3748749607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether the limit counts estimated cost or tokens (input and output).</source>
-          <target>Tilgreinir hvort mörkin telja áætlaðan kostnað eða tóka (inntak og úttak).</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvort mörkin telja áætlaðan kostnað eða tóka (inntak og úttak).</note>
+          <target>Tilgreinir hvort mörkin telja áætlaðan kostnað eða tákn (inntak og úttak).</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvort mörkin telja áætlaðan kostnað eða tákn (inntak og úttak).</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit Type - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 318246406 - Field 3748749607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
@@ -1739,8 +1739,8 @@
         </trans-unit>
         <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 3142077022" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tokens of a language model reach %1 in a month.</source>
-          <target>Tókar mállíkans ná %1 í mánuði.</target>
-          <note from="Developer" annotates="general" priority="2">%1 = limit, is-IS=Tókar mállíkans ná %1 í mánuði.</note>
+          <target>Tákn mállíkans ná %1 í mánuði.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = limit, is-IS=Tákn mállíkans ná %1 í mánuði.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetSummary - NamedType TokensLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 3195668887" size-unit="char" translate="yes" xml:space="preserve">
@@ -1781,14 +1781,14 @@
         </trans-unit>
         <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 2792782261" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tokens of the month before this usage</source>
-          <target>Tókar mánaðarins á undan þessari notkun</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tókar mánaðarins á undan þessari notkun</note>
+          <target>Tákn mánaðarins fyrir þessa notkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tákn mánaðarins fyrir þessa notkun</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType TokensBeforeLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 3142077022" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tokens of the month after this usage</source>
-          <target>Tókar mánaðarins eftir þessa notkun</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tókar mánaðarins eftir þessa notkun</note>
+          <target>Tákn mánaðarins eftir þessa notkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tákn mánaðarins eftir þessa notkun</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType TokensLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1715348144 - Method 1139284801 - NamedType 1668614503" size-unit="char" translate="yes" xml:space="preserve">
@@ -4655,8 +4655,8 @@
         </trans-unit>
         <trans-unit id="Enum 1872123579 - EnumValue 2995793124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tokens</source>
-          <target>Tókar</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Tókar</note>
+          <target>Tákn</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tákn</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum LLM Budget Limit Type ori - EnumValue Tokens - Property Caption</note>
         </trans-unit>
         <trans-unit id="EnumExtension 3502416962 - EnumValue 4229105511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058546390">

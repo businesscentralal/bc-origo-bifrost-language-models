@@ -199,6 +199,49 @@ codeunit 96187 "LLM 218 Budget Tests"
     end;
 
     [Test]
+    procedure AC02_OneSaveMixedCurrencies_TokenLimitOnce()
+    var
+        TempSaved: Record "LLM Usage Log ori" temporary;
+        Monitor: Codeunit "LLM Budget Monitor ori";
+    begin
+        Initialize();
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::Tokens, 100);
+        AddSetting(Line2Tok, "LLM Budget Limit Type ori"::Cost, 100);
+        Listener.AddLine(LineTok, ModelTok);
+        Listener.AddLine(Line2Tok, ModelTok);
+        SeedSaved(TempSaved, 60, 'USD');
+        SeedSaved(TempSaved, 60, 'ISK');
+        SeedSaved(TempSaved, 60, 'USD');
+        BindSubscription(Listener);
+        Monitor.ReportSaved(TempSaved);
+        UnbindSubscription(Listener);
+        Assert.AreEqual(1, Listener.LineMatches(LineTok), 'The token limit is passed once.');
+        Assert.AreEqual(1, Listener.LineMatches(Line2Tok), 'The USD cost limit is passed once.');
+    end;
+
+    [Test]
+    procedure AC02_InterleavedSaves_TokenLimitOnce()
+    var
+        TempFirst: Record "LLM Usage Log ori" temporary;
+        TempSecond: Record "LLM Usage Log ori" temporary;
+        Monitor: Codeunit "LLM Budget Monitor ori";
+    begin
+        Initialize();
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::Tokens, 100);
+        Listener.AddLine(LineTok, ModelTok);
+        // Two sessions whose rows alternate.
+        SeedSaved(TempFirst, 30, 'ISK');
+        SeedSaved(TempSecond, 30, 'ISK');
+        SeedSaved(TempFirst, 30, 'ISK');
+        SeedSaved(TempSecond, 30, 'ISK');
+        BindSubscription(Listener);
+        Monitor.ReportSaved(TempFirst);
+        Monitor.ReportSaved(TempSecond);
+        UnbindSubscription(Listener);
+        Assert.AreEqual(1, Listener.LineMatches(LineTok), 'Only the save with the passing row matches.');
+    end;
+
+    [Test]
     procedure AC04_Compression_NoEvent_TotalUnchanged()
     var
         UsageLog: Record "LLM Usage Log ori";
@@ -713,6 +756,17 @@ codeunit 96187 "LLM 218 Budget Tests"
         UsageLog.Cost := Cost;
         UsageLog."Currency Code" := CurrencyCode;
         UsageLog.Insert(true);
+    end;
+
+    local procedure SeedSaved(var TempSaved: Record "LLM Usage Log ori" temporary; Tokens: Integer; CurrencyCode: Code[10])
+    var
+        UsageLog: Record "LLM Usage Log ori";
+    begin
+        SeedEntry(ModelTok, Today(), Tokens, Tokens, CurrencyCode);
+        UsageLog.SetRange("Language Model Code", ModelTok);
+        UsageLog.FindLast();
+        TempSaved := UsageLog;
+        TempSaved.Insert();
     end;
 
     local procedure Entries(ModelCode: Code[20]): Integer

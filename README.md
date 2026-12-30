@@ -287,7 +287,8 @@ The app reports **Budget Reached** when saved usage passes a monthly limit of a 
 - **Limit** (setup page `LLM Budget Setup ori`, or `limitType` = `Cost` or `Tokens` and `limit` through the setup interface): a line matches when the total before is below the limit and the total after is at or above it. Each model is counted by itself.
 - **A notice only:** no call is stopped, delayed or changed. Cost is an estimate from the prices on the Language Model card; without prices a cost limit never fires. **Record LLM Usage** must be on.
 - **Transaction:** the event is raised in the same transaction as the usage row. A listener must contain its own failures; an unhandled listener error reaches the caller and rolls the usage row back.
-- **No lock:** the month's total after a save is every entry up to the last saved entry number, uncommitted ones included, so two saves at once see each other in one order. A save that is later rolled back can have been counted by another.
+- **Parts of a save:** each saved row covers the month's total from the entries below it up to itself. Rows of one currency that follow each other are one occurrence; a save with several currencies, or with rows between another save's rows, gives one occurrence per such part. A limit is therefore passed by one occurrence only.
+- **No lock:** the month's total up to a row is every entry up to its entry number, uncommitted ones included, so two saves at once see each other in one order. A save that is later rolled back can have been counted by another.
 - A retention policy that deletes usage of the current month lowers the total, so a limit can be passed again.
 
 ---

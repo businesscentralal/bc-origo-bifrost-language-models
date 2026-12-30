@@ -33,8 +33,8 @@ codeunit 10035456 "LLM Budget Reached Event ori" implements "Bifrost Event ori",
         AmountBeforeLbl: Label 'Estimated cost of the month before this usage', Comment = 'is-IS=Áætlaður kostnaður mánaðarins á undan þessari notkun';
         AmountLbl: Label 'Estimated cost of the month after this usage', Comment = 'is-IS=Áætlaður kostnaður mánaðarins eftir þessa notkun';
         CurrencyLbl: Label 'Usage currency of the cost', Comment = 'is-IS=Notkunargjaldmiðill kostnaðarins';
-        TokensBeforeLbl: Label 'Tokens of the month before this usage', Comment = 'is-IS=Tókar mánaðarins á undan þessari notkun';
-        TokensLbl: Label 'Tokens of the month after this usage', Comment = 'is-IS=Tókar mánaðarins eftir þessa notkun';
+        TokensBeforeLbl: Label 'Tokens of the month before this usage', Comment = 'is-IS=Tákn mánaðarins fyrir þessa notkun';
+        TokensLbl: Label 'Tokens of the month after this usage', Comment = 'is-IS=Tákn mánaðarins eftir þessa notkun';
     begin
         AddDefinition(Definitions, 'model', 'text', ModelLbl);
         AddDefinition(Definitions, 'period', 'text', PeriodLbl);
@@ -113,7 +113,7 @@ codeunit 10035456 "LLM Budget Reached Event ori" implements "Bifrost Event ori",
         Summary: Text;
         MissingLbl: Label 'The limit is missing.', Comment = 'is-IS=Mörkin vantar.';
         CostLbl: Label 'Estimated cost of a language model reaches %1 in a month.', Comment = '%1 = limit, is-IS=Áætlaður kostnaður mállíkans nær %1 í mánuði.';
-        TokensLbl: Label 'Tokens of a language model reach %1 in a month.', Comment = '%1 = limit, is-IS=Tókar mállíkans ná %1 í mánuði.';
+        TokensLbl: Label 'Tokens of a language model reach %1 in a month.', Comment = '%1 = limit, is-IS=Tákn mállíkans ná %1 í mánuði.';
         OffLbl: Label 'Usage recording is off: not reported.', Comment = 'is-IS=Slökkt á notkunarskráningu: ekki tilkynnt.';
         SummaryLbl: Label '%1 %2', Locked = true;
     begin

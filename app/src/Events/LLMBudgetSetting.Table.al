@@ -8,6 +8,7 @@ table 10035456 "LLM Budget Setting ori"
     Extensible = false;
     InherentPermissions = r;
     InherentEntitlements = r;
+    AllowInCustomizations = AsReadOnly;
 
     fields
     {
@@ -19,7 +20,7 @@ table 10035456 "LLM Budget Setting ori"
         field(2; "Limit Type"; Enum "LLM Budget Limit Type ori")
         {
             Caption = 'Limit Type', Comment = 'is-IS=Tegund marka';
-            ToolTip = 'Specifies whether the limit counts estimated cost or tokens (input and output).', Comment = 'is-IS=Tilgreinir hvort mörkin telja áætlaðan kostnað eða tóka (inntak og úttak).';
+            ToolTip = 'Specifies whether the limit counts estimated cost or tokens (input and output).', Comment = 'is-IS=Tilgreinir hvort mörkin telja áætlaðan kostnað eða tákn (inntak og úttak).';
 
             trigger OnValidate()
             begin
@@ -68,7 +69,7 @@ table 10035456 "LLM Budget Setting ori"
 
     local procedure CheckWholeTokens()
     var
-        WholeErr: Label 'A token limit must be a whole number.', Comment = 'is-IS=Tókamörk verða að vera heil tala.';
+        WholeErr: Label 'A token limit must be a whole number.', Comment = 'is-IS=Táknamörk verða að vera heil tala.';
     begin
         if "Limit Type" = "Limit Type"::Tokens then
             if "Limit" <> Round("Limit", 1) then

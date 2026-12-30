@@ -15,6 +15,6 @@ enum 10035456 "LLM Budget Limit Type ori"
     }
     value(2; Tokens)
     {
-        Caption = 'Tokens', Comment = 'is-IS=Tókar';
+        Caption = 'Tokens', Comment = 'is-IS=Tákn';
     }
 }

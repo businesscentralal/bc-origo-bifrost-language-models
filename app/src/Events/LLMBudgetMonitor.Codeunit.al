@@ -13,23 +13,14 @@ codeunit 10035457 "LLM Budget Monitor ori"
     InherentPermissions = X;
     InherentEntitlements = X;
 
-    /// <summary>Raises the event once per model, month and currency of the saved rows. The buffer is emptied.</summary>
-    [InherentPermissions(PermissionObjectType::TableData, Database::"Bifrost Language Model ori", 'R', InherentPermissionsScope::Both)]
+    /// <summary>Reports the saved rows that pass a limit. The buffer is emptied.</summary>
+    /// <remarks>
+    /// Each row covers the part of the month's total between the entries below it and itself, so no two rows, saves or
+    /// sessions cover the same part. Rows of one currency that follow each other are one occurrence.
+    /// </remarks>
     procedure ReportSaved(var TempSaved: Record "LLM Usage Log ori" temporary)
     var
         Setting: Record "LLM Budget Setting ori";
-        LanguageModel: Record "Bifrost Language Model ori";
-        Events: Codeunit "Bifrost Events ori";
-        MainRecord: RecordRef;
-        EventType: Enum "Bifrost Event Type ori";
-        ModelCode: Code[20];
-        CurrencyCode: Code[10];
-        CallDate: Date;
-        LastEntryNo: BigInteger;
-        AddedTokens: BigInteger;
-        AddedCost: Decimal;
-        Tokens: BigInteger;
-        Cost: Decimal;
     begin
         // Without a stored limit nothing is totalled and nothing is reported.
         if Setting.IsEmpty() then
@@ -41,28 +32,74 @@ codeunit 10035457 "LLM Budget Monitor ori"
                     TempSaved.Delete();
             until TempSaved.Next() = 0;
         while TempSaved.FindFirst() do begin
-            ModelCode := TempSaved."Language Model Code";
-            CurrencyCode := TempSaved."Currency Code";
-            CallDate := TempSaved."Call Date";
-            TempSaved.SetRange("Language Model Code", ModelCode);
-            TempSaved.SetRange("Currency Code", CurrencyCode);
-            TempSaved.SetRange("Call Date", CalcDate('<-CM>', CallDate), CalcDate('<CM>', CallDate));
-            TempSaved.CalcSums("Input Tokens", "Output Tokens", Cost);
-            AddedTokens := TempSaved."Input Tokens" + TempSaved."Output Tokens";
-            AddedCost := TempSaved.Cost;
-            TempSaved.FindLast();
-            LastEntryNo := TempSaved."Entry No.";
+            TempSaved.SetRange("Language Model Code", TempSaved."Language Model Code");
+            TempSaved.SetRange("Call Date", CalcDate('<-CM>', TempSaved."Call Date"), CalcDate('<CM>', TempSaved."Call Date"));
+            ReportModelMonth(TempSaved);
             TempSaved.DeleteAll();
             TempSaved.Reset();
-
-            TotalsUpTo(ModelCode, CurrencyCode, CallDate, LastEntryNo, Tokens, Cost);
-            if AnyLimitPassed(Cost - AddedCost, Cost, Tokens - AddedTokens, Tokens) then
-                if LanguageModel.Get(ModelCode) then begin
-                    MainRecord.GetTable(LanguageModel);
-                    Events.Raise(EventType::"Budget Reached", MainRecord, BuildValues(ModelCode, CallDate, CurrencyCode, Cost - AddedCost, Cost, Tokens - AddedTokens, Tokens));
-                    MainRecord.Close();
-                end;
         end;
+    end;
+
+    /// <summary>The saved rows of one model and month, in entry number order.</summary>
+    local procedure ReportModelMonth(var TempSaved: Record "LLM Usage Log ori" temporary)
+    var
+        ModelCode: Code[20];
+        CurrencyCode: Code[10];
+        CallDate: Date;
+        TokensBefore: BigInteger;
+        Tokens: BigInteger;
+        CostBefore: Decimal;
+        Cost: Decimal;
+        RowTokensBefore: BigInteger;
+        RowTokens: BigInteger;
+        RowCostBefore: Decimal;
+        RowCost: Decimal;
+    begin
+        if not TempSaved.FindSet() then
+            exit;
+        ModelCode := TempSaved."Language Model Code";
+        CallDate := TempSaved."Call Date";
+        CurrencyCode := '';
+        TokensBefore := 0;
+        Tokens := 0;
+        CostBefore := 0;
+        Cost := 0;
+        repeat
+            TotalsUpTo(ModelCode, TempSaved."Currency Code", TempSaved."Call Date", TempSaved."Entry No.", RowTokens, RowCost);
+            RowTokensBefore := RowTokens - TempSaved."Input Tokens" - TempSaved."Output Tokens";
+            RowCostBefore := RowCost - TempSaved.Cost;
+            // Tokens is zero only before the first row.
+            if (Tokens <> 0) and (TempSaved."Currency Code" = CurrencyCode) and (RowTokensBefore = Tokens) and (RowCostBefore = Cost) then begin
+                Tokens := RowTokens;
+                Cost := RowCost;
+            end else begin
+                if Tokens <> 0 then
+                    Report(ModelCode, CallDate, CurrencyCode, CostBefore, Cost, TokensBefore, Tokens);
+                CurrencyCode := TempSaved."Currency Code";
+                TokensBefore := RowTokensBefore;
+                Tokens := RowTokens;
+                CostBefore := RowCostBefore;
+                Cost := RowCost;
+            end;
+        until TempSaved.Next() = 0;
+        Report(ModelCode, CallDate, CurrencyCode, CostBefore, Cost, TokensBefore, Tokens);
+    end;
+
+    [InherentPermissions(PermissionObjectType::TableData, Database::"Bifrost Language Model ori", 'R', InherentPermissionsScope::Both)]
+    local procedure Report(ModelCode: Code[20]; CallDate: Date; CurrencyCode: Code[10]; CostBefore: Decimal; Cost: Decimal; TokensBefore: BigInteger; Tokens: BigInteger)
+    var
+        LanguageModel: Record "Bifrost Language Model ori";
+        Events: Codeunit "Bifrost Events ori";
+        MainRecord: RecordRef;
+        EventType: Enum "Bifrost Event Type ori";
+    begin
+        if not AnyLimitPassed(CostBefore, Cost, TokensBefore, Tokens) then
+            exit;
+        if not LanguageModel.Get(ModelCode) then
+            exit;
+        MainRecord.GetTable(LanguageModel);
+        Events.Raise(EventType::"Budget Reached", MainRecord, BuildValues(ModelCode, CallDate, CurrencyCode, CostBefore, Cost, TokensBefore, Tokens));
+        MainRecord.Close();
     end;
 
     /// <summary>The Values of one occurrence.</summary>
