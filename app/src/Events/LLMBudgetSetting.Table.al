@@ -1,0 +1,77 @@
+namespace Origo.Bifrost.LanguageModels;
+
+/// <summary>The limit of one Budget Reached event line. The page and the setup interface share these checks.</summary>
+table 10035456 "LLM Budget Setting ori"
+{
+    Caption = 'LLM Budget Limit', Comment = 'is-IS=Mörk mállíkananotkunar';
+    DataClassification = SystemMetadata;
+    Extensible = false;
+    InherentPermissions = r;
+    InherentEntitlements = r;
+
+    fields
+    {
+        field(1; "Setup Code"; Code[20])
+        {
+            Caption = 'Setup Code', Comment = 'is-IS=Uppsetningarkóti';
+            ToolTip = 'Specifies the event line this limit belongs to.', Comment = 'is-IS=Tilgreinir atburðarlínuna sem mörkin tilheyra.';
+        }
+        field(2; "Limit Type"; Enum "LLM Budget Limit Type ori")
+        {
+            Caption = 'Limit Type', Comment = 'is-IS=Tegund marka';
+            ToolTip = 'Specifies whether the limit counts estimated cost or tokens (input and output).', Comment = 'is-IS=Tilgreinir hvort mörkin telja áætlaðan kostnað eða tóka (inntak og úttak).';
+
+            trigger OnValidate()
+            begin
+                CheckWholeTokens();
+            end;
+        }
+        field(3; "Limit"; Decimal)
+        {
+            Caption = 'Limit', Comment = 'is-IS=Mörk';
+            DecimalPlaces = 0 : 5;
+            ToolTip = 'Specifies the monthly limit for each language model. Cost is in the usage currency of the model.', Comment = 'is-IS=Tilgreinir mánaðarleg mörk hvers mállíkans. Kostnaður er í notkunargjaldmiðli líkansins.';
+
+            trigger OnValidate()
+            var
+                LimitErr: Label 'The limit must be above zero.', Comment = 'is-IS=Mörkin verða að vera hærri en núll.';
+            begin
+                if Rec."Limit" <= 0 then
+                    Error(LimitErr);
+                CheckWholeTokens();
+            end;
+        }
+    }
+    keys
+    {
+        key(PK; "Setup Code")
+        {
+            Clustered = true;
+        }
+    }
+
+    /// <summary>True when both the limit type and the limit are set. An incomplete setting never matches.</summary>
+    internal procedure IsComplete(): Boolean
+    begin
+        exit(("Limit Type" <> "Limit Type"::" ") and ("Limit" > 0));
+    end;
+
+    /// <summary>True when the month's total was below the limit before the save and is at or above it after.</summary>
+    internal procedure IsPassed(CostBefore: Decimal; Cost: Decimal; TokensBefore: BigInteger; Tokens: BigInteger): Boolean
+    begin
+        if not IsComplete() then
+            exit(false);
+        if "Limit Type" = "Limit Type"::Cost then
+            exit((CostBefore < "Limit") and (Cost >= "Limit"));
+        exit((TokensBefore < "Limit") and (Tokens >= "Limit"));
+    end;
+
+    local procedure CheckWholeTokens()
+    var
+        WholeErr: Label 'A token limit must be a whole number.', Comment = 'is-IS=Tókamörk verða að vera heil tala.';
+    begin
+        if "Limit Type" = "Limit Type"::Tokens then
+            if "Limit" <> Round("Limit", 1) then
+                Error(WholeErr);
+    end;
+}

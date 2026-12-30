@@ -147,6 +147,7 @@ Objects use the `ori` affix convention; the enumextension is `LangModel Chat Pro
 | 10035335 | `Bifrost Language Model ori` | One row per language model: provider, endpoint, limits, context size and the skill markdown. |
 | 10035337 | `Bifrost Chat Argument ori` | Temporary DTO of the single-procedure provider interface (inputs, outputs, `Procedure Type`). |
 | 10035406 | `Chat Svc Gate ori` | Permission gate for the shared (service) API key. Stores no rows. |
+| 10035456 | `LLM Budget Setting ori` | The monthly limit of one Budget Reached event line. |
 
 ### Table extension
 
@@ -220,6 +221,7 @@ Objects use the `ori` affix convention; the enumextension is `LangModel Chat Pro
 | --- | --- | --- | --- |
 | 10035340 | `Copilot Capability ori` | `Copilot Capability` (Microsoft) | Registers the Bifrost Chat capability with the Copilot framework. |
 | 10035384 | `LangModel Chat Prov Type ori` | `Chat Provider Type ori` (Foundation) | Adds `LanguageModels`, implemented by `LangModel Chat Provider ori`. |
+| 10035456 | `LLM Bifrost Event Type ori` | `Bifrost Event Type ori` (Foundation) | Adds the playbook event **Budget Reached**. |
 | 10035399 | `LangModel Message Type ori` | `Message Type ori` (Foundation) | Adds `LLM.Prompt.Complete`. |
 | 10035400 | `LangModel Req Log Type ori` | `Request Log Type ori` (Foundation) | Adds the `Copilot` and `LLM` request log types with their maskers. |
 
@@ -253,6 +255,8 @@ Objects use the `ori` affix convention; the enumextension is `LangModel Chat Pro
 | 10035422 | `LangModel Secrets ori` | This app's facade over Foundation's `Secret Store ori`; owns the `LANGMODEL-*` secret codes. |
 | 10035423 | `LangModel Registration ori` | One `OnRegisterApps` subscriber that registers this app and its setup page with Foundation's `App Registry ori`. |
 | 10035425 | `LangModel Turn Guard ori` | The rules of one chat turn: history budget, orphaned tool messages, the figures follow-up. |
+| 10035456 | `LLM Budget Reached Event ori` | The Budget Reached event: values, sample, limit settings and line matching. |
+| 10035457 | `LLM Budget Monitor ori` | Reports the event when saved usage passes a stored limit. |
 
 ### Permission sets
 
@@ -264,6 +268,27 @@ Objects use the `ori` affix convention; the enumextension is `LangModel Chat Pro
 | 10035426 | `BIFROST LLM Full ori` (permissionsetextension) | Adds the `BIFROST LLM ori` grants to Foundation's `BIFROST Full ori`. |
 | 10035427 | `BIFROST LLM Read ori` (permissionsetextension) | Adds the `BIFROST LLM Rd ori` grants to Foundation's `BIFROST Read ori`. |
 | 10035407 | `BIFROST ChatSvc ori` | The shared (service) API key gate. |
+
+---
+
+## Playbook event: Budget Reached
+
+The app reports **Budget Reached** when saved usage passes a monthly limit of a language model, so that a playbook can react, for example by notifying the person responsible. It uses Foundation's event contract only; Orchestrator is not needed.
+
+| Value | Type | Meaning |
+| --- | --- | --- |
+| `model` | text | Language model code. The main record is the Language Model. |
+| `period` | text | Calendar month, `yyyy-MM`. |
+| `amountBefore`, `amount` | decimal | Estimated cost of the month before and after the save. |
+| `currencyCode` | text | Usage currency of the cost. Currencies are never added together. |
+| `tokensBefore`, `tokens` | integer | Input and output tokens of the month, across currencies. |
+
+- **Example filter** (table view of the event line): `WHERE(Code=FILTER(GPT))`.
+- **Limit** (setup page `LLM Budget Setup ori`, or `limitType` = `Cost` or `Tokens` and `limit` through the setup interface): a line matches when the total before is below the limit and the total after is at or above it. Each model is counted by itself.
+- **A notice only:** no call is stopped, delayed or changed. Cost is an estimate from the prices on the Language Model card; without prices a cost limit never fires. **Record LLM Usage** must be on.
+- **Transaction:** the event is raised in the same transaction as the usage row. A listener must contain its own failures; an unhandled listener error reaches the caller and rolls the usage row back.
+- **No lock:** the month's total after a save is every entry up to the last saved entry number, uncommitted ones included, so two saves at once see each other in one order. A save that is later rolled back can have been counted by another.
+- A retention policy that deletes usage of the current month lowers the total, so a limit can be passed again.
 
 ---
 

@@ -4,6 +4,13 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Added (2026-12-30) - Playbook event Budget Reached (#218)
+
+- The app reports the event **Budget Reached** when saved usage passes a monthly limit of a language model. The limit (**Cost** or **Tokens**) is entered on the event line, per calendar month and per model. It is a notice: no call to a language model is stopped or changed. Without a stored limit nothing is calculated.
+- Cost is an estimate from the prices on the Language Model card, in the model's usage currency. A model without prices has no cost, so a cost limit never fires for it. **Record LLM Usage** must be on; it is off by default.
+- The event is reported in the same transaction as the usage row, with no extra commit. A listener must contain its own failures: an unhandled listener error reaches the caller and the usage row is rolled back with it.
+- New objects: enum extension **10035456** `LLM Bifrost Event Type ori`, enum **10035456** `LLM Budget Limit Type ori`, table **10035456** `LLM Budget Setting ori`, page **10035456** `LLM Budget Setup ori` (not in search), codeunits **10035456** `LLM Budget Reached Event ori` and **10035457** `LLM Budget Monitor ori`. **Bifrost LLM usage read** reads the limits; **Bifrost LLM usage admin** and **Bifrost Language Models** change them. Test objects: codeunits **96187** and **96188**, permission set **96187**.
+
 ### Changed (2026-12-29) - The usage pages open from the Bifröst page and are out of search (#230)
 
 - **LLM Usage Log** (10035440), **LLM Daily Usage** (10035441) and **LLM Usage Setup** (10035442) are no longer found in search. No page of this app is searchable now.

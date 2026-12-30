@@ -97,6 +97,7 @@ Each provider answers `GetDefaultContextTokens` (32,000 Custom LLM, 128,000 Open
 
 - Issue #189: codeunit **10035449** `LangModel App Status ori`; test codeunit **96089** `LangModel 189 Status Tests`, mock codeunit **96090** and enumextension **96091** `LangModel 189 Status Mock`.
 
+- Issue #218: enum extension, enum, table, page and codeunit **10035456** (`LLM Budget ... ori`), codeunit **10035457** `LLM Budget Monitor ori`; test codeunits **96187** and **96188**, test permission set **96187**.
 - Issue #230: test codeunit **96186** `LangModel 230 Usage Nav Tests`. No new product objects. `AccessByPermission = page "X" = X` did not hide the setup action from a user without the right (measured on BC 29); bind `Visible` to the read right on the page's table as well.
 - Issue #226: test codeunit **96185** `LangModel 226 Azure Test`. No new product objects.
 - Issue #225: test codeunit **96184** `LangModel 225 Marks Tests`. No new product objects.
