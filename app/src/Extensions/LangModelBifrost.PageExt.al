@@ -3,7 +3,7 @@ namespace Origo.Bifrost.LanguageModels;
 using Origo.Bifrost;
 
 /// <summary>
-/// Opens the setup and usage pages of Language Models from the Setup and Apps menus of the Bifrost page.
+/// Opens the setup and usage pages of Language Models from the Setup and History menus of the Bifrost page.
 /// The usage pages are not in search, so each action is shown only to users who may open its page.
 /// </summary>
 pageextension 10035448 "LangModel Bifrost ori" extends "Bifrost ori"
@@ -19,7 +19,7 @@ pageextension 10035448 "LangModel Bifrost ori" extends "Bifrost ori"
             {
             }
         }
-        addlast(Category_Apps)
+        addlast(Category_Messages)
         {
             actionref(LLMUsageLog_Promoted; LLMUsageLog)
             {
@@ -49,7 +49,7 @@ pageextension 10035448 "LangModel Bifrost ori" extends "Bifrost ori"
                 Visible = UsageSetupAllowed;
             }
         }
-        addlast(Apps)
+        addafter(BifrostDeleteLog)
         {
             action(LLMUsageLog)
             {

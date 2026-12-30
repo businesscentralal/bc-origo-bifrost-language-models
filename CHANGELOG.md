@@ -4,10 +4,15 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Changed (2026-12-30) - The usage pages move to History (#233)
+
+- **LLM Usage Log** and **LLM Daily Usage** now open from **History** (`Category_Messages`, captioned Messages until Foundation updates it), after the Foundation log actions. Both promoted references and underlying actions leave Apps. The two setup actions stay in Setup.
+- Action names, permissions, captions and tooltips stay unchanged in English and Icelandic. Page extension **10035448** and test codeunit **96186** are updated; no new object IDs.
+
 ### Changed (2026-12-29) - The usage pages open from the Bifröst page and are out of search (#230)
 
 - **LLM Usage Log** (10035440), **LLM Daily Usage** (10035441) and **LLM Usage Setup** (10035442) are no longer found in search. No page of this app is searchable now.
-- They open from the **Bifröst** page: **LLM Usage Setup** under **Setup**, **LLM Usage Log** and **LLM Daily Usage** under **Apps**. The links on the language model card and in the usage log are unchanged.
+- They open from the **Bifröst** page: **LLM Usage Setup** under **Setup**, **LLM Usage Log** and **LLM Daily Usage** under **History** (moved from Apps in #233). The links on the language model card and in the usage log are unchanged.
 - An action is shown only to users who can use its page. **Bifrost LLM usage read** gives the log and the daily usage; **Bifrost LLM usage admin** and **Bifrost Language Models** give all three. No permission set changes.
 - Page extension **10035448** `LangModel Bifrost ori` has the three new actions, in English and Icelandic. New test codeunit **96186** `LangModel 230 Usage Nav Tests`. No new app objects.
 
