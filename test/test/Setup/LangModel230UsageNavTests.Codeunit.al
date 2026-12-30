@@ -6,6 +6,7 @@ using System.TestLibraries.Utilities;
 
 /// <summary>
 /// Issue 230: the usage pages open from the Bifrost page, and only for users who may open them.
+/// Issue 233: usage actions belong to History; setup actions stay in Setup.
 /// </summary>
 codeunit 96186 "LangModel 230 Usage Nav Tests"
 {
@@ -16,6 +17,10 @@ codeunit 96186 "LangModel 230 Usage Nav Tests"
         Assert: Codeunit "Library Assert";
         LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
         ShownTok: Label 'log %1, daily %2, setup %3', Locked = true;
+
+    // Issue 233 AC1: Page Action does not expose page-extension promoted references on BC 29.
+    // Per the accepted clarification, menu placement is verified from the AL diff and bilingual Web Client captures.
+    // The permission and page-opening tests below remain the runtime proof for AC2.
 
     /// <summary>AC2: the usage admin set opens all three pages, in English and Icelandic.</summary>
     [Test]
