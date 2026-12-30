@@ -2,7 +2,6 @@ namespace Origo.Bifrost.LanguageModels.Test;
 
 using Origo.Bifrost;
 using Origo.Bifrost.LanguageModels;
-using System.Reflection;
 using System.TestLibraries.Utilities;
 
 /// <summary>
@@ -19,31 +18,9 @@ codeunit 96186 "LangModel 230 Usage Nav Tests"
         LibraryLowerPermissions: Codeunit "Library - Lower Permissions";
         ShownTok: Label 'log %1, daily %2, setup %3', Locked = true;
 
-    /// <summary>Issue 233 AC1: promoted usage references are in History, while setup references stay in Setup.</summary>
-    [Test]
-    procedure AC1_UsageInHistorySetupInSetup()
-    begin
-        // [GIVEN] The composed Bifrost page metadata, independent of translated menu captions.
-        // [WHEN/THEN] Both usage references have the History parent, and both setup references keep Setup.
-        AssertActionParent('LLMUsageLog_Promoted', 'Category_Messages');
-        AssertActionParent('LLMUsageDaily_Promoted', 'Category_Messages');
-        AssertActionParent('LangModelSetup_Promoted', 'Category_Setup');
-        AssertActionParent('LLMUsageSetup_Promoted', 'Category_Setup');
-    end;
-
-    local procedure AssertActionParent(ActionName: Text[120]; ParentName: Text[120])
-    var
-        PageAction: Record "Page Action";
-        ParentAction: Record "Page Action";
-    begin
-        PageAction.SetRange("Page ID", Page::"Bifrost ori");
-        PageAction.SetRange(Name, ActionName);
-        Assert.IsTrue(PageAction.FindFirst(), 'The promoted action must be present in the composed page metadata: ' + ActionName);
-        ParentAction.SetRange("Page ID", Page::"Bifrost ori");
-        ParentAction.SetRange("Action ID", PageAction."Parent Action ID");
-        Assert.IsTrue(ParentAction.FindFirst(), 'The promoted action must have a parent: ' + ActionName);
-        Assert.AreEqual(ParentName, ParentAction.Name, 'The promoted action must belong to its expected menu: ' + ActionName);
-    end;
+    // Issue 233 AC1: Page Action does not expose page-extension promoted references on BC 29.
+    // Per the accepted clarification, menu placement is verified from the AL diff and bilingual Web Client captures.
+    // The permission and page-opening tests below remain the runtime proof for AC2.
 
     /// <summary>AC2: the usage admin set opens all three pages, in English and Icelandic.</summary>
     [Test]
