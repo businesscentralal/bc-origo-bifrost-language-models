@@ -178,6 +178,8 @@ codeunit 10035440 "LLM Usage Recorder ori"
     procedure EndScope()
     var
         TempEntry: Record "LLM Usage Log ori" temporary;
+        TempSaved: Record "LLM Usage Log ori" temporary;
+        BudgetMonitor: Codeunit "LLM Budget Monitor ori";
     begin
         if ScopeDepth = 0 then
             exit;
@@ -192,9 +194,13 @@ codeunit 10035440 "LLM Usage Recorder ori"
                 if not CallEntryNos.Get(TempPending."Call Request Log Entry No.", TempEntry."Call Request Log Entry No.") then
                     TempEntry."Call Request Log Entry No." := 0;
                 Persist(TempEntry, PendingStatuses.Get(TempPending."Entry No."));
+                TempSaved := TempEntry;
+                TempSaved.Insert();
             until TempPending.Next() = 0;
         TempPending.DeleteAll();
         Clear(PendingStatuses);
+        // #218: last, in the same transaction and without a commit. A listener may call a language model itself.
+        BudgetMonitor.ReportSaved(TempSaved);
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::"LLM Usage Log ori", 'I', InherentPermissionsScope::Both)]

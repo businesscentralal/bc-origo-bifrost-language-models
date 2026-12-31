@@ -375,6 +375,60 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Aðallykill</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LangModel Ask Setup ori - Field Primary Key - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 318246406 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>LLM Budget Limit</source>
+          <target>Mörk mállíkananotkunar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mörk mállíkananotkunar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Method 2290471785 - NamedType 3701867872" size-unit="char" translate="yes" xml:space="preserve">
+          <source>A token limit must be a whole number.</source>
+          <target>Táknamörk verða að vera heil tala.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Táknamörk verða að vera heil tala.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Method CheckWholeTokens - NamedType WholeErr</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 3414388415 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the monthly limit for each language model. Cost is in the usage currency of the model.</source>
+          <target>Tilgreinir mánaðarleg mörk hvers mállíkans. Kostnaður er í notkunargjaldmiðli líkansins.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir mánaðarleg mörk hvers mállíkans. Kostnaður er í notkunargjaldmiðli líkansins.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 3414388415 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Limit</source>
+          <target>Mörk</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mörk</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 3414388415 - Method 2126772001 - NamedType 2836870124" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The limit must be above zero.</source>
+          <target>Mörkin verða að vera hærri en núll.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mörkin verða að vera hærri en núll.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit - Method OnValidate - NamedType LimitErr</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 3748749607 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the limit counts estimated cost or tokens (input and output).</source>
+          <target>Tilgreinir hvort mörkin telja áætlaðan kostnað eða tákn (inntak og úttak).</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvort mörkin telja áætlaðan kostnað eða tákn (inntak og úttak).</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit Type - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 3748749607 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Limit Type</source>
+          <target>Tegund marka</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tegund marka</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 1758599182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the event line this limit belongs to.</source>
+          <target>Tilgreinir atburðarlínuna sem mörkin tilheyra.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir atburðarlínuna sem mörkin tilheyra.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Setup Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 1758599182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Setup Code</source>
+          <target>Uppsetningarkóti</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppsetningarkóti</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Setup Code - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4139598071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>LLM Daily Usage</source>
           <target>Dagleg mállíkananotkun</target>
@@ -1670,6 +1724,96 @@
           <target>Svarið inniheldur ekkert heilt HTML-skjal.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Svarið inniheldur ekkert heilt HTML-skjal.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Ask Runner ori - NamedType HtmlMissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The limit is missing.</source>
+          <target>Mörkin vantar.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mörkin vantar.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetSummary - NamedType MissingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 2699561107" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Estimated cost of a language model reaches %1 in a month.</source>
+          <target>Áætlaður kostnaður mállíkans nær %1 í mánuði.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = limit, is-IS=Áætlaður kostnaður mállíkans nær %1 í mánuði.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetSummary - NamedType CostLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 3142077022" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tokens of a language model reach %1 in a month.</source>
+          <target>Tákn mállíkans ná %1 í mánuði.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = limit, is-IS=Tákn mállíkans ná %1 í mánuði.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetSummary - NamedType TokensLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 3195668887" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage recording is off: not reported.</source>
+          <target>Slökkt á notkunarskráningu: ekki tilkynnt.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slökkt á notkunarskráningu: ekki tilkynnt.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetSummary - NamedType OffLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 3915445479" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Language model code</source>
+          <target>Kóti mállíkans</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Kóti mállíkans</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType ModelLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 894566561" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Calendar month (yyyy-MM)</source>
+          <target>Almanaksmánuður (yyyy-MM)</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Almanaksmánuður (yyyy-MM)</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType PeriodLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 2523621337" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Estimated cost of the month before this usage</source>
+          <target>Áætlaður kostnaður mánaðarins á undan þessari notkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Áætlaður kostnaður mánaðarins á undan þessari notkun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType AmountBeforeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 1245862610" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Estimated cost of the month after this usage</source>
+          <target>Áætlaður kostnaður mánaðarins eftir þessa notkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Áætlaður kostnaður mánaðarins eftir þessa notkun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType AmountLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 3310014495" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Usage currency of the cost</source>
+          <target>Notkunargjaldmiðill kostnaðarins</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Notkunargjaldmiðill kostnaðarins</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType CurrencyLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 2792782261" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tokens of the month before this usage</source>
+          <target>Tákn mánaðarins fyrir þessa notkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tákn mánaðarins fyrir þessa notkun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType TokensBeforeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1383401821 - NamedType 3142077022" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tokens of the month after this usage</source>
+          <target>Tákn mánaðarins eftir þessa notkun</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tákn mánaðarins eftir þessa notkun</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetValueDefinitions - NamedType TokensLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1139284801 - NamedType 1668614503" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unknown setting %1. Use limitType and limit.</source>
+          <target>Óþekkt stilling %1. Notið limitType og limit.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = JSON name, is-IS=Óþekkt stilling %1. Notið limitType og limit.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method SetSettings - NamedType UnknownErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1139284801 - NamedType 856751175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>limitType must be the text Cost or Tokens.</source>
+          <target>limitType verður að vera textinn Cost eða Tokens.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=limitType verður að vera textinn Cost eða Tokens.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method SetSettings - NamedType TypeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1139284801 - NamedType 676181506" size-unit="char" translate="yes" xml:space="preserve">
+          <source>limit must be a number above zero.</source>
+          <target>limit verður að vera tala hærri en núll.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=limit verður að vera tala hærri en núll.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method SetSettings - NamedType NumberErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1715348144 - Method 1139284801 - NamedType 3366947781" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Give both limitType and limit; nothing was saved.</source>
+          <target>Gefið bæði limitType og limit; ekkert var vistað.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Gefið bæði limitType og limit; ekkert var vistað.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method SetSettings - NamedType IncompleteErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1468868992 - NamedType 3834583253" size-unit="char" translate="yes" xml:space="preserve">
           <source>You do not have permission to ask a language model.</source>
@@ -3561,6 +3705,72 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Notandi</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LangModel Wizard Users ori - Control UserName - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3253003541 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>LLM Budget Limit</source>
+          <target>Mörk mállíkananotkunar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mörk mállíkananotkunar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - NamedType 3161327052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>This is a notice, not a block: calls to the language model continue. The event is reported once when a model passes the limit in a calendar month. The filter on the event line picks the models.</source>
+          <target>Þetta er tilkynning, ekki lokun: kall í mállíkanið heldur áfram. Atburðurinn er tilkynntur einu sinni þegar líkan fer yfir mörkin í almanaksmánuði. Afmörkun atburðarlínunnar velur líkönin.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Þetta er tilkynning, ekki lokun: kall í mállíkanið heldur áfram. Atburðurinn er tilkynntur einu sinni þegar líkan fer yfir mörkin í almanaksmánuði. Afmörkun atburðarlínunnar velur líkönin.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - NamedType NoticeLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - NamedType 156643520" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open LLM Usage Setup</source>
+          <target>Opna uppsetningu mállíkananotkunar</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opna uppsetningu mállíkananotkunar</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - NamedType OpenUsageSetupLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - NamedType 3790346625" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost is an estimate from the prices on the Language Model card. A model without prices has no cost, so a cost limit never fires for it.</source>
+          <target>Kostnaður er áætlun út frá verði á spjaldi mállíkansins. Líkan án verðs hefur engan kostnað og því næst kostnaðarmark aldrei fyrir það.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Kostnaður er áætlun út frá verði á spjaldi mállíkansins. Líkan án verðs hefur engan kostnað og því næst kostnaðarmark aldrei fyrir það.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - NamedType PriceLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - NamedType 356900564" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record LLM Usage is off. The event is not reported until it is turned on.</source>
+          <target>Slökkt er á skráningu notkunar mállíkana. Atburðurinn er ekki tilkynntur fyrr en kveikt er á henni.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Slökkt er á skráningu notkunar mállíkana. Atburðurinn er ekki tilkynntur fyrr en kveikt er á henni.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - NamedType RecordingOffLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Monthly Limit</source>
+          <target>Mánaðarmörk</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mánaðarmörk</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - Control 4158462522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens LLM Usage Setup, where Record LLM Usage is turned on.</source>
+          <target>Opnar uppsetningu mállíkananotkunar þar sem kveikt er á skráningu notkunar mállíkana.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opnar uppsetningu mállíkananotkunar þar sem kveikt er á skráningu notkunar mállíkana.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control OpenUsageSetup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - Control 2049128233 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies that the event is not reported while usage recording is off.</source>
+          <target>Tilgreinir að atburðurinn sé ekki tilkynntur meðan slökkt er á notkunarskráningu.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir að atburðurinn sé ekki tilkynntur meðan slökkt er á notkunarskráningu.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control RecordingOffText - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - Control 2950050790 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Good to Know</source>
+          <target>Gott að vita</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Gott að vita</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control Notice - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - Control 1675867921 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies what the limit does.</source>
+          <target>Tilgreinir hvað mörkin gera.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvað mörkin gera.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control NoticeText - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - Control 3684899494 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies where the estimated cost comes from.</source>
+          <target>Tilgreinir hvaðan áætlaði kostnaðurinn kemur.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvaðan áætlaði kostnaðurinn kemur.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control PriceNoticeText - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 4139598071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>LLM Daily Usage</source>
           <target>Dagleg mállíkananotkun</target>
@@ -4437,6 +4647,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Notandi</note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum LangModel Code Source ori - EnumValue User - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Enum 1872123579 - EnumValue 4231510117 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cost</source>
+          <target>Kostnaður</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Kostnaður</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum LLM Budget Limit Type ori - EnumValue Cost - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1872123579 - EnumValue 2995793124 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tokens</source>
+          <target>Tákn</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tákn</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum LLM Budget Limit Type ori - EnumValue Tokens - Property Caption</note>
+        </trans-unit>
         <trans-unit id="EnumExtension 3502416962 - EnumValue 4229105511 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 3058546390">
           <source>Bifrost Copilot</source>
           <target>Bifröst Copilot</target>
@@ -4460,6 +4682,12 @@
           <target>LLM</target>
           <note from="Developer" annotates="general" priority="2">is-IS=LLM</note>
           <note from="Xliff Generator" annotates="general" priority="3">EnumExtension LangModel Req Log Type ori - EnumValue LLM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="EnumExtension 187475918 - EnumValue 2589957667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 1777426337">
+          <source>Budget Reached</source>
+          <target>Mörkum notkunar náð</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mörkum notkunar náð</note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension LLM Bifrost Event Type ori - EnumValue Budget Reached - Property Caption</note>
         </trans-unit>
         <trans-unit id="PermissionSet 3469751485 - Property 2879900210" maxwidth="30" size-unit="char" translate="yes" xml:space="preserve">
           <source>Chat Service Gate</source>

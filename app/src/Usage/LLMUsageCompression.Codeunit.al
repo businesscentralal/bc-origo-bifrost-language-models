@@ -82,15 +82,21 @@ codeunit 10035445 "LLM Usage Compression ori"
 
     /// <summary>Reads detail plus daily totals for the current month, keeping currencies separate.</summary>
     procedure MonthTotals(ModelCode: Code[20]; CurrencyCode: Code[10]; var InputTokens: BigInteger; var OutputTokens: BigInteger; var Cost: Decimal)
+    begin
+        // Report the actual calendar month, not the user's accounting work date.
+        MonthTotals(ModelCode, CurrencyCode, Today(), InputTokens, OutputTokens, Cost);
+    end;
+
+    /// <summary>As above, for the calendar month of the given date.</summary>
+    procedure MonthTotals(ModelCode: Code[20]; CurrencyCode: Code[10]; AsOfDate: Date; var InputTokens: BigInteger; var OutputTokens: BigInteger; var Cost: Decimal)
     var
         UsageLog: Record "LLM Usage Log ori";
         Daily: Record "LLM Usage Daily ori";
         FirstDay: Date;
         LastDay: Date;
     begin
-        // Report the actual calendar month, not the user's accounting work date.
-        FirstDay := CalcDate('<-CM>', Today());
-        LastDay := CalcDate('<CM>', Today());
+        FirstDay := CalcDate('<-CM>', AsOfDate);
+        LastDay := CalcDate('<CM>', AsOfDate);
         UsageLog.SetRange("Language Model Code", ModelCode);
         UsageLog.SetRange("Currency Code", CurrencyCode);
         UsageLog.SetRange("Call Date", FirstDay, LastDay);
