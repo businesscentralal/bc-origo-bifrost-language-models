@@ -220,6 +220,33 @@ codeunit 96187 "LLM 218 Budget Tests"
     end;
 
     [Test]
+    procedure AC02_OneSaveTwoCurrencies_OneOccurrencePerCurrency()
+    var
+        TempSaved: Record "LLM Usage Log ori" temporary;
+        Monitor: Codeunit "LLM Budget Monitor ori";
+    begin
+        Initialize();
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::Cost, 80);
+        AddSetting(Line2Tok, "LLM Budget Limit Type ori"::Cost, 100);
+        Listener.AddLine(LineTok, ModelTok);
+        Listener.AddLine(Line2Tok, ModelTok);
+        SeedSaved(TempSaved, 90, 'USD');
+        SeedSaved(TempSaved, 1, 'ISK');
+        SeedSaved(TempSaved, 20, 'USD');
+        BindSubscription(Listener);
+        Monitor.ReportSaved(TempSaved);
+        UnbindSubscription(Listener);
+        Assert.AreEqual(1, Listener.Count(), 'One occurrence for USD; ISK passes nothing.');
+        Assert.AreEqual(1, Listener.LineMatches(LineTok), 'The first limit matches.');
+        Assert.AreEqual(1, Listener.LineMatches(Line2Tok), 'The second limit matches.');
+        Assert.AreEqual('USD', Listener.ValuesOf(1).GetText('currencyCode'), 'Currency.');
+        Assert.AreEqual(0, Listener.ValuesOf(1).GetDecimal('amountBefore'), 'Before the first row.');
+        Assert.AreEqual(110, Listener.ValuesOf(1).GetDecimal('amount'), 'After the last row.');
+        Assert.AreEqual(0, Listener.ValuesOf(1).GetInteger('tokensBefore'), 'Tokens before the save.');
+        Assert.AreEqual(111, Listener.ValuesOf(1).GetInteger('tokens'), 'Tokens after the save.');
+    end;
+
+    [Test]
     procedure AC02_InterleavedSaves_TokenLimitOnce()
     var
         TempFirst: Record "LLM Usage Log ori" temporary;

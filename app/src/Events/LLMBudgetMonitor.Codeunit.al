@@ -15,8 +15,9 @@ codeunit 10035457 "LLM Budget Monitor ori"
 
     /// <summary>Reports the saved rows that pass a limit. The buffer is emptied.</summary>
     /// <remarks>
-    /// Each row covers the part of the month's total between the entries below it and itself, so no two rows, saves or
-    /// sessions cover the same part. Rows of one currency that follow each other are one occurrence.
+    /// Rows with no other save's rows between them are one run: one occurrence per currency, with the total before the
+    /// first and after the last row. The run's token change is on the first currency only, so a token limit matches once.
+    /// Another save's rows start a new run, so no two occurrences cover the same part of the month's total.
     /// </remarks>
     procedure ReportSaved(var TempSaved: Record "LLM Usage Log ori" temporary)
     var
@@ -43,46 +44,49 @@ codeunit 10035457 "LLM Budget Monitor ori"
     /// <summary>The saved rows of one model and month, in entry number order.</summary>
     local procedure ReportModelMonth(var TempSaved: Record "LLM Usage Log ori" temporary)
     var
+        CostBefore: Dictionary of [Code[10], Decimal];
+        CostAfter: Dictionary of [Code[10], Decimal];
         ModelCode: Code[20];
-        CurrencyCode: Code[10];
         CallDate: Date;
         TokensBefore: BigInteger;
         Tokens: BigInteger;
-        CostBefore: Decimal;
-        Cost: Decimal;
         RowTokensBefore: BigInteger;
         RowTokens: BigInteger;
-        RowCostBefore: Decimal;
         RowCost: Decimal;
     begin
         if not TempSaved.FindSet() then
             exit;
         ModelCode := TempSaved."Language Model Code";
         CallDate := TempSaved."Call Date";
-        CurrencyCode := '';
         TokensBefore := 0;
         Tokens := 0;
-        CostBefore := 0;
-        Cost := 0;
         repeat
             TotalsUpTo(ModelCode, TempSaved."Currency Code", TempSaved."Call Date", TempSaved."Entry No.", RowTokens, RowCost);
             RowTokensBefore := RowTokens - TempSaved."Input Tokens" - TempSaved."Output Tokens";
-            RowCostBefore := RowCost - TempSaved.Cost;
-            // Tokens is zero only before the first row.
-            if (Tokens <> 0) and (TempSaved."Currency Code" = CurrencyCode) and (RowTokensBefore = Tokens) and (RowCostBefore = Cost) then begin
-                Tokens := RowTokens;
-                Cost := RowCost;
-            end else begin
-                if Tokens <> 0 then
-                    Report(ModelCode, CallDate, CurrencyCode, CostBefore, Cost, TokensBefore, Tokens);
-                CurrencyCode := TempSaved."Currency Code";
-                TokensBefore := RowTokensBefore;
-                Tokens := RowTokens;
-                CostBefore := RowCostBefore;
-                Cost := RowCost;
+            if (CostAfter.Count() > 0) and (RowTokensBefore <> Tokens) then begin
+                ReportRun(ModelCode, CallDate, CostBefore, CostAfter, TokensBefore, Tokens);
+                Clear(CostBefore);
+                Clear(CostAfter);
             end;
+            if CostAfter.Count() = 0 then
+                TokensBefore := RowTokensBefore;
+            Tokens := RowTokens;
+            if not CostBefore.ContainsKey(TempSaved."Currency Code") then
+                CostBefore.Add(TempSaved."Currency Code", RowCost - TempSaved.Cost);
+            CostAfter.Set(TempSaved."Currency Code", RowCost);
         until TempSaved.Next() = 0;
-        Report(ModelCode, CallDate, CurrencyCode, CostBefore, Cost, TokensBefore, Tokens);
+        ReportRun(ModelCode, CallDate, CostBefore, CostAfter, TokensBefore, Tokens);
+    end;
+
+    /// <summary>One occurrence per currency of a run, in the order the currencies were first saved.</summary>
+    local procedure ReportRun(ModelCode: Code[20]; CallDate: Date; CostBefore: Dictionary of [Code[10], Decimal]; CostAfter: Dictionary of [Code[10], Decimal]; TokensBefore: BigInteger; Tokens: BigInteger)
+    var
+        CurrencyCode: Code[10];
+    begin
+        foreach CurrencyCode in CostAfter.Keys() do begin
+            Report(ModelCode, CallDate, CurrencyCode, CostBefore.Get(CurrencyCode), CostAfter.Get(CurrencyCode), TokensBefore, Tokens);
+            TokensBefore := Tokens;
+        end;
     end;
 
     [InherentPermissions(PermissionObjectType::TableData, Database::"Bifrost Language Model ori", 'R', InherentPermissionsScope::Both)]
