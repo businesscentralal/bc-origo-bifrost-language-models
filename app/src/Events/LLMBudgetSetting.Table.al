@@ -23,7 +23,11 @@ table 10035456 "LLM Budget Setting ori"
             ToolTip = 'Specifies whether the limit counts estimated cost or tokens (input and output).', Comment = 'is-IS=Tilgreinir hvort mörkin telja áætlaðan kostnað eða tákn (inntak og úttak).';
 
             trigger OnValidate()
+            var
+                TypeErr: Label 'The limit type cannot be empty. Choose Cost or Tokens.', Comment = 'is-IS=Tegund marka má ekki vera auð. Veljið kostnað eða tákn.';
             begin
+                if Rec."Limit Type" = Rec."Limit Type"::" " then
+                    Error(TypeErr);
                 CheckWholeTokens();
             end;
         }
@@ -55,6 +59,22 @@ table 10035456 "LLM Budget Setting ori"
     internal procedure IsComplete(): Boolean
     begin
         exit(("Limit Type" <> "Limit Type"::" ") and ("Limit" > 0));
+    end;
+
+    /// <summary>Says which value is missing and that the event does not run without it. Empty when the setting is complete.</summary>
+    internal procedure MissingText(): Text
+    var
+        BothLbl: Label 'The limit type and the limit are missing. The event does not run until they are filled in.', Comment = 'is-IS=Tegund marka og mörkin vantar. Atburðurinn keyrir ekki fyrr en hvort tveggja hefur verið fyllt út.';
+        TypeLbl: Label 'The limit type is missing. The event does not run until it is filled in.', Comment = 'is-IS=Tegund marka vantar. Atburðurinn keyrir ekki fyrr en hún hefur verið fyllt út.';
+        LimitLbl: Label 'The limit is missing. The event does not run until it is filled in.', Comment = 'is-IS=Mörkin vantar. Atburðurinn keyrir ekki fyrr en þau hafa verið fyllt út.';
+    begin
+        if IsComplete() then
+            exit('');
+        if "Limit Type" <> "Limit Type"::" " then
+            exit(LimitLbl);
+        if "Limit" > 0 then
+            exit(TypeLbl);
+        exit(BothLbl);
     end;
 
     /// <summary>True when the month's total was below the limit before the save and is at or above it after.</summary>

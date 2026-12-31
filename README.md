@@ -285,6 +285,7 @@ The app reports **Budget Reached** when saved usage passes a monthly limit of a 
 
 - **Example filter** (table view of the event line): `WHERE(Code=FILTER(GPT))`.
 - **Limit** (setup page `LLM Budget Setup ori`, or `limitType` = `Cost` or `Tokens` and `limit` through the setup interface): a line matches when the total before is below the limit and the total after is at or above it. Each model is counted by itself.
+- **Missing values:** a line can be turned on without a limit type or a limit, but it does not run until both are filled in. The Settings text of the line and the setup page say which one is missing. A limit type cannot be emptied, and a limit must be above zero.
 - **A notice only:** no call is stopped, delayed or changed. Cost is an estimate from the prices on the Language Model card; without prices a cost limit never fires. **Record LLM Usage** must be on.
 - **Transaction:** the event is raised in the same transaction as the usage row. A listener must contain its own failures; an unhandled listener error reaches the caller and rolls the usage row back.
 - **One save:** one occurrence per model, month and currency, with the cost before the first and after the last row. When a save has several currencies, the save's token change is on the first currency's occurrence; the others have `tokensBefore` equal to `tokens`, so a token limit is passed once. Another save's rows in between start a new occurrence, so no two occurrences cover the same part of the month.

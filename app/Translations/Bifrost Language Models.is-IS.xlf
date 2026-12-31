@@ -387,6 +387,24 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Táknamörk verða að vera heil tala.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Method CheckWholeTokens - NamedType WholeErr</note>
         </trans-unit>
+        <trans-unit id="Table 318246406 - Method 3029272859 - NamedType 151515437" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The limit type and the limit are missing. The event does not run until they are filled in.</source>
+          <target>Tegund marka og mörkin vantar. Atburðurinn keyrir ekki fyrr en hvort tveggja hefur verið fyllt út.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tegund marka og mörkin vantar. Atburðurinn keyrir ekki fyrr en hvort tveggja hefur verið fyllt út.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Method MissingText - NamedType BothLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Method 3029272859 - NamedType 961827798" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The limit type is missing. The event does not run until it is filled in.</source>
+          <target>Tegund marka vantar. Atburðurinn keyrir ekki fyrr en hún hefur verið fyllt út.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tegund marka vantar. Atburðurinn keyrir ekki fyrr en hún hefur verið fyllt út.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Method MissingText - NamedType TypeLbl</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Method 3029272859 - NamedType 3471704609" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The limit is missing. The event does not run until it is filled in.</source>
+          <target>Mörkin vantar. Atburðurinn keyrir ekki fyrr en þau hafa verið fyllt út.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Mörkin vantar. Atburðurinn keyrir ekki fyrr en þau hafa verið fyllt út.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Method MissingText - NamedType LimitLbl</note>
+        </trans-unit>
         <trans-unit id="Table 318246406 - Field 3414388415 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the monthly limit for each language model. Cost is in the usage currency of the model.</source>
           <target>Tilgreinir mánaðarleg mörk hvers mállíkans. Kostnaður er í notkunargjaldmiðli líkansins.</target>
@@ -416,6 +434,12 @@
           <target>Tegund marka</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Tegund marka</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit Type - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 318246406 - Field 3748749607 - Method 2126772001 - NamedType 856751175" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The limit type cannot be empty. Choose Cost or Tokens.</source>
+          <target>Tegund marka má ekki vera auð. Veljið kostnað eða tákn.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tegund marka má ekki vera auð. Veljið kostnað eða tákn.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table LLM Budget Setting ori - Field Limit Type - Method OnValidate - NamedType TypeErr</note>
         </trans-unit>
         <trans-unit id="Table 318246406 - Field 1758599182 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the event line this limit belongs to.</source>
@@ -1724,12 +1748,6 @@
           <target>Svarið inniheldur ekkert heilt HTML-skjal.</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Svarið inniheldur ekkert heilt HTML-skjal.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Ask Runner ori - NamedType HtmlMissingErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 1128910002" size-unit="char" translate="yes" xml:space="preserve">
-          <source>The limit is missing.</source>
-          <target>Mörkin vantar.</target>
-          <note from="Developer" annotates="general" priority="2">is-IS=Mörkin vantar.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit LLM Budget Reached Event ori - Method GetSummary - NamedType MissingLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 1715348144 - Method 4097072662 - NamedType 2699561107" size-unit="char" translate="yes" xml:space="preserve">
           <source>Estimated cost of a language model reaches %1 in a month.</source>
@@ -3740,6 +3758,12 @@
           <target>Mánaðarmörk</target>
           <note from="Developer" annotates="general" priority="2">is-IS=Mánaðarmörk</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3253003541 - Control 521225446 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies which value is missing. The event does not run until it is filled in.</source>
+          <target>Tilgreinir hvaða gildi vantar. Atburðurinn keyrir ekki fyrr en það hefur verið fyllt út.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Tilgreinir hvaða gildi vantar. Atburðurinn keyrir ekki fyrr en það hefur verið fyllt út.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page LLM Budget Setup ori - Control MissingValueText - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3253003541 - Control 4158462522 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Opens LLM Usage Setup, where Record LLM Usage is turned on.</source>

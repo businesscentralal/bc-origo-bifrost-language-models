@@ -4,7 +4,7 @@ using Origo.Bifrost;
 using Origo.Bifrost.LanguageModels;
 using System.TestLibraries.Utilities;
 
-/// <summary>Issue 218: the Budget Reached playbook event.</summary>
+/// <summary>Issues 218 and 236: the Budget Reached playbook event and its missing values.</summary>
 codeunit 96187 "LLM 218 Budget Tests"
 {
     Subtype = Test;
@@ -19,6 +19,7 @@ codeunit 96187 "LLM 218 Budget Tests"
         LineTok: Label 'LLM218-L1', Locked = true;
         Line2Tok: Label 'LLM218-L2', Locked = true;
         OtherLineTok: Label 'LLM218-L3', Locked = true;
+        PageText: Text;
 
     [Test]
     procedure AC01_EventInEnum_DefinitionsMainRecordAndFilter()
@@ -652,6 +653,219 @@ codeunit 96187 "LLM 218 Budget Tests"
         Setup.DeleteSettings(LineTok);
         LowerPermissions.SetOutsideO365Scope();
         Assert.AreEqual(5, Settings.GetDecimal('limit'), 'Saved and read by a usage admin.');
+    end;
+
+    [Test]
+    procedure I236_Summary_SaysWhichValueIsMissing_NeverMatches()
+    begin
+        Initialize();
+        AssertSummaryAndNoMatch(ExpectedMissing(true, true), 'No stored setting.');
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::" ", 0);
+        AssertSummaryAndNoMatch(ExpectedMissing(true, true), 'Both missing.');
+        ReplaceSetting("LLM Budget Limit Type ori"::" ", 5);
+        AssertSummaryAndNoMatch(ExpectedMissing(true, false), 'Limit type missing.');
+        ReplaceSetting("LLM Budget Limit Type ori"::Cost, 0);
+        AssertSummaryAndNoMatch(ExpectedMissing(false, true), 'Limit missing, cost.');
+        ReplaceSetting("LLM Budget Limit Type ori"::Tokens, 0);
+        AssertSummaryAndNoMatch(ExpectedMissing(false, true), 'Limit missing, tokens.');
+    end;
+
+    [Test]
+    procedure I236_Summary_RecordingOff_StillSaysWhatIsMissing()
+    var
+        UsageSetup: Record "LLM Usage Setup ori";
+        EventType: Enum "Bifrost Event Type ori";
+        Setup: Interface "Bifrost Event Setup ori";
+        Summary: Text;
+    begin
+        Initialize();
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::Cost, 0);
+        UsageSetup.Get();
+        UsageSetup."Record Usage" := false;
+        UsageSetup.Modify();
+        Setup := EventType::"Budget Reached";
+        Summary := Setup.GetSummary(LineTok);
+        Assert.IsTrue(Summary.StartsWith(ExpectedMissing(false, true)), 'Says that the limit is missing.');
+        Assert.IsTrue(StrLen(Summary) > StrLen(ExpectedMissing(false, true)), 'Also says that recording is off.');
+    end;
+
+    [Test]
+    procedure I236_BlankLimitType_RefusedOnEveryLine_RepairedOneValueAtATime()
+    var
+        Setting: Record "LLM Budget Setting ori";
+    begin
+        Initialize();
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::Cost, 5);
+        Setting.Get(LineTok);
+        asserterror Setting.Validate("Limit Type", Setting."Limit Type"::" ");
+        Assert.ExpectedError(ExpectedTypeError());
+
+        // An incomplete line gets the same answer, and each value can be filled in by itself.
+        Initialize();
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::" ", 0);
+        Setting.Get(LineTok);
+        asserterror Setting.Validate("Limit Type", Setting."Limit Type"::" ");
+        Assert.ExpectedError(ExpectedTypeError());
+        Setting.Init();
+        Setting.Validate("Limit", 5);
+        Assert.AreEqual(ExpectedMissing(true, false), Setting.MissingText(), 'The limit alone is accepted.');
+        Setting.Init();
+        Setting.Validate("Limit Type", Setting."Limit Type"::Tokens);
+        Assert.AreEqual(ExpectedMissing(false, true), Setting.MissingText(), 'The limit type alone is accepted.');
+        Setting.Validate("Limit", 5);
+        Assert.AreEqual('', Setting.MissingText(), 'Complete.');
+    end;
+
+    [Test]
+    [HandlerFunctions('ReadMissingModalHandler')]
+    procedure I236_SetupPage_ShowsWhatIsMissing_SettingUnchanged()
+    begin
+        OpenAndCompare("LLM Budget Limit Type ori"::" ", 0, ExpectedMissing(true, true));
+        OpenAndCompare("LLM Budget Limit Type ori"::" ", 5, ExpectedMissing(true, false));
+        OpenAndCompare("LLM Budget Limit Type ori"::Cost, 0, ExpectedMissing(false, true));
+        OpenAndCompare("LLM Budget Limit Type ori"::Tokens, 5, '');
+        Cleanup();
+    end;
+
+    [ModalPageHandler]
+    procedure ReadMissingModalHandler(var BudgetSetup: TestPage "LLM Budget Setup ori")
+    begin
+        PageText := ShownMissing(BudgetSetup);
+        BudgetSetup.OK().Invoke();
+    end;
+
+    [Test]
+    [HandlerFunctions('RepairModalHandler')]
+    procedure I236_SetupPage_BlankTypeRefused_TextFollowsEachChange()
+    var
+        Setting: Record "LLM Budget Setting ori";
+        EventType: Enum "Bifrost Event Type ori";
+        Setup: Interface "Bifrost Event Setup ori";
+    begin
+        Initialize();
+        AddSetting(LineTok, "LLM Budget Limit Type ori"::" ", 0);
+        Commit();
+        Setup := EventType::"Budget Reached";
+        Setup.OpenSetup(LineTok);
+        Setting.Get(LineTok);
+        Assert.AreEqual(Setting."Limit Type"::Cost, Setting."Limit Type", 'The refused blank was not saved.');
+        Assert.AreEqual(7, Setting."Limit", 'Limit.');
+        Cleanup();
+    end;
+
+    [ModalPageHandler]
+    procedure RepairModalHandler(var BudgetSetup: TestPage "LLM Budget Setup ori")
+    begin
+        Assert.AreEqual(ExpectedMissing(true, true), ShownMissing(BudgetSetup), 'Opened.');
+        BudgetSetup."Limit Type".SetValue("LLM Budget Limit Type ori"::Cost);
+        Assert.AreEqual(ExpectedMissing(false, true), ShownMissing(BudgetSetup), 'Limit type filled in.');
+        BudgetSetup."Limit".SetValue(7);
+        Assert.AreEqual('', ShownMissing(BudgetSetup), 'Complete.');
+        asserterror BudgetSetup."Limit Type".SetValue("LLM Budget Limit Type ori"::" ");
+        Assert.ExpectedError(ExpectedTypeError());
+        BudgetSetup."Limit Type".SetValue("LLM Budget Limit Type ori"::Cost);
+        BudgetSetup.OK().Invoke();
+    end;
+
+    [Test]
+    procedure I236_RestrictedUser_SummarySaysWhatIsMissing_NothingCreated()
+    var
+        Setting: Record "LLM Budget Setting ori";
+        LowerPermissions: Codeunit "Library - Lower Permissions";
+        EventType: Enum "Bifrost Event Type ori";
+        Setup: Interface "Bifrost Event Setup ori";
+        Summary: Text;
+    begin
+        Initialize();
+        Setup := EventType::"Budget Reached";
+        LowerPermissions.SetO365Basic();
+        LowerPermissions.AddPermissionSet('LLM218 Reader ori');
+        Assert.IsFalse(Setting.WritePermission(), 'Reads only.');
+        Summary := Setup.GetSummary(LineTok);
+        LowerPermissions.SetOutsideO365Scope();
+        Assert.AreEqual(ExpectedMissing(true, true), Summary, 'Settings column.');
+        Assert.IsFalse(Setting.Get(LineTok), 'Nothing was created.');
+    end;
+
+    local procedure OpenAndCompare(LimitType: Enum "LLM Budget Limit Type ori"; Limit: Decimal; Expected: Text)
+    var
+        Setting: Record "LLM Budget Setting ori";
+        EventType: Enum "Bifrost Event Type ori";
+        Setup: Interface "Bifrost Event Setup ori";
+    begin
+        Initialize();
+        AddSetting(LineTok, LimitType, Limit);
+        Commit();
+        PageText := 'not opened';
+        Setup := EventType::"Budget Reached";
+        Setup.OpenSetup(LineTok);
+        Assert.AreEqual(Expected, PageText, 'Text on the page.');
+        Setting.Get(LineTok);
+        Assert.AreEqual(LimitType, Setting."Limit Type", 'Limit type unchanged.');
+        Assert.AreEqual(Limit, Setting."Limit", 'Limit unchanged.');
+    end;
+
+    local procedure ShownMissing(var BudgetSetup: TestPage "LLM Budget Setup ori"): Text
+    begin
+        if not BudgetSetup.MissingValueText.Visible() then
+            exit('');
+        exit(BudgetSetup.MissingValueText.Value());
+    end;
+
+    local procedure AssertSummaryAndNoMatch(Expected: Text; Situation: Text)
+    var
+        MainRecord: RecordRef;
+        EventType: Enum "Bifrost Event Type ori";
+        Setup: Interface "Bifrost Event Setup ori";
+        Values: JsonObject;
+        IsMatch: Boolean;
+    begin
+        Setup := EventType::"Budget Reached";
+        Assert.AreEqual(Expected, Setup.GetSummary(LineTok), Situation);
+        Values.ReadFrom('{"amountBefore":0,"amount":10,"tokensBefore":0,"tokens":10}');
+        IsMatch := true;
+        Setup.CheckMatch(LineTok, MainRecord, Values, IsMatch);
+        Assert.IsFalse(IsMatch, Situation);
+    end;
+
+    local procedure ReplaceSetting(LimitType: Enum "LLM Budget Limit Type ori"; Limit: Decimal)
+    var
+        Setting: Record "LLM Budget Setting ori";
+    begin
+        Setting.Get(LineTok);
+        Setting.Delete();
+        AddSetting(LineTok, LimitType, Limit);
+    end;
+
+    local procedure ExpectedMissing(TypeMissing: Boolean; LimitMissing: Boolean): Text
+    var
+        BothEnTok: Label 'The limit type and the limit are missing. The event does not run until they are filled in.', Locked = true;
+        BothIsTok: Label 'Tegund marka og mörkin vantar. Atburðurinn keyrir ekki fyrr en hvort tveggja hefur verið fyllt út.', Locked = true;
+        TypeEnTok: Label 'The limit type is missing. The event does not run until it is filled in.', Locked = true;
+        TypeIsTok: Label 'Tegund marka vantar. Atburðurinn keyrir ekki fyrr en hún hefur verið fyllt út.', Locked = true;
+        LimitEnTok: Label 'The limit is missing. The event does not run until it is filled in.', Locked = true;
+        LimitIsTok: Label 'Mörkin vantar. Atburðurinn keyrir ekki fyrr en þau hafa verið fyllt út.', Locked = true;
+    begin
+        if TypeMissing and LimitMissing then
+            exit(InSessionLanguage(BothEnTok, BothIsTok));
+        if TypeMissing then
+            exit(InSessionLanguage(TypeEnTok, TypeIsTok));
+        exit(InSessionLanguage(LimitEnTok, LimitIsTok));
+    end;
+
+    local procedure ExpectedTypeError(): Text
+    var
+        ErrorEnTok: Label 'The limit type cannot be empty. Choose Cost or Tokens.', Locked = true;
+        ErrorIsTok: Label 'Tegund marka má ekki vera auð. Veljið kostnað eða tákn.', Locked = true;
+    begin
+        exit(InSessionLanguage(ErrorEnTok, ErrorIsTok));
+    end;
+
+    local procedure InSessionLanguage(English: Text; Icelandic: Text): Text
+    begin
+        if GlobalLanguage() = 1039 then
+            exit(Icelandic);
+        exit(English);
     end;
 
     local procedure AssertNoWriteRight()

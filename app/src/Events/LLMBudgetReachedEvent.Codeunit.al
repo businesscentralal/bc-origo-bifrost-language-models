@@ -105,25 +105,26 @@ codeunit 10035456 "LLM Budget Reached Event ori" implements "Bifrost Event ori",
         Page.RunModal(Page::"LLM Budget Setup ori", Setting);
     end;
 
-    /// <summary>The limit in words, and whether usage recording is off.</summary>
+    /// <summary>The limit in words or which value is missing, and whether usage recording is off.</summary>
     procedure GetSummary(SetupCode: Code[20]): Text
     var
         Setting: Record "LLM Budget Setting ori";
         UsageSetup: Record "LLM Usage Setup ori";
         Summary: Text;
-        MissingLbl: Label 'The limit is missing.', Comment = 'is-IS=Mörkin vantar.';
         CostLbl: Label 'Estimated cost of a language model reaches %1 in a month.', Comment = '%1 = limit, is-IS=Áætlaður kostnaður mállíkans nær %1 í mánuði.';
         TokensLbl: Label 'Tokens of a language model reach %1 in a month.', Comment = '%1 = limit, is-IS=Tákn mállíkans ná %1 í mánuði.';
         OffLbl: Label 'Usage recording is off: not reported.', Comment = 'is-IS=Slökkt á notkunarskráningu: ekki tilkynnt.';
         SummaryLbl: Label '%1 %2', Locked = true;
     begin
-        Summary := MissingLbl;
-        if Setting.Get(SetupCode) then
-            if Setting.IsComplete() then
-                if Setting."Limit Type" = Setting."Limit Type"::Cost then
-                    Summary := StrSubstNo(CostLbl, Setting."Limit")
-                else
-                    Summary := StrSubstNo(TokensLbl, Setting."Limit");
+        // A line without a stored setting has neither value.
+        if not Setting.Get(SetupCode) then
+            Setting.Init();
+        Summary := Setting.MissingText();
+        if Summary = '' then
+            if Setting."Limit Type" = Setting."Limit Type"::Cost then
+                Summary := StrSubstNo(CostLbl, Setting."Limit")
+            else
+                Summary := StrSubstNo(TokensLbl, Setting."Limit");
         if not UsageSetup.IsRecordingEnabled() then
             Summary := StrSubstNo(SummaryLbl, Summary, OffLbl);
         exit(Summary);
