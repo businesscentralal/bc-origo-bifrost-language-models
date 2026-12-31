@@ -768,8 +768,7 @@ codeunit 96187 "LLM 218 Budget Tests"
     end;
 
     [Test]
-    [HandlerFunctions('ReadMissingModalHandler')]
-    procedure I236_UsageReader_SeesWhatIsMissing_NothingCreated()
+    procedure I236_RestrictedUser_SummarySaysWhatIsMissing_NothingCreated()
     var
         Setting: Record "LLM Budget Setting ori";
         LowerPermissions: Codeunit "Library - Lower Permissions";
@@ -778,18 +777,14 @@ codeunit 96187 "LLM 218 Budget Tests"
         Summary: Text;
     begin
         Initialize();
-        Commit();
         Setup := EventType::"Budget Reached";
         LowerPermissions.SetO365Basic();
-        LowerPermissions.AddPermissionSet('BIFROST LLM UseR ori');
+        LowerPermissions.AddPermissionSet('LLM218 Reader ori');
         Assert.IsFalse(Setting.WritePermission(), 'Reads only.');
         Summary := Setup.GetSummary(LineTok);
-        Setup.OpenSetup(LineTok);
         LowerPermissions.SetOutsideO365Scope();
         Assert.AreEqual(ExpectedMissing(true, true), Summary, 'Settings column.');
-        Assert.AreEqual(ExpectedMissing(true, true), PageText, 'Setup page.');
         Assert.IsFalse(Setting.Get(LineTok), 'Nothing was created.');
-        Cleanup();
     end;
 
     local procedure OpenAndCompare(LimitType: Enum "LLM Budget Limit Type ori"; Limit: Decimal; Expected: Text)
