@@ -20,8 +20,34 @@ page 10035456 "LLM Budget Setup ori"
             group(General)
             {
                 Caption = 'Monthly Limit', Comment = 'is-IS=Mánaðarmörk';
-                field("Limit Type"; Rec."Limit Type") { ApplicationArea = All; }
-                field("Limit"; Rec."Limit") { ApplicationArea = All; }
+                field("Limit Type"; Rec."Limit Type")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnValidate()
+                    begin
+                        RefreshMissing();
+                    end;
+                }
+                field("Limit"; Rec."Limit")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnValidate()
+                    begin
+                        RefreshMissing();
+                    end;
+                }
+                field(MissingValueText; MissingValue)
+                {
+                    ApplicationArea = All;
+                    Visible = IsMissing;
+                    Editable = false;
+                    MultiLine = true;
+                    ShowCaption = false;
+                    Style = Attention;
+                    ToolTip = 'Specifies which value is missing. The event does not run until it is filled in.', Comment = 'is-IS=Tilgreinir hvaða gildi vantar. Atburðurinn keyrir ekki fyrr en það hefur verið fyllt út.';
+                }
                 field(RecordingOffText; RecordingOffLbl)
                 {
                     ApplicationArea = All;
@@ -72,6 +98,8 @@ page 10035456 "LLM Budget Setup ori"
 
     var
         IsRecording: Boolean;
+        IsMissing: Boolean;
+        MissingValue: Text;
         NoticeLbl: Label 'This is a notice, not a block: calls to the language model continue. The event is reported once when a model passes the limit in a calendar month. The filter on the event line picks the models.', Comment = 'is-IS=Þetta er tilkynning, ekki lokun: kall í mállíkanið heldur áfram. Atburðurinn er tilkynntur einu sinni þegar líkan fer yfir mörkin í almanaksmánuði. Afmörkun atburðarlínunnar velur líkönin.';
         PriceLbl: Label 'Cost is an estimate from the prices on the Language Model card. A model without prices has no cost, so a cost limit never fires for it.', Comment = 'is-IS=Kostnaður er áætlun út frá verði á spjaldi mállíkansins. Líkan án verðs hefur engan kostnað og því næst kostnaðarmark aldrei fyrir það.';
         RecordingOffLbl: Label 'Record LLM Usage is off. The event is not reported until it is turned on.', Comment = 'is-IS=Slökkt er á skráningu notkunar mállíkana. Atburðurinn er ekki tilkynntur fyrr en kveikt er á henni.';
@@ -81,6 +109,12 @@ page 10035456 "LLM Budget Setup ori"
     begin
         RefreshRecording();
         EnsureLine();
+        RefreshMissing();
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        RefreshMissing();
     end;
 
     /// <summary>A new event line has no setting yet: an empty one, which never matches, is created for the card.</summary>
@@ -93,6 +127,12 @@ page 10035456 "LLM Budget Setup ori"
             Rec.Insert(true);
         end;
         Rec.FilterGroup(0);
+    end;
+
+    local procedure RefreshMissing()
+    begin
+        MissingValue := Rec.MissingText();
+        IsMissing := MissingValue <> '';
     end;
 
     local procedure RefreshRecording()

@@ -4,6 +4,11 @@ All notable changes to Bifrost Language Models are documented here.
 
 ## [28.0.8.0] - Unreleased
 
+### Fixed (2026-12-31) - A Budget Reached line says which value is missing (#236)
+
+- A **Budget Reached** line without a limit type or a limit could be turned on, and its playbook never ran. The **Settings** column on **Bifrost Playbook Events** and the page **LLM Budget Limit** now say what is missing (the limit type, the limit, or both) and that the event does not run until it is filled in. The line can still be turned on.
+- A limit type that has been chosen can no longer be emptied, on any line. Existing lines are not changed. No new objects.
+
 ### Added (2026-12-30) - Playbook event Budget Reached (#218)
 
 - The app reports the event **Budget Reached** when saved usage passes a monthly limit of a language model. The limit (**Cost** or **Tokens**) is entered on the event line, per calendar month and per model. It is a notice: no call to a language model is stopped or changed. Without a stored limit nothing is calculated.
